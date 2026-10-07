@@ -1,0 +1,488 @@
+\documentclass[10pt]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[a4paper,margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{balance}
+
+% ============================================================
+% Page / Column Layout
+% ============================================================
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+% ============================================================
+% Lists
+% ============================================================
+\setlist[itemize]{
+    leftmargin=1.15em,
+    itemsep=1.5pt,
+    topsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\setlist[enumerate]{
+    leftmargin=1.25em,
+    itemsep=1.5pt,
+    topsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+% ============================================================
+% Section Formatting
+% ============================================================
+\titleformat{\section}
+    {\normalsize\bfseries}
+    {\thesection.}{0.4em}{}
+
+\titleformat{\subsection}
+    {\small\bfseries}
+    {\thesubsection}{0.4em}{}
+
+\titlespacing*{\section}
+    {0pt}{9pt plus 2pt minus 2pt}{4pt}
+
+\titlespacing*{\subsection}
+    {0pt}{6pt plus 1pt minus 1pt}{2.5pt}
+% ---------- Center Abstract Heading ----------
+\makeatletter
+\renewenvironment{abstract}
+{
+    \small
+    \begin{center}
+        \bfseries Abstract
+    \end{center}
+    \vspace{-0.4em}
+    \quotation
+}
+{
+    \endquotation
+}
+\makeatother
+% ============================================================
+% Title
+% ============================================================
+\title{
+    \vspace{-0.8cm}
+    \textbf{Multi-Exposure Image Fusion Under Object Motion and Residual Misalignment}\\[3pt]
+    \large A Comparative Study of Multi-Resolution and Patch-Based Fusion Methods
+}
+
+\author{
+    Itikela Bhaskar \quad Rachit Mehta \quad Sarthak Mishra\\
+    2023111032 \quad 2024101089 \quad 2024117007 \\
+    IIIT Hyderabad
+}
+
+\date{}
+
+% ============================================================
+\begin{document}
+
+\twocolumn[
+    \maketitle
+    \vspace{-0.25cm}
+
+    % --------------------------------------------------------
+    % Abstract
+    % --------------------------------------------------------
+    \begin{abstract}
+    \centering
+    
+    \vspace{2pt}
+    
+    \raggedright
+    Multi-Exposure Image Fusion (MEF) combines photographs captured at
+    different exposure levels to produce an image containing useful detail
+    in both bright and dark regions. While traditional methods work well
+    for aligned static scenes, camera motion, registration errors, and
+    moving objects can cause ghosting, double edges, and other artifacts.
+
+    We propose a controlled comparison of two fundamentally different
+    classical MEF approaches: the pixel-wise multi-resolution exposure
+    fusion method of Mertens et al.\ and the structural patch decomposition
+    method of Ma et al. The study will examine how these approaches behave
+    as exposure count, exposure selection, alignment quality, and scene
+    motion are varied. Performance will be evaluated using MEF-SSIM for
+    static sequences, MEF-SSIMd for dynamic sequences, clipping statistics,
+    runtime, and targeted visual analysis. The goal is to determine when each approach
+    works well and whether patch-level structural information provides an
+    advantage under imperfect capture conditions.
+    \end{abstract}
+
+    \vspace{0.2cm}
+]
+
+% ============================================================
+\section{Problem and Motivation}
+
+A single photograph often cannot simultaneously capture very bright
+and very dark regions correctly. Increasing exposure may recover
+details in shadows but saturate highlights, while decreasing exposure
+has the opposite effect. Multi-Exposure Image Fusion addresses this by
+combining multiple photographs of the same scene captured at different
+exposure levels into one visually useful image.
+
+The challenge becomes more interesting when the input images are not
+perfectly aligned. Small camera movements can produce double edges,
+while independently moving objects can result in ghosting. Therefore,
+a method that performs well on an ideal static exposure bracket may
+behave very differently under realistic capture conditions.
+
+
+
+% ============================================================
+\section{Research Question}
+
+\begin{quote}
+\small
+\emph{
+How do multi-resolution and patch-based multi-exposure fusion methods compare
+in image quality, detail preservation, computational cost, and
+robustness to alignment errors and object motion?
+}
+\end{quote}
+
+Rather than reporting only a single benchmark score, we study
+performance as the capture conditions progressively become more
+difficult:
+
+\[
+\text{aligned static}
+\rightarrow
+\text{alignment errors}
+\rightarrow
+\text{moving objects}.
+\]
+
+This makes robustness an explicit experimental variable.
+
+% ============================================================
+\section{Proposed Solution}
+
+\subsection{Mertens Exposure Fusion}
+
+Mertens, Kautz, and Van Reeth formulate exposure fusion using
+per-pixel quality weights based on three cues:
+
+\begin{itemize}
+    \item \textbf{Contrast}: favours edges and local detail.
+    \item \textbf{Saturation}: favours strongly coloured regions.
+    \item \textbf{Well-exposedness}: favours intensities away from
+    underexposure and overexposure/clipping.
+\end{itemize}
+
+The combined weight for image $i$ is
+
+\begin{equation}
+W_i = C_i^{\alpha}S_i^{\beta}E_i^{\gamma},
+\end{equation}
+
+where $C_i$, $S_i$, and $E_i$ denote contrast, saturation, and
+well-exposedness. The resulting weight maps and images are fused using
+Gaussian and Laplacian pyramids, providing a transparent
+pixel-wise and multiscale baseline.
+
+\subsection{Structural Patch Decomposition}
+
+The second method is the Robust Multi-Exposure Image Fusion framework
+of Ma et al.\ based on Structural Patch Decomposition (SPD-MEF).
+Instead of evaluating pixels independently, local RGB patches are
+represented using:
+
+\begin{itemize}
+    \item \textbf{Mean intensity}: represents exposure level.
+    \item \textbf{Signal strength}: describes local contrast.
+    \item \textbf{Structure}: captures the spatial pattern after
+    removing the patch mean.
+\end{itemize}
+
+The robust SPD-MEF variant assumes that the input sequence has first
+been aligned, for example by a tripod or image registration. It then
+uses structural consistency with a chosen reference image to identify
+patches affected by object motion and reject them during fusion. We
+will study the effect of residual registration errors separately by
+introducing controlled perturbations after alignment.
+
+% ============================================================
+\section{Experimental Design}
+
+We will use three complementary public MEF resources: two static
+datasets for controlled fusion and ablation experiments, and one
+dynamic-scene database for the deghosting comparison.
+
+\subsection{Datasets}
+
+\textbf{MEFB.}
+The Multi-Exposure Image Fusion Benchmark (MEFB) contains 100
+static multi-exposure image pairs, together with a public evaluation
+toolkit. It will serve as a standardised two-exposure benchmark. Both
+methods will be evaluated using the same preprocessing, evaluation
+pipeline, and metrics.
+
+\textbf{SICE.}
+SICE contains 589 high-resolution sequences and 4,413 images, with
+individual scenes containing between 3 and 18 exposure levels. A
+documented subset of its static sequences will allow us to study how
+fusion changes as more exposure information becomes available.
+
+For selected SICE sequences, we will compare:
+
+\[
+2\ \text{exposures}
+\quad\text{vs.}\quad
+3\ \text{exposures}
+\quad\text{vs.}\quad
+5\ \text{exposures}.
+\]
+
+We will also investigate different exposure selections, including
+closely spaced exposures and combinations spanning more extreme
+under- and over-exposure.
+
+\textbf{DeghostingIQA.}
+For the motion experiments, we will use the public DeghostingIQA
+database accompanying the MEF-SSIMd work. It contains 20 natural
+dynamic-scene multi-exposure sequences, fused outputs from nine MEF
+methods, and mean-opinion scores. This database will be used to
+evaluate the two methods under genuine object motion and to assess
+deghosting performance.
+
+\subsection{Experimental Factors}
+
+The main experiments will vary:
+
+\begin{enumerate}
+    \item \textbf{Number of exposures}: 2, 3, and 5.
+    \item \textbf{Exposure selection}: different portions and ranges
+    of an exposure bracket.
+    \item \textbf{Mertens weighting}: relative importance of contrast,
+    saturation, and well-exposedness.
+    \item \textbf{Pyramid depth}: effect of multiresolution levels.
+    \item \textbf{Alignment}: aligned inputs and controlled residual
+    registration errors applied to static stacks.
+    \item \textbf{Motion}: static scenes versus the dynamic sequences
+    in DeghostingIQA.
+\end{enumerate}
+
+Experiments will begin with clean, aligned inputs and progressively
+introduce perturbations, allowing performance degradation to be
+measured as capture conditions become more difficult.
+
+% ============================================================
+\section{Evaluation}
+
+MEF generally does not have a single ground-truth image, so
+reference-based metrics such as PSNR cannot be the primary evaluation.
+For aligned static sequences, the main metric will be
+\textbf{MEF-SSIM}. For the dynamic sequences, we will additionally
+use \textbf{MEF-SSIMd}, which was designed to assess deghosting quality
+by considering static and dynamic regions separately.
+
+We will additionally measure:
+
+\begin{itemize}
+    \item \textbf{Laplacian variance} and \textbf{local contrast} as
+    diagnostic measurements of detail and contrast.
+    \item \textbf{Clipping statistics}: the percentage of near-black
+    and near-saturated pixels.
+    \item \textbf{Runtime} to compare computational cost.
+\end{itemize}
+
+Quantitative metrics will be complemented by fixed side-by-side
+comparisons and crops focusing on:
+
+\begin{itemize}
+    \item clipping,
+    \item texture/detail loss,
+    \item seams,
+    \item halos,
+    \item ghosting and double edges.
+\end{itemize}
+
+Where a valid reference image exists, PSNR and conventional SSIM may
+also be reported separately.
+
+% ============================================================
+\section{Comparative Analysis}
+
+The project will go beyond comparing final images by investigating
+which components are responsible for observed behaviour.
+
+For Mertens fusion, we will examine the contribution of contrast,
+saturation, and well-exposedness, as well as their relative weights and
+pyramid depth. For both methods, we will study the effect of reducing
+the number of exposures and introducing progressively larger alignment
+errors.
+
+The final analysis will report performance as a function of capture
+difficulty rather than relying only on a single aggregate score. This
+will allow us to characterize \emph{why}, \emph{when}, and
+\emph{under what conditions} each method succeeds or fails.
+
+% ============================================================
+\section{Objectives}
+
+The project is primarily a systematic experimental study rather than
+the proposal of a new fusion algorithm. Its objectives are to:
+
+\begin{itemize}
+    \item implement and validate the Mertens multi-resolution
+    exposure-fusion pipeline and the SPD-MEF method of Ma et al.;
+    \item compare the two methods under aligned static scenes,
+    controlled registration errors, and object motion;
+    \item study exposure count, exposure selection, Mertens quality
+    weights, and pyramid depth;
+    \item evaluate the methods using MEF-SSIM, MEF-SSIMd for dynamic
+    data, supplementary diagnostics, runtime, and targeted visual
+    comparisons; and
+    \item identify the conditions under which each method performs
+    well and characterise its principal failure cases.
+\end{itemize}
+
+% ============================================================
+\section{Deliverables}
+
+The core project consists of implementing and fairly comparing
+Mertens exposure fusion and SPD-MEF. The following separates what is
+already publicly available from what we will implement.
+
+\subsection{Already Available}
+
+These are public, will be used as provided, and are \emph{not} part of
+the implementation effort.
+
+\begin{itemize}
+    \item \textbf{Datasets.} MEFB (100 static pairs), SICE (589
+    sequences, each supplied with a screened reference image), and the
+    DeghostingIQA database (20 dynamic sequences, 180 fused images,
+    and mean-opinion scores).
+
+    \item \textbf{Evaluation code.} The MEFB toolkit, which implements
+    MEF-SSIM among twenty metrics, and the authors' implementation of
+    MEF-SSIMd. Both score externally supplied fused images, so the
+    metrics will be used exactly as published rather than
+    reimplemented, keeping our numbers comparable with the literature.
+    Both are MATLAB; we have confirmed that the MEF-SSIM path uses no
+    proprietary toolbox functions and so also runs under GNU Octave.
+
+    \item \textbf{Reference implementations.} The authors' SPD-MEF
+    code, released as roughly 400 lines of MATLAB, and MEFB's
+    precomputed SPD-MEF results for all 100 pairs, together with
+    OpenCV's \texttt{MergeMertens}. These serve as correctness
+    references for our own implementations, not substitutes for them.
+
+    \item \textbf{Published context.} MEFB further supplies fused
+    results for 21 algorithms, letting us situate our two methods
+    against published output without re-running them.
+\end{itemize}
+
+\subsection{To Be Implemented}
+
+\begin{itemize}
+    \item \textbf{Mertens fusion, from scratch.} Contrast, saturation
+    and well-exposedness maps, weight normalisation, and Gaussian and
+    Laplacian pyramid blending and collapse, in Python. Mertens is
+    absent from MEFB, so this additionally contributes a missing
+    classical baseline to that benchmark.
+
+    \item \textbf{SPD-MEF, ported.} A Python implementation of the
+    static and robust variants, verified against the authors' output
+    on identical inputs.
+
+    \item \textbf{Misalignment harness, from scratch.} Controlled
+    sub-pixel translations and small rotations applied to aligned
+    static stacks, producing a repeatable misregistration ramp.
+    Registration itself uses OpenCV (ECC and feature-based):
+    configuration, not new code.
+
+    \item \textbf{Diagnostics and runner, from scratch.}
+    Laplacian variance, local contrast and clipping statistics,
+    together with the stack manifest format, ablation grid, timing
+    harness, and the scripts that regenerate every table and figure.
+\end{itemize}
+
+\subsection{Committed Outcomes}
+
+\begin{enumerate}
+    \item A documented Python implementation with pinned dependencies
+    and a single script that reproduces every reported result.
+    \item A validation report comparing our Mertens implementation
+    against \texttt{MergeMertens} and our SPD-MEF port against the
+    authors' precomputed results, on all 100 MEFB pairs.
+    \item Static comparison of both methods on the full MEFB set.
+    \item Exposure-count and exposure-selection study on at least 20
+    documented SICE sequences at 2, 3 and 5 exposures, where the
+    per-scene reference image also makes PSNR and SSIM meaningful.
+    \item Misalignment study on at least 15 static scenes over a fixed
+    set of perturbation magnitudes.
+    \item Dynamic-scene comparison on all 20 DeghostingIQA sequences,
+    scored with MEF-SSIMd and checked against the database's
+    mean-opinion scores.
+    \item Ablations on the Mertens quality weights and pyramid depth,
+    with runtime reported for both methods.
+    \item Final report and presentation, including failure cases.
+\end{enumerate}
+
+\subsection{Scope Limits}
+
+The project does not propose a new fusion algorithm, does not attempt
+HDR radiance recovery or tone mapping, and does not reimplement the
+evaluation metrics. If the SPD-MEF port does not reach parity with the
+reference output, the authors' implementation will generate the
+SPD-MEF results and the port will be reported as partial; the
+comparison does not depend on it.
+
+% ============================================================
+\section*{References}
+
+\begin{enumerate}[leftmargin=*,itemsep=1.5pt]
+    \item T. Mertens, J. Kautz, and F. Van Reeth,
+    ``Exposure Fusion,'' \textit{Pacific Graphics}, 2007.
+
+    \item T. Mertens, J. Kautz, and F. Van Reeth,
+    ``Exposure Fusion: A Simple and Practical Alternative to High
+    Dynamic Range Photography,'' \textit{Computer Graphics Forum},
+    28(1):161--171, 2009.
+
+    \item K. Ma, H. Li, H. Yong, Z. Wang, D. Meng, and L. Zhang,
+    ``Robust Multi-Exposure Image Fusion: A Structural Patch
+    Decomposition Approach,'' \textit{IEEE Transactions on Image
+    Processing}, 26(5):2519--2532, 2017.
+
+    \item X. Zhang, ``Benchmarking and Comparing Multi-Exposure Image
+    Fusion Algorithms,'' \textit{Information Fusion}, vol.~74,
+    pp.~111--131, 2021.
+
+    \item J. Cai, S. Gu, and L. Zhang, ``Learning a Deep Single Image
+    Contrast Enhancer from Multi-Exposure Images,'' \textit{IEEE
+    Transactions on Image Processing}, vol.~27, no.~4,
+    pp.~2049--2062, 2018.
+
+    \item K. Ma, K. Zeng, and Z. Wang, ``Perceptual Quality
+    Assessment for Multi-Exposure Image Fusion,'' \textit{IEEE
+    Transactions on Image Processing}, vol.~24, no.~11,
+    pp.~3345--3356, 2015.
+
+    \item Y. Fang, H. Zhu, K. Ma, Z. Wang, and S. Li, ``Perceptual
+    Evaluation for Multi-Exposure Image Fusion of Dynamic Scenes,''
+    \textit{IEEE Transactions on Image Processing}, vol.~29,
+    pp.~1127--1138, 2020.
+\end{enumerate}
+
+\balance
+
+% ============================================================
+\end{document}
