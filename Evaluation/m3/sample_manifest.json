@@ -1,0 +1,71 @@
+{
+  "unique_scene_count": 1,
+  "source_alias_count": 2,
+  "files": [
+    {
+      "path": "external/spd-mef/SPD-MEF/test sequence/1.png",
+      "sha256": "45f35131bd8c2fb16a2618f6343973036bb9dd66b9dee262e124c159f1a027f9",
+      "width": 1024,
+      "height": 690
+    },
+    {
+      "path": "external/spd-mef/SPD-MEF/test sequence/2.png",
+      "sha256": "55debd7cd20c8a68cf1ccc653d16e4558c8a28efbf5108d91159bfc83c151cd7",
+      "width": 1024,
+      "height": 690
+    },
+    {
+      "path": "external/spd-mef/SPD-MEF/test sequence/3.png",
+      "sha256": "81c398c907255911f71204f93340bd9c8bd80fb1971f4bfa62dccc2a0cd61c06",
+      "width": 1024,
+      "height": 690
+    },
+    {
+      "path": "external/MEF-SSIMd/images/Horse/1.png",
+      "sha256": "45f35131bd8c2fb16a2618f6343973036bb9dd66b9dee262e124c159f1a027f9",
+      "width": 1024,
+      "height": 690
+    },
+    {
+      "path": "external/MEF-SSIMd/images/Horse/2.png",
+      "sha256": "55debd7cd20c8a68cf1ccc653d16e4558c8a28efbf5108d91159bfc83c151cd7",
+      "width": 1024,
+      "height": 690
+    },
+    {
+      "path": "external/MEF-SSIMd/images/Horse/3.png",
+      "sha256": "81c398c907255911f71204f93340bd9c8bd80fb1971f4bfa62dccc2a0cd61c06",
+      "width": 1024,
+      "height": 690
+    }
+  ],
+  "order_indices_zero_based": [
+    0,
+    1,
+    2
+  ],
+  "reference_index": 1,
+  "shape_KHWC": [
+    3,
+    690,
+    1024,
+    3
+  ],
+  "resize": "none; native 1024x690",
+  "decoder": "OpenCV PNG BGR->RGB float32 /255",
+  "crops": {
+    "temporal_change_1": {
+      "x": 288,
+      "y": 384,
+      "width": 64,
+      "height": 64
+    },
+    "temporal_change_2": {
+      "x": 400,
+      "y": 272,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "crop_policy": "two nonoverlapping 64px input temporal-change candidates; equalised-RGB-mean absolute difference from middle, masked to reference mean (0.05,0.95); 16px grid, 64px interior, row-major ties; no fused output used; candidates are not manual motion annotations"
+}
