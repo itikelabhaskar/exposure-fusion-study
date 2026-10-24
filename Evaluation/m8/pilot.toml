@@ -1,0 +1,6 @@
+# Fixed before registration/fusion measurements. One sample, provisional D2.
+seeds = [1701, 1702, 1703, 1704, 1705]
+translations = [0.0, 0.25, 0.5, 1.0, 2.0, 4.0]
+rotations = [0.0, 0.1, 0.25, 0.5, 1.0]
+margin = 24
+reference_index = 2
