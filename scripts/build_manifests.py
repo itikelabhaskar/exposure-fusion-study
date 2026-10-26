@@ -121,10 +121,11 @@ def build_mefb() -> Manifest:
         "toolkit only works on case-insensitive file systems): " + ", ".join(case_mismatch)
     )
     notes.append(
-        "extras.mefb_index is the row of output/evaluation_metrics/evaluationMetrics.mat "
-        "(resultsMetrics is images x methods x metrics, in source.methods/source.metrics "
-        "order; this axis mapping is read from util/config*.m and must be confirmed by "
-        "recomputation before it is relied on)."
+        "evaluationMetrics.mat resultsMetrics is images x methods x metrics. Rows follow "
+        "util/configImgs.m (extras.mefb_index) and metrics follow util/configMetrics.m "
+        "(source.metrics), but the METHOD axis follows source.mat_method_order, not "
+        "util/configMethods.m (source.methods): established by rescoring the distributed "
+        "fused images (repro/m4/MEF_SSIM_CHECK.md)."
     )
     notes.append(
         "Crops are input-only (mef.data.crops) and were fixed when this manifest was built."
@@ -139,8 +140,21 @@ def build_mefb() -> Manifest:
         "retrieved": TODAY,
         "methods": methods,
         "metrics": metrics,
+        "mat_method_order": MEFB_MAT_METHOD_ORDER,
     }
+    if sorted(MEFB_MAT_METHOD_ORDER) != sorted(methods):
+        raise ValueError("MEFB_MAT_METHOD_ORDER is not a permutation of configMethods.m")
     return Manifest("MEFB", source, tuple(scenes), tuple(notes))
+
+
+# Column order of evaluationMetrics.mat's method axis. Differs from configMethods.m in
+# positions 6-15; found by scoring all 21 distributed fused images of Window2 (Octave,
+# 2026-11-08), where every method matches one stored column to ~1e-5 under this order.
+MEFB_MAT_METHOD_ORDER = [
+    "DEM", "DSIFT_EF", "FMMEF", "GD", "GFF",
+    "MEFOpt", "MEFAW", "MEFDSIFT", "MGFF", "MTI", "PMEF", "PWA", "SPD_MEF", "IFCNN", "MEFCNN",
+    "MEFNet", "Deepfuse", "FusionDN", "MEF-GAN", "PMGI", "U2Fusion",
+]  # fmt: skip
 
 
 # ------------------------------------------------------------------ DeghostingIQA
@@ -313,7 +327,12 @@ def build_sice() -> Manifest:
                 FileEntry(
                     rel(paths[i]),
                     sha256_file(paths[i]),
-                    {"label": paths[i].name, "mean_luma": round(lumas[i], 6)},
+                    {
+                        "label": paths[i].name,
+                        "mean_luma": round(lumas[i], 6),
+                        "pct_near_black": round(100.0 * float((small[i] <= 0.05).mean()), 3),
+                        "pct_near_white": round(100.0 * float((small[i] >= 0.95).mean()), 3),
+                    },
                 )
                 for i in order
             )
@@ -343,7 +362,8 @@ def build_sice() -> Manifest:
     notes += [
         "Candidate list: every SICE sequence. The D3 subset is manifests/sice_subset.json.",
         "Exposures ordered darkest first by mean luma of a 1/8-scale decode; 'label' is the "
-        "upstream file name.",
+        "upstream file name; pct_near_black / pct_near_white are the shares of that decode "
+        "with luma <= 0.05 / >= 0.95.",
         "adjacent_shift_px: translation between luma-adjacent exposures from phase "
         "correlation of gradient magnitude at 1/8 scale, in full-resolution pixels. A "
         "screen for gross misalignment only; precision is about one screening pixel (8 px).",

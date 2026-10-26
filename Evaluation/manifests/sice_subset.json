@@ -1,0 +1,4425 @@
+{
+ "schema": 1,
+ "dataset": "SICE subset (proposed D3)",
+ "source": {
+  "url": "https://github.com/csjcai/SICE",
+  "commit": "67608940317a3de80b34f871331cbe59f82acc06",
+  "parts": {
+   "Part1": "https://drive.google.com/file/d/1HiLtYiyT9R7dR9DRTLRlUUrAicC4zzWN",
+   "Part2": "https://drive.google.com/file/d/16VoHNPAZ5Js19zspjFOsKiGRrfkDgHoN"
+  },
+  "retrieved": "2026-11-08",
+  "paper": "Cai, Gu & Zhang, IEEE TIP 2018 (docs/papers/Cai_Gu_Zhang_2018_SICE.pdf)",
+  "selected": "2026-11-08",
+  "criteria": {
+   "min_k": 7,
+   "max_adjacent_shift_px": 8.0,
+   "max_darkest_pct_near_white": 1.0,
+   "max_brightest_pct_near_black": 1.0,
+   "max_darkest_mean_luma": 0.15,
+   "min_brightest_mean_luma": 0.7
+  },
+  "seed": 20261108
+ },
+ "notes": [
+  "PROPOSED D3 subset; becomes the decision only once recorded in context.md.",
+  "Criteria (scripts/select_sice_subset.py docstring): {'min_k': 7, 'max_adjacent_shift_px': 8.0, 'max_darkest_pct_near_white': 1.0, 'max_brightest_pct_near_black': 1.0, 'max_darkest_mean_luma': 0.15, 'min_brightest_mean_luma': 0.7}.",
+  "Eligible scenes: 248 of 589; by K: {7: 124, 8: 2, 9: 94, 10: 11, 12: 1, 13: 1, 14: 2, 15: 2, 17: 2, 18: 1, 19: 5, 20: 1, 27: 1, 28: 1}; by part: {'P1': 199, 'P2': 49}.",
+  "Sampled 30 with numpy default_rng(20261108).",
+  "References were chosen by viewers from 13 methods including Mertens09 and SPD-MEF (Cai et al. 2018 III-C): PSNR/SSIM against them measure agreement with that choice, not ground truth."
+ ],
+ "scenes": [
+  {
+   "id": "P1_8",
+   "width": 5999,
+   "height": 3999,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/1.JPG",
+     "sha256": "8c142920c11ca75695390c7c4369616a14b201fd8b7f7f1752685015161789b6",
+     "label": "1.JPG",
+     "mean_luma": 0.096758,
+     "pct_near_black": 60.304,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/2.JPG",
+     "sha256": "5e8525c72ced1422ada7e759d184aaf8d2e362d19fe4e3e901aba531afe8cbe9",
+     "label": "2.JPG",
+     "mean_luma": 0.165347,
+     "pct_near_black": 32.113,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/3.JPG",
+     "sha256": "06071f8ba443a4f4d887d477b52376abe335086d1c873cd6b88c776a66205bf7",
+     "label": "3.JPG",
+     "mean_luma": 0.298431,
+     "pct_near_black": 1.096,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/4.JPG",
+     "sha256": "114f65f681ccdd1ad242c915a90d2be722e25b9a02297d8b7f04a9fba6205948",
+     "label": "4.JPG",
+     "mean_luma": 0.425633,
+     "pct_near_black": 0.03,
+     "pct_near_white": 4.156
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/5.JPG",
+     "sha256": "f2f2e013b632f0db179cd08774475e9b2862ce1c775ba65b0c8a30b5f68afe38",
+     "label": "5.JPG",
+     "mean_luma": 0.568262,
+     "pct_near_black": 0.002,
+     "pct_near_white": 10.812
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/6.JPG",
+     "sha256": "937050f358223b7a26d6377915a01ab7c7e7b4cb1156c523742f865d3357c975",
+     "label": "6.JPG",
+     "mean_luma": 0.759875,
+     "pct_near_black": 0.0,
+     "pct_near_white": 37.61
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/8/7.JPG",
+     "sha256": "479753f07007da94d5ec02093d7bade198f83da60541899b62a29d2652d2a808",
+     "label": "7.JPG",
+     "mean_luma": 0.867726,
+     "pct_near_black": 0.0,
+     "pct_near_white": 39.382
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.31,
+     0.37,
+     0.12,
+     0.26,
+     0.18,
+     0.06
+    ],
+    "max_adjacent_shift_px": 0.37,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/8.JPG",
+     "sha256": "3e25a5ae267ee78a38c5a8efbef155e76502d8932b2dfd2fb799665a8ddbb1af",
+     "size": [
+      3999,
+      5999
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.138,
+      "x": 0.76667,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.782,
+      "x": 0.58267,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.322,
+      "x": 0.33733,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_22",
+   "width": 6000,
+   "height": 4000,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/1.JPG",
+     "sha256": "61918a0fafc2327c87c1f280403ac0435fd7acb4a02bf8e1795b89841c27c6ff",
+     "label": "1.JPG",
+     "mean_luma": 0.053121,
+     "pct_near_black": 51.216,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/12.JPG",
+     "sha256": "444f60b7e13f8df993267162d6517e470e4eb44696390af66ff66f1744320149",
+     "label": "12.JPG",
+     "mean_luma": 0.069574,
+     "pct_near_black": 26.71,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/13.JPG",
+     "sha256": "d626750983131449a6bf478f40b43f27d40e3f48f00d68022fb74460d3e3b6e9",
+     "label": "13.JPG",
+     "mean_luma": 0.086886,
+     "pct_near_black": 11.429,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/14.JPG",
+     "sha256": "59f8db372bd48755cb7415243788ffc2d2133d8b87684f7772421142fa3023de",
+     "label": "14.JPG",
+     "mean_luma": 0.108886,
+     "pct_near_black": 2.998,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/15.JPG",
+     "sha256": "cd74cb95f1c360d41168f3f931a76bd4d7bf6719b3467d2473126d70df194fb9",
+     "label": "15.JPG",
+     "mean_luma": 0.133429,
+     "pct_near_black": 1.997,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/16.JPG",
+     "sha256": "b929c8dc7825436e7a0cc07445968499140ac0e169ab65b96afec5feb88981d8",
+     "label": "16.JPG",
+     "mean_luma": 0.160967,
+     "pct_near_black": 1.595,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/17.JPG",
+     "sha256": "c11f702cc794ad02e9eea590d89ed390899bcb4c7e7f51215e8459a95051ac59",
+     "label": "17.JPG",
+     "mean_luma": 0.201805,
+     "pct_near_black": 1.062,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/18.JPG",
+     "sha256": "fe3ca1aed36849469ea1ce60f62a0b62b1cae6d2a331437e4cb1b9d25e6a20c2",
+     "label": "18.JPG",
+     "mean_luma": 0.252857,
+     "pct_near_black": 0.519,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/19.JPG",
+     "sha256": "5f10e7551fece165d4602e19c03504d474cd7c5a98be1c116108f422b48e0eb6",
+     "label": "19.JPG",
+     "mean_luma": 0.309911,
+     "pct_near_black": 0.336,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/2.JPG",
+     "sha256": "85045f192c84448cc86197f3fdf14c785cde3d12c8c1fa513f575f34700076cc",
+     "label": "2.JPG",
+     "mean_luma": 0.372726,
+     "pct_near_black": 0.285,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/3.JPG",
+     "sha256": "ea4f2c7357cf633aafd8779f42dd4a64841d8009c8eee89ea655271bb3634f24",
+     "label": "3.JPG",
+     "mean_luma": 0.43596,
+     "pct_near_black": 0.03,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/4.JPG",
+     "sha256": "bd68b228b4634178b0e12c95ce21fbfa1f0de8eac323accc4e369317d1ecc0e7",
+     "label": "4.JPG",
+     "mean_luma": 0.499668,
+     "pct_near_black": 0.004,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/5.JPG",
+     "sha256": "0a3134dc2b4a1d5a8f38d18e809e6a5cc4a0d0880a0cbc44cfb44b1edcb1349f",
+     "label": "5.JPG",
+     "mean_luma": 0.596423,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/6.JPG",
+     "sha256": "4a5e8581f4ef2c2dab6ae102f6ea5b38e42d47e2826ae8beb26c463c0291c59f",
+     "label": "6.JPG",
+     "mean_luma": 0.604413,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/7.JPG",
+     "sha256": "b2ac4af9fa323a3c25c596a480ce6fd0dd0dc39dcc634e51d17d178d79296d9e",
+     "label": "7.JPG",
+     "mean_luma": 0.662919,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/8.JPG",
+     "sha256": "b44db0e0dd1c7781fd6d96ea002c7518107af944e3520f7acbcae17166056719",
+     "label": "8.JPG",
+     "mean_luma": 0.72597,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.005
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/9.JPG",
+     "sha256": "7a0d3b04c9ff9e646024b91776c77f70d7a76e59987a01628461e1ccd8f0d65b",
+     "label": "9.JPG",
+     "mean_luma": 0.782989,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.043
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/10.JPG",
+     "sha256": "00d38931ddc1a35b448515b9d8e172f16054d11b5ec7cb56c5a83c2ec8841407",
+     "label": "10.JPG",
+     "mean_luma": 0.835283,
+     "pct_near_black": 0.0,
+     "pct_near_white": 3.681
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/22/11.JPG",
+     "sha256": "b1fba40f132848a77f779a261a5e85a810a434f51495d72796c0a320861542be",
+     "label": "11.JPG",
+     "mean_luma": 0.883304,
+     "pct_near_black": 0.0,
+     "pct_near_white": 19.189
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 19,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.15,
+     0.38,
+     0.51,
+     0.3,
+     0.85,
+     0.24,
+     0.26,
+     0.21,
+     0.17,
+     0.55,
+     0.12,
+     1.26,
+     1.27,
+     0.59,
+     0.63,
+     0.55,
+     0.91,
+     0.49
+    ],
+    "max_adjacent_shift_px": 1.27,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/22.JPG",
+     "sha256": "9129c5c86ef1d8261ecffe8416b9bac5c2faeaacac1e1b21a779c25ffbcdc25d",
+     "size": [
+      4000,
+      6000
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      4,
+      9,
+      14,
+      18
+     ],
+     "three": [
+      0,
+      9,
+      18
+     ],
+     "two": [
+      0,
+      18
+     ],
+     "close": [
+      8,
+      9,
+      10
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.46,
+      "x": 0.39867,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.644,
+      "x": 0.61333,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.644,
+      "x": 0.61333,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_28",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/1.JPG",
+     "sha256": "748cfe6874877ac46275167a4c2de8dd77cb5c11209bedab074badb56c205def",
+     "label": "1.JPG",
+     "mean_luma": 0.12353,
+     "pct_near_black": 50.445,
+     "pct_near_white": 0.016
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/2.JPG",
+     "sha256": "33736c10592b2aa6acd14c14baa2aaa34130f77fa031787ae636fb7508503881",
+     "label": "2.JPG",
+     "mean_luma": 0.177529,
+     "pct_near_black": 37.665,
+     "pct_near_white": 0.15
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/3.JPG",
+     "sha256": "e22886a2e93b06d075db82ad33bb7bc8106a53d09c377ba9319bd9695fef8e40",
+     "label": "3.JPG",
+     "mean_luma": 0.270038,
+     "pct_near_black": 21.217,
+     "pct_near_white": 0.314
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/4.JPG",
+     "sha256": "359f0b86ef5a0521fe1e59901d18b6445e1ee708e735de8f37f85557249761ab",
+     "label": "4.JPG",
+     "mean_luma": 0.359758,
+     "pct_near_black": 16.629,
+     "pct_near_white": 0.98
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/5.JPG",
+     "sha256": "cb1ce310569a0896bc16e10e6359b19e9636c37a328381b6f366d0f06e2249ae",
+     "label": "5.JPG",
+     "mean_luma": 0.466853,
+     "pct_near_black": 9.7,
+     "pct_near_white": 4.532
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/6.JPG",
+     "sha256": "d2118822b7a27889a8608aeed1d371c35470f206d85818fa98a4c89cde3af245",
+     "label": "6.JPG",
+     "mean_luma": 0.56532,
+     "pct_near_black": 5.495,
+     "pct_near_white": 15.006
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/8.JPG",
+     "sha256": "01f931e10b956addab06e5cc3fb2434b012b6a5eb530ad66508a955c66621eeb",
+     "label": "8.JPG",
+     "mean_luma": 0.705123,
+     "pct_near_black": 1.103,
+     "pct_near_white": 31.851
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/7.JPG",
+     "sha256": "3fb5a2ea0e9c6577300bb7fa5e0b883fed1cf68e36c01714377ecdf5ceac0289",
+     "label": "7.JPG",
+     "mean_luma": 0.783464,
+     "pct_near_black": 0.012,
+     "pct_near_white": 42.116
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/28/9.JPG",
+     "sha256": "2428a1ebd6287be9a056ae3279d6fcf802f0e3f02c90bc00fb5781f6d3b0a543",
+     "label": "9.JPG",
+     "mean_luma": 0.847762,
+     "pct_near_black": 0.0,
+     "pct_near_white": 53.602
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     1.23,
+     0.07,
+     2.49,
+     0.63,
+     1.37,
+     0.65,
+     0.46,
+     0.48
+    ],
+    "max_adjacent_shift_px": 2.49,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/28.JPG",
+     "sha256": "013b01476fab5980fb91ee2cddf602615ff61e65d495af5f6b91bd87edb905d9",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.55263,
+      "x": 0.79825,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.64474,
+      "x": 0.33772,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.55263,
+      "x": 0.79825,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_39",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/2.JPG",
+     "sha256": "7a0e860b9473aa95f6ecc9fa3b5d2f27f9a8ee94bfd4b147e46236cf4785de91",
+     "label": "2.JPG",
+     "mean_luma": 0.025977,
+     "pct_near_black": 96.171,
+     "pct_near_white": 0.2
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/1.JPG",
+     "sha256": "a312f2e7d0d8b694a30d29520263c64c192463da25911dbce55c1d3d00c2aeb1",
+     "label": "1.JPG",
+     "mean_luma": 0.034324,
+     "pct_near_black": 95.449,
+     "pct_near_white": 0.392
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/3.JPG",
+     "sha256": "6e6d728ccfa778bd5c79825314432f0834e3ca593a53621f3bbc4d7bbd2e5b12",
+     "label": "3.JPG",
+     "mean_luma": 0.046498,
+     "pct_near_black": 90.616,
+     "pct_near_white": 0.703
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/5.JPG",
+     "sha256": "aefeffb33379b401ac5ec161d3313882d9334e6e65253cd76f947853cbe88608",
+     "label": "5.JPG",
+     "mean_luma": 0.203911,
+     "pct_near_black": 9.345,
+     "pct_near_white": 2.149
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/4.JPG",
+     "sha256": "e2cff383af57189a05081dde96e4952def3ede6e5c1931bf2d64f7daf0dabb63",
+     "label": "4.JPG",
+     "mean_luma": 0.298693,
+     "pct_near_black": 2.809,
+     "pct_near_white": 2.577
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/6.JPG",
+     "sha256": "59c82963dc29e5486efe1c9558c373de8bf31c834d68c558ac932f1663166350",
+     "label": "6.JPG",
+     "mean_luma": 0.415647,
+     "pct_near_black": 0.369,
+     "pct_near_white": 3.106
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/8.JPG",
+     "sha256": "a024e362407d5c1157b53084528639a4676439f3ec571dd423a4581e8edf847c",
+     "label": "8.JPG",
+     "mean_luma": 0.679664,
+     "pct_near_black": 0.0,
+     "pct_near_white": 6.086
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/7.JPG",
+     "sha256": "e654ae8d5d93ebbac940e6ffdbbbd1639a99d3b5cee971de722e0e0f7e3076ad",
+     "label": "7.JPG",
+     "mean_luma": 0.799548,
+     "pct_near_black": 0.0,
+     "pct_near_white": 17.575
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/39/9.JPG",
+     "sha256": "c48da4afdae5df53bb90a27921a048045cbe4f93a64f78c8e870a980f2c6f9e7",
+     "label": "9.JPG",
+     "mean_luma": 0.892799,
+     "pct_near_black": 0.0,
+     "pct_near_white": 46.158
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.29,
+     0.6,
+     0.51,
+     1.22,
+     0.47,
+     0.25,
+     0.36,
+     0.18
+    ],
+    "max_adjacent_shift_px": 1.22,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/39.JPG",
+     "sha256": "8458cce5eb693591893c21d279b0611cff05560cf6e370ac8d2ce19d575f6c26",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.46053,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.50658,
+      "x": 0.0,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.73684,
+      "x": 0.73684,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_42",
+   "width": 3900,
+   "height": 2616,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/1.JPG",
+     "sha256": "afe859b93825e96910b612392bd795a99ba3c217e4672b853c3b18419dec6355",
+     "label": "1.JPG",
+     "mean_luma": 0.084259,
+     "pct_near_black": 61.145,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/2.JPG",
+     "sha256": "058536f117039a7173e7aa7500baed9f418e185c21a53898525c4eda21b5abe7",
+     "label": "2.JPG",
+     "mean_luma": 0.145636,
+     "pct_near_black": 15.837,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/3.JPG",
+     "sha256": "15ad736711b37ae8820af9df01ef5744ccf76ad6227eca0126bd2f5be13573fd",
+     "label": "3.JPG",
+     "mean_luma": 0.273351,
+     "pct_near_black": 4.421,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/4.JPG",
+     "sha256": "62b2c283100f35c0be6caef317a082b63f601d00d8522852f28350ebece9404e",
+     "label": "4.JPG",
+     "mean_luma": 0.407699,
+     "pct_near_black": 1.823,
+     "pct_near_white": 0.044
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/5.JPG",
+     "sha256": "b80568231ebc030239556bf694ecd3650aba7623b02fca1adef24b5c248c360b",
+     "label": "5.JPG",
+     "mean_luma": 0.559871,
+     "pct_near_black": 0.104,
+     "pct_near_white": 7.704
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/6.JPG",
+     "sha256": "009e1eb04f7b8dab720562ea01ca713ef08e926c1f8ae544f8b6eddef0d127e7",
+     "label": "6.JPG",
+     "mean_luma": 0.747586,
+     "pct_near_black": 0.0,
+     "pct_near_white": 21.518
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/42/7.JPG",
+     "sha256": "dc0aa885a13b07271a808736efe7bb75a0d7fb4765a1319abb31c3a317a8f1d2",
+     "label": "7.JPG",
+     "mean_luma": 0.855359,
+     "pct_near_black": 0.0,
+     "pct_near_white": 29.13
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.12,
+     0.33,
+     0.18,
+     0.12,
+     0.31,
+     0.23
+    ],
+    "max_adjacent_shift_px": 0.33,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/42.JPG",
+     "sha256": "8af730cd072f6006a18f2f065aae28f59fce64f36fcd3f0bc80e9e2dd2f14dad",
+     "size": [
+      2616,
+      3900
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.0,
+      "x": 0.67623,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.18349,
+      "x": 0.58402,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.0,
+      "x": 0.15369,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_78",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/2.JPG",
+     "sha256": "98da46993ca3c058355ffec70119bcab8fbabbeb5c1b7c1cf5c968c36d4d5f08",
+     "label": "2.JPG",
+     "mean_luma": 0.115733,
+     "pct_near_black": 70.37,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/1.JPG",
+     "sha256": "510ccdf3a91282368fec1e93352f71338b1a3a5e87a08cb04da92af950ea1eee",
+     "label": "1.JPG",
+     "mean_luma": 0.15731,
+     "pct_near_black": 67.641,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/3.JPG",
+     "sha256": "a67a57b66015a1d7f678dbe8c7a97fe6cf7e6262b387bf8b8d3e41226ee2aa90",
+     "label": "3.JPG",
+     "mean_luma": 0.198688,
+     "pct_near_black": 64.09,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/5.JPG",
+     "sha256": "606e2ae1fd9294ec6d2c10f3ac13c5732958a7f64526c1dcf4b83a98a0e05a16",
+     "label": "5.JPG",
+     "mean_luma": 0.246369,
+     "pct_near_black": 56.169,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/4.JPG",
+     "sha256": "57e748d22a80b44bd052604fc79a7fd8279821a7b4c6c1358a7ffaf5c5ad462b",
+     "label": "4.JPG",
+     "mean_luma": 0.296964,
+     "pct_near_black": 44.194,
+     "pct_near_white": 8.873
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/6.JPG",
+     "sha256": "f5140772fc823685e5fad877979fc20adfc37758c7f45d3146b425395905dd88",
+     "label": "6.JPG",
+     "mean_luma": 0.341456,
+     "pct_near_black": 27.781,
+     "pct_near_white": 24.7
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/8.JPG",
+     "sha256": "258497c36cf284b0f7af85bd32462ade85732aa023b632e08d8c4ecc8eb8b21e",
+     "label": "8.JPG",
+     "mean_luma": 0.552287,
+     "pct_near_black": 0.209,
+     "pct_near_white": 28.404
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/7.JPG",
+     "sha256": "6bb80c8e861a27a4b63a6412d2b9d7c5a8010b02e6509a1b3e3da678e3aff2b4",
+     "label": "7.JPG",
+     "mean_luma": 0.630454,
+     "pct_near_black": 0.004,
+     "pct_near_white": 30.46
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/78/9.JPG",
+     "sha256": "c9241db34d714652ae56a33dd6b473ede534e3ce83d77140b94330f238ce7a49",
+     "label": "9.JPG",
+     "mean_luma": 0.714315,
+     "pct_near_black": 0.0,
+     "pct_near_white": 33.729
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     3.08,
+     2.7,
+     3.17,
+     0.76,
+     1.55,
+     5.61,
+     0.65,
+     0.64
+    ],
+    "max_adjacent_shift_px": 5.61,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/78.JPG",
+     "sha256": "129697ac9fbcca5dc83b88d3b9fb1a8ebe6e85ff32baa49fa04a999071c4f223",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.36842,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.78289,
+      "x": 0.55263,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.36842,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_95",
+   "width": 4896,
+   "height": 3264,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/1.JPG",
+     "sha256": "c3cff59fe9d5a1517b00666871e42d5b77335dfcd59384994c35227c1bf82ca6",
+     "label": "1.JPG",
+     "mean_luma": 0.019457,
+     "pct_near_black": 94.219,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/2.JPG",
+     "sha256": "16c391c01ea00788cf2d990795b2bd25a1b7aac12d7fb0343d18cfefd86edadc",
+     "label": "2.JPG",
+     "mean_luma": 0.056794,
+     "pct_near_black": 55.592,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/3.JPG",
+     "sha256": "31bfed29b36dd34ed7c5ddac54ffd3a644dfaaec269b0d7487bc2795b920968f",
+     "label": "3.JPG",
+     "mean_luma": 0.15918,
+     "pct_near_black": 24.661,
+     "pct_near_white": 0.009
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/4.JPG",
+     "sha256": "61b089f04c976a2b4ab010b00ff2e13bfc2b09ad5861c207741df7427bc86050",
+     "label": "4.JPG",
+     "mean_luma": 0.377394,
+     "pct_near_black": 1.792,
+     "pct_near_white": 1.499
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/5.JPG",
+     "sha256": "a182227b9dfeaf9f413f40bf1d1ad4a66fe1df0eb50ce7b8a46129b272e88ce3",
+     "label": "5.JPG",
+     "mean_luma": 0.667436,
+     "pct_near_black": 0.0,
+     "pct_near_white": 23.041
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/6.JPG",
+     "sha256": "76357c0b435408e953796bf54851487ef9af1d303c3143ffd48e214e15d71366",
+     "label": "6.JPG",
+     "mean_luma": 0.884264,
+     "pct_near_black": 0.0,
+     "pct_near_white": 58.778
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/95/7.JPG",
+     "sha256": "0fce1de8995df3ff8349b8e517ec407efd7420ee173ff526c1f15a3fa66a39d3",
+     "label": "7.JPG",
+     "mean_luma": 0.986588,
+     "pct_near_black": 0.0,
+     "pct_near_white": 91.054
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     3.75,
+     4.02,
+     4.17,
+     4.6,
+     4.17,
+     4.45
+    ],
+    "max_adjacent_shift_px": 4.6,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/95.JPG",
+     "sha256": "5d71e113ef0f0c2f222e37dfe1ad7e3f492922da06f28fae25cf5b0dc7dc01cb",
+     "size": [
+      3264,
+      4896
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.79167,
+      "x": 0.21732,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.37255,
+      "x": 0.58987,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.51225,
+      "x": 0.83824,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_99",
+   "width": 4896,
+   "height": 3264,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/1.JPG",
+     "sha256": "595fd4cd61ca7527cb6698972ba1ce5a4eef3321cbc0e3bc3fb72b8d5e52f40e",
+     "label": "1.JPG",
+     "mean_luma": 0.144118,
+     "pct_near_black": 20.535,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/2.JPG",
+     "sha256": "d92b59b25de08490c79d231e374edccfba663139cf8870901ae9031c8a8caa20",
+     "label": "2.JPG",
+     "mean_luma": 0.233363,
+     "pct_near_black": 11.526,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/3.JPG",
+     "sha256": "0f5123873ddf9759d40fb60a29f4615374929c4afb68c28af848654296777923",
+     "label": "3.JPG",
+     "mean_luma": 0.358798,
+     "pct_near_black": 3.016,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/4.JPG",
+     "sha256": "82f1ed6968c932d98dd26f3976441a3aebdcb9ce3e72df4a7092f871a40707f2",
+     "label": "4.JPG",
+     "mean_luma": 0.517513,
+     "pct_near_black": 0.012,
+     "pct_near_white": 1.023
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/5.JPG",
+     "sha256": "3c451841ad83c9a71616f46577203d87b10c4c938b409d7a01a9d40196647569",
+     "label": "5.JPG",
+     "mean_luma": 0.677758,
+     "pct_near_black": 0.0,
+     "pct_near_white": 15.509
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/6.JPG",
+     "sha256": "6c97564e4bc1d0834dfa9e382f930dabafe1a3df5c48af6b4effa80f1acd4da3",
+     "label": "6.JPG",
+     "mean_luma": 0.806277,
+     "pct_near_black": 0.0,
+     "pct_near_white": 47.215
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/99/7.JPG",
+     "sha256": "3900cecd4f18d29106058cc8de37f4cdf9b4a8e1db31db9e923805d4ad8bc232",
+     "label": "7.JPG",
+     "mean_luma": 0.890594,
+     "pct_near_black": 0.0,
+     "pct_near_white": 61.888
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     4.04,
+     4.23,
+     4.46,
+     4.06,
+     4.48,
+     4.05
+    ],
+    "max_adjacent_shift_px": 4.48,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/99.JPG",
+     "sha256": "684879401d4991f7fa4650fb877d8160bbfb85290c45ea867f77935860b1ebbc",
+     "size": [
+      3264,
+      4896
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.0,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.69853,
+      "x": 0.77614,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.23284,
+      "x": 0.09314,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_115",
+   "width": 4896,
+   "height": 3264,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/1.JPG",
+     "sha256": "f215984564e8cd3d7b49e3f97e6cb0eca04dd9e20c9bbb3e8d1def5470a16d5e",
+     "label": "1.JPG",
+     "mean_luma": 0.018593,
+     "pct_near_black": 97.994,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/2.JPG",
+     "sha256": "c224bc9e1189a032abfd374c73e5cec987b8359d900ddb7bec05ef5539ed8b79",
+     "label": "2.JPG",
+     "mean_luma": 0.047496,
+     "pct_near_black": 57.174,
+     "pct_near_white": 0.006
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/3.JPG",
+     "sha256": "179116038ef4d2bcd835e470731753397b7d5b19781922504291584c5b1927b1",
+     "label": "3.JPG",
+     "mean_luma": 0.142131,
+     "pct_near_black": 14.715,
+     "pct_near_white": 0.03
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/4.JPG",
+     "sha256": "577411b90bdc916ab549b11a119b61f0c6c3a9c5685c33299b044d00ec1b1a1a",
+     "label": "4.JPG",
+     "mean_luma": 0.368802,
+     "pct_near_black": 1.9,
+     "pct_near_white": 0.206
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/5.JPG",
+     "sha256": "6ad0df5aaa0cca20e09c7dd3834d6509c94789117a8238407e402870f9d96a29",
+     "label": "5.JPG",
+     "mean_luma": 0.701875,
+     "pct_near_black": 0.005,
+     "pct_near_white": 17.441
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/6.JPG",
+     "sha256": "87f3edcdfcf95258bb83702f6a07516ed79da3d8a3d1b079c606b378b0471e7c",
+     "label": "6.JPG",
+     "mean_luma": 0.916543,
+     "pct_near_black": 0.0,
+     "pct_near_white": 64.071
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/115/7.JPG",
+     "sha256": "0156a3e27c54ad749b3b9c75369ab2ee16b99ca00e3916178028d16ecef3bb8a",
+     "label": "7.JPG",
+     "mean_luma": 0.987988,
+     "pct_near_black": 0.0,
+     "pct_near_white": 93.535
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     4.48,
+     4.08,
+     4.02,
+     3.22,
+     4.79,
+     4.14
+    ],
+    "max_adjacent_shift_px": 4.79,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/115.JPG",
+     "sha256": "1431cf35cf6ff7f84a04db09020bafa2fb48c0d84b4dc19e56c06bdedf6d79b4",
+     "size": [
+      3264,
+      4896
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.79167,
+      "x": 0.65196,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.0,
+      "x": 0.86928,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.79167,
+      "x": 0.65196,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_117",
+   "width": 3008,
+   "height": 2008,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/1.JPG",
+     "sha256": "a645048114bc2edc7a7815f2e7b006d05baff6e8229d585321020cfe88dbc198",
+     "label": "1.JPG",
+     "mean_luma": 0.073606,
+     "pct_near_black": 51.904,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/2.JPG",
+     "sha256": "3e85b4e6d85a9d34f7c4bc831b38cc9ccb02c09bc2996417fbce77c8836ad393",
+     "label": "2.JPG",
+     "mean_luma": 0.133178,
+     "pct_near_black": 25.638,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/3.JPG",
+     "sha256": "d4b011dba984eadecfb09ba4391912cae17127d4d911673e26c9fba0cdf2ff44",
+     "label": "3.JPG",
+     "mean_luma": 0.264709,
+     "pct_near_black": 3.762,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/4.JPG",
+     "sha256": "7766941d3933c70a70dc0ba13b566439766bc6ad7cfecc3d25463fac295d0a99",
+     "label": "4.JPG",
+     "mean_luma": 0.401701,
+     "pct_near_black": 0.252,
+     "pct_near_white": 0.127
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/5.JPG",
+     "sha256": "201a863d3a9d9f8d0ce654de31f8a6ce80d39d5dbe10de055c6e38d636d94915",
+     "label": "5.JPG",
+     "mean_luma": 0.560352,
+     "pct_near_black": 0.039,
+     "pct_near_white": 3.107
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/6.JPG",
+     "sha256": "cf97fac9aa39ef68377e1d5a0411d8f9f10ef37e23f2bce97e61a76ed41ade30",
+     "label": "6.JPG",
+     "mean_luma": 0.76022,
+     "pct_near_black": 0.0,
+     "pct_near_white": 22.983
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/117/7.JPG",
+     "sha256": "79a4e2854cbddc193d73745f9467e354426200a89a50631745cad13ad86d71b6",
+     "label": "7.JPG",
+     "mean_luma": 0.874248,
+     "pct_near_black": 0.0,
+     "pct_near_white": 42.371
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.08,
+     0.14,
+     0.1,
+     0.06,
+     0.3,
+     0.2
+    ],
+    "max_adjacent_shift_px": 0.3,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/117.JPG",
+     "sha256": "8ab2bcb23704f5e591bd4d479de4f9063fb633cd81074c5cd8e1bcb5d42122af",
+     "size": [
+      2008,
+      3008
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.3506,
+      "x": 0.32181,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.08765,
+      "x": 0.78989,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.1753,
+      "x": 0.2633,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_126",
+   "width": 1280,
+   "height": 960,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/1.JPG",
+     "sha256": "21e2fad3694c7bdc40cd681087180983f6cb2c5f854e6491b31f0ad603a55caf",
+     "label": "1.JPG",
+     "mean_luma": 0.090949,
+     "pct_near_black": 21.568,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/2.JPG",
+     "sha256": "816a990b591c4e4eb890b5efea5b3403b2a91d664ba90606c4438f6a345bebd5",
+     "label": "2.JPG",
+     "mean_luma": 0.167257,
+     "pct_near_black": 6.38,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/3.JPG",
+     "sha256": "0b069f6627d4b9b58826f68fade96902b320eaa7548e53f97eb5111c54723b0a",
+     "label": "3.JPG",
+     "mean_luma": 0.346134,
+     "pct_near_black": 0.901,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/4.JPG",
+     "sha256": "48d9f77500a1fdfbb86c308c3a3d343c96b99cc16ad20b1494ff5f47528b1fa4",
+     "label": "4.JPG",
+     "mean_luma": 0.521616,
+     "pct_near_black": 0.25,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/5.JPG",
+     "sha256": "f06edb3dfa2e07413f3b784ddab09f55776238746371dd060ae07ae82364d1f2",
+     "label": "5.JPG",
+     "mean_luma": 0.692687,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.245
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/6.JPG",
+     "sha256": "abd0184d04fbaa3171274003bc52862809a02f00bbdc795d9ffd0f516337bd05",
+     "label": "6.JPG",
+     "mean_luma": 0.874166,
+     "pct_near_black": 0.0,
+     "pct_near_white": 33.802
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/126/7.JPG",
+     "sha256": "eb5b256364349e31e4e1d2f4ff40db30d8cf51ca10d1f7d31d8070b23abd183c",
+     "label": "7.JPG",
+     "mean_luma": 0.947596,
+     "pct_near_black": 0.0,
+     "pct_near_white": 71.818
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.07,
+     0.54,
+     0.7,
+     0.81,
+     0.73,
+     0.81
+    ],
+    "max_adjacent_shift_px": 0.81,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/126.JPG",
+     "sha256": "8ff31ec7a24c69cffc18ac9e593250871fbe3df472875fd811c3cc438836a0c7",
+     "size": [
+      960,
+      1280
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.33333,
+      "x": 0.375,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.625,
+      "x": 0.34375,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.54167,
+      "x": 0.03125,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_129",
+   "width": 3648,
+   "height": 2736,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/1.JPG",
+     "sha256": "cecb1c4cf7516b79582e3f6a964a19b275bac580420fa967f9c1a4288c016462",
+     "label": "1.JPG",
+     "mean_luma": 0.110151,
+     "pct_near_black": 39.663,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/2.JPG",
+     "sha256": "9893b81c60a03dd85841bd6c057142d9cd08370d5b75325e5ba2b815815af057",
+     "label": "2.JPG",
+     "mean_luma": 0.184039,
+     "pct_near_black": 21.365,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/3.JPG",
+     "sha256": "50f3a9972558cd4cf45b0a270ae7dd159aed8614b3132886c2f21a7273a6146e",
+     "label": "3.JPG",
+     "mean_luma": 0.32051,
+     "pct_near_black": 3.261,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/4.JPG",
+     "sha256": "e895806f10f868ba8460dbd2467fc87e66c03bbe63e79b4d3cb64608962f9898",
+     "label": "4.JPG",
+     "mean_luma": 0.454542,
+     "pct_near_black": 0.118,
+     "pct_near_white": 7.155
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/5.JPG",
+     "sha256": "10f39e083117a3f67e5c97fa20b389d4b35b399ece724f48cdb47ae0db09e966",
+     "label": "5.JPG",
+     "mean_luma": 0.596731,
+     "pct_near_black": 0.001,
+     "pct_near_white": 17.044
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/6.JPG",
+     "sha256": "4477e9133602ff78481ee9255e4ab6b9b2051c2135a260f7e9161b55f1d43e9b",
+     "label": "6.JPG",
+     "mean_luma": 0.768292,
+     "pct_near_black": 0.0,
+     "pct_near_white": 22.533
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/129/7.JPG",
+     "sha256": "7fad9c4d81dba0f5489419d07cf84b19fefb68e015e7f0f3b36055c604a504be",
+     "label": "7.JPG",
+     "mean_luma": 0.870198,
+     "pct_near_black": 0.0,
+     "pct_near_white": 38.563
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.32,
+     0.56,
+     0.25,
+     0.12,
+     0.06,
+     0.15
+    ],
+    "max_adjacent_shift_px": 0.56,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/129.JPG",
+     "sha256": "a06084b0919e9b8b78d73bc01d42bb0e3ef983353031dc8a5b9b5cb3d3fac544",
+     "size": [
+      2736,
+      3648
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.0,
+      "x": 0.18421,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.16374,
+      "x": 0.0,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.04094,
+      "x": 0.15351,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_149",
+   "width": 4889,
+   "height": 3220,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/1.JPG",
+     "sha256": "fe6e64e4e9638446bf970a15eeb149923b8a8d2d05fccabab26ed94ddf01eca4",
+     "label": "1.JPG",
+     "mean_luma": 0.107417,
+     "pct_near_black": 12.823,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/2.JPG",
+     "sha256": "8cc15f0af279a8656b945da9f39b4eb8e64aa556537d2b4a7f711101d521e519",
+     "label": "2.JPG",
+     "mean_luma": 0.151612,
+     "pct_near_black": 4.844,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/3.JPG",
+     "sha256": "ed5f40425c512f8c883da2e971839f2644f5064b605f103570452965c475422e",
+     "label": "3.JPG",
+     "mean_luma": 0.269886,
+     "pct_near_black": 0.036,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/4.JPG",
+     "sha256": "857d19b3db45dea67470a4a0122afd776ef79c813ccccd6319b1a31d036d2cd1",
+     "label": "4.JPG",
+     "mean_luma": 0.430263,
+     "pct_near_black": 0.0,
+     "pct_near_white": 1.266
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/5.JPG",
+     "sha256": "1c6440b3e4008aa908669b2a29b26136aac1ceae4683ea07c4c6b3d8ab8f266d",
+     "label": "5.JPG",
+     "mean_luma": 0.604082,
+     "pct_near_black": 0.0,
+     "pct_near_white": 2.478
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/6.JPG",
+     "sha256": "60f7b9f6fbaeb8df75ff5515ba6672db1c7495b7c950fede19e8400577ffaf8f",
+     "label": "6.JPG",
+     "mean_luma": 0.70598,
+     "pct_near_black": 0.0,
+     "pct_near_white": 4.599
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/149/7.JPG",
+     "sha256": "1df7fb6e8152defc7889379aa8394c4af33b51959c156fbbf022817e5ba3e8c0",
+     "label": "7.JPG",
+     "mean_luma": 0.831191,
+     "pct_near_black": 0.0,
+     "pct_near_white": 17.396
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     5.61,
+     5.67,
+     5.77,
+     5.75,
+     5.69,
+     5.69
+    ],
+    "max_adjacent_shift_px": 5.77,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/149.JPG",
+     "sha256": "80ad9b0949475d42b1bfd0e40c03bd78136c0cc4116c0f8442ac07a2d33cab6a",
+     "size": [
+      3220,
+      4889
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51861,
+      "x": 0.68301,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.37717,
+      "x": 0.31046,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.18859,
+      "x": 0.52778,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_155",
+   "width": 4924,
+   "height": 3260,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/1.JPG",
+     "sha256": "8bd9a7d2134a47f1d61e4c554f8bda38cd0532d07f70600d55f1062b6988c829",
+     "label": "1.JPG",
+     "mean_luma": 0.098414,
+     "pct_near_black": 17.733,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/2.JPG",
+     "sha256": "ab4ff3e2a85ce20e56abe5c3a605ff1c2f92cd18d20eeff8ba1062718cb45fbc",
+     "label": "2.JPG",
+     "mean_luma": 0.176886,
+     "pct_near_black": 6.465,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/3.JPG",
+     "sha256": "99d59bdebdfed99e459cfd712cb029c8ff023b68d9702417599da81a48e6627c",
+     "label": "3.JPG",
+     "mean_luma": 0.302904,
+     "pct_near_black": 1.726,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/4.JPG",
+     "sha256": "aceebe86973e2de8b67373f1c5f9b4250ec22e8ce3bba0bb1bddffbd75027e2a",
+     "label": "4.JPG",
+     "mean_luma": 0.472297,
+     "pct_near_black": 0.284,
+     "pct_near_white": 0.696
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/5.JPG",
+     "sha256": "6b15b4d8ca569557924c9eed1c1af77e2eaa11a45d0e1822bc3caffd73a373b7",
+     "label": "5.JPG",
+     "mean_luma": 0.647842,
+     "pct_near_black": 0.096,
+     "pct_near_white": 3.044
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/6.JPG",
+     "sha256": "62204d27999180e78e9055a16a7390ff1d9d1b5df4e6f91b8039414cc9ef76c4",
+     "label": "6.JPG",
+     "mean_luma": 0.799071,
+     "pct_near_black": 0.041,
+     "pct_near_white": 11.842
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/155/7.JPG",
+     "sha256": "b8d3999576b0f2d9e10c4625702896d2225b88d0119d2807fc27eab96ff23788",
+     "label": "7.JPG",
+     "mean_luma": 0.879819,
+     "pct_near_black": 0.026,
+     "pct_near_white": 38.954
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     3.8,
+     3.78,
+     3.93,
+     4.01,
+     3.99,
+     4.01
+    ],
+    "max_adjacent_shift_px": 4.01,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/155.JPG",
+     "sha256": "ff000b1add21de99c1ca6300fbef22706c9a140e47d5980faf8993f019d30bf0",
+     "size": [
+      3260,
+      4924
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.18506,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.27941,
+      "x": 0.64773,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.41912,
+      "x": 0.37013,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_168",
+   "width": 4925,
+   "height": 3261,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/1.JPG",
+     "sha256": "c90d045df99f8f1b45b2a1a741938535f898d6b37428b46be7f20d7cbd68776e",
+     "label": "1.JPG",
+     "mean_luma": 0.109485,
+     "pct_near_black": 15.654,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/2.JPG",
+     "sha256": "2527b8ed6f5d99da3a9b0fd21df14a0072a6d08a54b4c20ab84f97f59ffec885",
+     "label": "2.JPG",
+     "mean_luma": 0.179948,
+     "pct_near_black": 2.259,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/3.JPG",
+     "sha256": "6740a25e2b1e1c0b3df0dfc5b66ae56de0ca37d7471556db9e3a8b16eae03460",
+     "label": "3.JPG",
+     "mean_luma": 0.284186,
+     "pct_near_black": 0.4,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/4.JPG",
+     "sha256": "57a4fbee3a999d8dd609ef8df89b69f742c00cddd62657277f0b558c6f01bd68",
+     "label": "4.JPG",
+     "mean_luma": 0.457938,
+     "pct_near_black": 0.118,
+     "pct_near_white": 0.91
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/5.JPG",
+     "sha256": "f47058fc6a86ef7761276d5832f1a54bdd105a33a151c8b3deb279aca269bce0",
+     "label": "5.JPG",
+     "mean_luma": 0.626469,
+     "pct_near_black": 0.053,
+     "pct_near_white": 1.85
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/6.JPG",
+     "sha256": "f9a11a455e0fce38a5e2073ce77e00cab256580f49cda039def58ac44c83eb3f",
+     "label": "6.JPG",
+     "mean_luma": 0.79457,
+     "pct_near_black": 0.037,
+     "pct_near_white": 11.115
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/168/7.JPG",
+     "sha256": "ea893c1e0467b14aa82fdd52b2dfeccfd9098f36112ebab47dcb8cd2352cc29a",
+     "label": "7.JPG",
+     "mean_luma": 0.865911,
+     "pct_near_black": 0.031,
+     "pct_near_white": 24.016
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     4.05,
+     4.03,
+     3.92,
+     3.77,
+     3.74,
+     3.83
+    ],
+    "max_adjacent_shift_px": 4.05,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/168.JPG",
+     "sha256": "05f780151c0b62dbe9a7eb28418978041e577dcd6c54cfeb2a2e84dc21222e79",
+     "size": [
+      3261,
+      4925
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.21591,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.41912,
+      "x": 0.86364,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.04657,
+      "x": 0.43182,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_173",
+   "width": 6000,
+   "height": 3376,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/1.JPG",
+     "sha256": "57a1d8cb6e136a5480c71ae5fb986fe255b74e242ef3d8fe8fb24beb1cd75c8c",
+     "label": "1.JPG",
+     "mean_luma": 0.1035,
+     "pct_near_black": 52.446,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/3.JPG",
+     "sha256": "7fd8cd3fd3c3a07f8ccd902c05e3f189bc43180276f138e5fd7be8df5e22607d",
+     "label": "3.JPG",
+     "mean_luma": 0.165448,
+     "pct_near_black": 35.908,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/4.JPG",
+     "sha256": "1706994307971a5e8a2b9da7bb828ea28087468337c89acfba760f26d7433049",
+     "label": "4.JPG",
+     "mean_luma": 0.248945,
+     "pct_near_black": 23.628,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/5.JPG",
+     "sha256": "27f09396167e5954697e010c387cfbb69f555ae6a4905c5be6f9d1aede162b19",
+     "label": "5.JPG",
+     "mean_luma": 0.361247,
+     "pct_near_black": 14.633,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/7.JPG",
+     "sha256": "7ef7298591cec7fdf2a8cb2813b7d1cca94d73998234bfe6b9c7184e874ed8c1",
+     "label": "7.JPG",
+     "mean_luma": 0.450646,
+     "pct_near_black": 11.264,
+     "pct_near_white": 0.079
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/6.JPG",
+     "sha256": "f1b4be4ac15769a3c90e3daacd48fa3a30b3471becc0cb08eb5977485e02b7c7",
+     "label": "6.JPG",
+     "mean_luma": 0.485864,
+     "pct_near_black": 10.217,
+     "pct_near_white": 1.204
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/8.JPG",
+     "sha256": "855bb2ae835f0daaeac397456ca12a7026e4bcce42eecb3db23fb4e11e7b3e78",
+     "label": "8.JPG",
+     "mean_luma": 0.576462,
+     "pct_near_black": 6.536,
+     "pct_near_white": 20.419
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/9.JPG",
+     "sha256": "43e6a609a564d0648f71815e03c5ba7a52af906af65cfaa126f4df3779dce4f3",
+     "label": "9.JPG",
+     "mean_luma": 0.692212,
+     "pct_near_black": 2.102,
+     "pct_near_white": 35.955
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/10.JPG",
+     "sha256": "bac3a7b80a22d7d2fe1626d3fc3d70c9667a3d3efc8fa2ecd1b5bb2a9f2a371a",
+     "label": "10.JPG",
+     "mean_luma": 0.792246,
+     "pct_near_black": 0.236,
+     "pct_near_white": 43.549
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/173/2.JPG",
+     "sha256": "4e330a519f535b3b21b2a0fa69f89ad3e114077c87df94f85279d37567fd2d91",
+     "label": "2.JPG",
+     "mean_luma": 0.870753,
+     "pct_near_black": 0.0,
+     "pct_near_white": 61.351
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 10,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.68,
+     0.38,
+     0.42,
+     1.68,
+     1.71,
+     2.0,
+     0.96,
+     0.32,
+     0.56
+    ],
+    "max_adjacent_shift_px": 2.0,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/173.JPG",
+     "sha256": "5bb4b46e22207da5f21b09ca5682a80be4f837880b8a8ce4a2b62054d7ba5635",
+     "size": [
+      3376,
+      6000
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      7,
+      9
+     ],
+     "three": [
+      0,
+      4,
+      9
+     ],
+     "two": [
+      0,
+      9
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.70853,
+      "x": 0.552,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.76303,
+      "x": 0.15333,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.21801,
+      "x": 0.46,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_274",
+   "width": 2848,
+   "height": 4288,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/1.JPG",
+     "sha256": "6fcdcbf002fce046595db78df8a5fe06eb4c57b2e0b3e4b39e3611347bd11ebc",
+     "label": "1.JPG",
+     "mean_luma": 0.058529,
+     "pct_near_black": 75.563,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/2.JPG",
+     "sha256": "73c73311d0ca59dd91e13f5d452c394332f0c8007c8442b02c3cba8f9dfd5c71",
+     "label": "2.JPG",
+     "mean_luma": 0.099839,
+     "pct_near_black": 58.377,
+     "pct_near_white": 0.623
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/3.JPG",
+     "sha256": "24579789b90393879d8e1c901d10bb1eda3b63a117e951fb081f455a744e87af",
+     "label": "3.JPG",
+     "mean_luma": 0.166851,
+     "pct_near_black": 25.5,
+     "pct_near_white": 1.622
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/4.JPG",
+     "sha256": "50a9bc841adce0f5d1a408b316c9917546441e774831c1ef771d5bba45f0e6b1",
+     "label": "4.JPG",
+     "mean_luma": 0.274269,
+     "pct_near_black": 3.573,
+     "pct_near_white": 3.373
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/5.JPG",
+     "sha256": "0387075fe4e24075cb4d278236f74c975d5ce6b3300de7aff23212b4e3c728bd",
+     "label": "5.JPG",
+     "mean_luma": 0.379588,
+     "pct_near_black": 0.321,
+     "pct_near_white": 7.283
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/6.JPG",
+     "sha256": "afee0b12cc2a9b5483accf541cb6028bc555e4a4d602802c5195422fbe5735d2",
+     "label": "6.JPG",
+     "mean_luma": 0.538181,
+     "pct_near_black": 0.005,
+     "pct_near_white": 11.439
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/7.JPG",
+     "sha256": "dc38e63696a248a5d476ec8c01a784a0c71530dedf95bdcf2f601fd7abae5c5e",
+     "label": "7.JPG",
+     "mean_luma": 0.673808,
+     "pct_near_black": 0.0,
+     "pct_near_white": 19.592
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/8.JPG",
+     "sha256": "762c5d1cc2978395efd3946cfe2a0881217d10bebc032af7352eae605f9da839",
+     "label": "8.JPG",
+     "mean_luma": 0.842834,
+     "pct_near_black": 0.0,
+     "pct_near_white": 36.612
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/274/9.JPG",
+     "sha256": "471d02b229e273394f8a659fb3faf525aaf549d01ff4b28cec28af09fa06396d",
+     "label": "9.JPG",
+     "mean_luma": 0.933169,
+     "pct_near_black": 0.0,
+     "pct_near_white": 61.48
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.31,
+     0.37,
+     0.21,
+     0.12,
+     0.16,
+     0.23,
+     0.31,
+     0.25
+    ],
+    "max_adjacent_shift_px": 0.37,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/274.JPG",
+     "sha256": "5cac903bef7f6c35729ac6e6bf0d736f76b36f510ebfe981d03baefbb5c0e04b",
+     "size": [
+      4288,
+      2848
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.86567,
+      "x": 0.80899,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.80597,
+      "x": 0.04494,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.77612,
+      "x": 0.76404,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_275",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/1.JPG",
+     "sha256": "59907e5fa82da34898d0b5e7833ebdf3105e054c8e754cf3c559f8e3a66e8dba",
+     "label": "1.JPG",
+     "mean_luma": 0.055586,
+     "pct_near_black": 70.574,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/2.JPG",
+     "sha256": "2cc15db6d5a1e2ac4c2c078290e16c79319cbd13bac57cad95032ec370dbce1c",
+     "label": "2.JPG",
+     "mean_luma": 0.104567,
+     "pct_near_black": 37.775,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/3.JPG",
+     "sha256": "c1cea87dd9af0b4742a3216f3efff40a53c86e7df9ffc841a50cda7974dcaab5",
+     "label": "3.JPG",
+     "mean_luma": 0.181655,
+     "pct_near_black": 19.175,
+     "pct_near_white": 0.032
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/4.JPG",
+     "sha256": "2e2aa9e9f3e70af00683526771d271ccf38cbbee1ffc91a92570982d12a2c210",
+     "label": "4.JPG",
+     "mean_luma": 0.285306,
+     "pct_near_black": 4.572,
+     "pct_near_white": 1.025
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/5.JPG",
+     "sha256": "54b7c63f9cad93443ef521f28ab31253dcd22fb01549e4740026de034e7e72b9",
+     "label": "5.JPG",
+     "mean_luma": 0.417007,
+     "pct_near_black": 0.351,
+     "pct_near_white": 5.782
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/6.JPG",
+     "sha256": "dca28bf0df97bb85080b40545176b2c193bfbcaaa104f6209847355f194e05e7",
+     "label": "6.JPG",
+     "mean_luma": 0.574234,
+     "pct_near_black": 0.021,
+     "pct_near_white": 10.981
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/7.JPG",
+     "sha256": "5865a0b6e2f2725313d7a62a441d91fd6f61ded5018c9050ce0a74d160b875b5",
+     "label": "7.JPG",
+     "mean_luma": 0.735437,
+     "pct_near_black": 0.0,
+     "pct_near_white": 22.461
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/8.JPG",
+     "sha256": "c919ede47371edeeae20095500a33b7d4e71bf62a4956b9437c1f3cf88da144e",
+     "label": "8.JPG",
+     "mean_luma": 0.861854,
+     "pct_near_black": 0.0,
+     "pct_near_white": 46.964
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/275/9.JPG",
+     "sha256": "1e4428dd3382607e371ec4f250ef008322e9b6f33525a4b31f92b67f26d20ea8",
+     "label": "9.JPG",
+     "mean_luma": 0.941771,
+     "pct_near_black": 0.0,
+     "pct_near_white": 71.874
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.27,
+     0.45,
+     0.59,
+     0.29,
+     0.37,
+     0.12,
+     0.21,
+     0.09
+    ],
+    "max_adjacent_shift_px": 0.59,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/275.JPG",
+     "sha256": "471bf36b4a6523ba7b871ea78ba5ca498840bcfa33bc89c94575f5a3f5c6a7e1",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.17978,
+      "x": 0.08955,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.76404,
+      "x": 0.65672,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.0,
+      "x": 0.0,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_293",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/2.JPG",
+     "sha256": "60b83cfd16619dc0e7ff27b878eb6177752ac001d37d9f42450e4621d7bdf26e",
+     "label": "2.JPG",
+     "mean_luma": 0.062236,
+     "pct_near_black": 42.195,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/3.JPG",
+     "sha256": "b77c952f20aa647bc47ba7a84c9f480be599150201954f1d49866a697c84edc9",
+     "label": "3.JPG",
+     "mean_luma": 0.117102,
+     "pct_near_black": 30.182,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/1.JPG",
+     "sha256": "182b84e9c03b779a8ca3df705e20ae9334ca0de7353331e92b246c7eb2f658b4",
+     "label": "1.JPG",
+     "mean_luma": 0.196339,
+     "pct_near_black": 14.145,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/4.JPG",
+     "sha256": "5c2ae84129722e85c4523cecced9e5f87344d9e910464e35034fa21f89675b4e",
+     "label": "4.JPG",
+     "mean_luma": 0.31774,
+     "pct_near_black": 4.668,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/5.JPG",
+     "sha256": "14f86aa0d6b41dd4f8904daae344655e3ee3b34cabc87b859c042c839b2eb0bb",
+     "label": "5.JPG",
+     "mean_luma": 0.47752,
+     "pct_near_black": 0.953,
+     "pct_near_white": 0.075
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/6.JPG",
+     "sha256": "293d3bf2ad37121717e7011495b73cae4794db290b52914e5eb276673da57323",
+     "label": "6.JPG",
+     "mean_luma": 0.658727,
+     "pct_near_black": 0.009,
+     "pct_near_white": 9.595
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/7.JPG",
+     "sha256": "4fd25a6000c3e2d1cca488d419c0c257a38ebab7ba0b45fbf67de926b86cb956",
+     "label": "7.JPG",
+     "mean_luma": 0.799047,
+     "pct_near_black": 0.0,
+     "pct_near_white": 46.397
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/8.JPG",
+     "sha256": "d01edbb86d018d5ee74449b79a294d436bde186b5ba60803e0c3e5d079e7c81b",
+     "label": "8.JPG",
+     "mean_luma": 0.891705,
+     "pct_near_black": 0.0,
+     "pct_near_white": 62.852
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/293/9.JPG",
+     "sha256": "04f7eb885625163ba6adcad73d17404016854c548f9bf727248755de139b9b3f",
+     "label": "9.JPG",
+     "mean_luma": 0.951789,
+     "pct_near_black": 0.0,
+     "pct_near_white": 77.136
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.34,
+     0.39,
+     0.34,
+     0.19,
+     0.26,
+     0.11,
+     0.16,
+     0.65
+    ],
+    "max_adjacent_shift_px": 0.65,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/293.JPG",
+     "sha256": "8956868ff1e83dd357dd360713467fc4c88fd0ccaccf65e7e12716118d6b5766",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.35955,
+      "x": 0.68657,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.62921,
+      "x": 0.35821,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.26966,
+      "x": 0.56716,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_294",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/1.JPG",
+     "sha256": "421bf0f214eb97c441a9c17a0eb2028f8456efeaf37db3287b4e594991951f08",
+     "label": "1.JPG",
+     "mean_luma": 0.127035,
+     "pct_near_black": 33.308,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/2.JPG",
+     "sha256": "7a220ff175e83b3d7156cec7f732f8822a32b6dffc180e75adf782c4b3c10e7c",
+     "label": "2.JPG",
+     "mean_luma": 0.205802,
+     "pct_near_black": 25.545,
+     "pct_near_white": 0.115
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/3.JPG",
+     "sha256": "96727b28841a44719d6642f067e3b82f6a0535652d265f5e1fa7e1920576cf86",
+     "label": "3.JPG",
+     "mean_luma": 0.312175,
+     "pct_near_black": 16.608,
+     "pct_near_white": 0.568
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/4.JPG",
+     "sha256": "e7b7d928495faf881c78519c1710674662f393567140e0c58d96cd97a751beca",
+     "label": "4.JPG",
+     "mean_luma": 0.455577,
+     "pct_near_black": 7.688,
+     "pct_near_white": 2.371
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/5.JPG",
+     "sha256": "5905ed7667a310779209dbe9913da9085a41aab2425f3049c17601851e5d808a",
+     "label": "5.JPG",
+     "mean_luma": 0.613076,
+     "pct_near_black": 1.127,
+     "pct_near_white": 19.484
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/6.JPG",
+     "sha256": "104ea6fb2921c2a87454b79c0c4b6af0115cf5a84da74e688bd59810edd85b36",
+     "label": "6.JPG",
+     "mean_luma": 0.738212,
+     "pct_near_black": 0.0,
+     "pct_near_white": 40.591
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/7.JPG",
+     "sha256": "f4e0b8ebcedad52f30879d2186c00db7a08e7173deca94969700ff5f8557c072",
+     "label": "7.JPG",
+     "mean_luma": 0.829471,
+     "pct_near_black": 0.0,
+     "pct_near_white": 61.231
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/8.JPG",
+     "sha256": "b3dab6c623a84237ab6a4a920286bdf6edd1d16575421c5772cfbd4879924bcf",
+     "label": "8.JPG",
+     "mean_luma": 0.890427,
+     "pct_near_black": 0.0,
+     "pct_near_white": 70.245
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/294/9.JPG",
+     "sha256": "ea67690b1cabe3ad3152dcf33e4e8adcdf0cbec0770bd2519cfad54292d86c23",
+     "label": "9.JPG",
+     "mean_luma": 0.943917,
+     "pct_near_black": 0.0,
+     "pct_near_white": 78.07
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     1.45,
+     0.95,
+     0.66,
+     0.34,
+     0.56,
+     0.9,
+     0.67,
+     0.8
+    ],
+    "max_adjacent_shift_px": 1.45,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/294.JPG",
+     "sha256": "96e75c0a7b30283d03f9636aef399f24600acff1b3b6256de39de3f5662fbc67",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.76404,
+      "x": 0.0,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.44944,
+      "x": 0.86567,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.26966,
+      "x": 0.71642,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_309",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/1.JPG",
+     "sha256": "e3028f15353154e97df5d6486d473ca548d0138f275ab59405f42ecf228d87f1",
+     "label": "1.JPG",
+     "mean_luma": 0.005644,
+     "pct_near_black": 97.74,
+     "pct_near_white": 0.001
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/11.JPG",
+     "sha256": "245dbbc0a3ad5cd200ce5a9b9fcb40930b16b75e1ce9441d01328b6756687031",
+     "label": "11.JPG",
+     "mean_luma": 0.009865,
+     "pct_near_black": 95.806,
+     "pct_near_white": 0.046
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/12.JPG",
+     "sha256": "84742a57b2bd723dacca54b7b9aefbf51f250238f22f0acb6a41d9f75514e8dc",
+     "label": "12.JPG",
+     "mean_luma": 0.016056,
+     "pct_near_black": 93.722,
+     "pct_near_white": 0.221
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/13.JPG",
+     "sha256": "69cc122844f06c9285453a653a2ba741c0f2b55cc132c7118a800572407ec5fe",
+     "label": "13.JPG",
+     "mean_luma": 0.025604,
+     "pct_near_black": 91.939,
+     "pct_near_white": 0.232
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/14.JPG",
+     "sha256": "f75ed84398c5ede686a94c1ca3259bf56b19386aad95735cdd5c494f28084c31",
+     "label": "14.JPG",
+     "mean_luma": 0.03747,
+     "pct_near_black": 90.334,
+     "pct_near_white": 0.508
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/15.JPG",
+     "sha256": "08242a4e32d046d492419d9ccf859dd41415efd3584b3a8e744ccca5f93729a8",
+     "label": "15.JPG",
+     "mean_luma": 0.053,
+     "pct_near_black": 88.312,
+     "pct_near_white": 0.969
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/16.JPG",
+     "sha256": "77d149fbd85c9017ea419ee2e37d0a00d1d2ae12fb57b8dd6672692d4ecbb6bd",
+     "label": "16.JPG",
+     "mean_luma": 0.072047,
+     "pct_near_black": 86.125,
+     "pct_near_white": 1.833
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/17.JPG",
+     "sha256": "3a941d0b40012e5df01ec02574e443b9bb8e273b18f1b134daa75a78a5f121af",
+     "label": "17.JPG",
+     "mean_luma": 0.099703,
+     "pct_near_black": 78.706,
+     "pct_near_white": 3.488
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/18.JPG",
+     "sha256": "e3d0927c8931b0e1d6a6ef307ac42537393ad3299d84a2d0e2669ac905553a74",
+     "label": "18.JPG",
+     "mean_luma": 0.136925,
+     "pct_near_black": 56.97,
+     "pct_near_white": 5.592
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/2.JPG",
+     "sha256": "f497a83f504393f6ba5158fca90a966d8acd3d4594861935cdcd75576e0654d5",
+     "label": "2.JPG",
+     "mean_luma": 0.185451,
+     "pct_near_black": 36.692,
+     "pct_near_white": 7.337
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/3.JPG",
+     "sha256": "0111a7b8dc8a3deed4aa408ac187fbb459b5bb71cf48dac22bb5990ef1806d82",
+     "label": "3.JPG",
+     "mean_luma": 0.261266,
+     "pct_near_black": 17.888,
+     "pct_near_white": 9.077
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/4.JPG",
+     "sha256": "190d274d80a606833cf3325e3aa3addf2063a20dbf000039290cd6a13d7c292d",
+     "label": "4.JPG",
+     "mean_luma": 0.355957,
+     "pct_near_black": 2.464,
+     "pct_near_white": 11.155
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/5.JPG",
+     "sha256": "60c4f3eb4da11212bee9a73eb1daa644c940e9c5ed16e54a3a2ac23939112929",
+     "label": "5.JPG",
+     "mean_luma": 0.495279,
+     "pct_near_black": 0.0,
+     "pct_near_white": 13.385
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/6.JPG",
+     "sha256": "3d03a1b253c271e6ff9eea7764967ae1a4b67ac34b31aa6924c24f0228271eae",
+     "label": "6.JPG",
+     "mean_luma": 0.638723,
+     "pct_near_black": 0.0,
+     "pct_near_white": 18.615
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/7.JPG",
+     "sha256": "6f4b71c14f3a27d6f4ce40a3808c032d0e8302f19f7f244b4364d048b231732f",
+     "label": "7.JPG",
+     "mean_luma": 0.770549,
+     "pct_near_black": 0.0,
+     "pct_near_white": 38.107
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/8.JPG",
+     "sha256": "8f081c9831209f743ae88969ac405ae1db22097945e2a4462d8a04635593ffa3",
+     "label": "8.JPG",
+     "mean_luma": 0.8468,
+     "pct_near_black": 0.0,
+     "pct_near_white": 48.395
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/9.JPG",
+     "sha256": "15834189161b6a127e6595918de4ecbcc7b20db68e07b6f69dd0c4b8dcda07a4",
+     "label": "9.JPG",
+     "mean_luma": 0.848124,
+     "pct_near_black": 0.0,
+     "pct_near_white": 48.612
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/309/10.JPG",
+     "sha256": "215a618b65a91f8b1cd80056799a2027372c87ffef651be6a401c821541f4ad4",
+     "label": "10.JPG",
+     "mean_luma": 0.848304,
+     "pct_near_black": 0.0,
+     "pct_near_white": 48.616
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 18,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.1,
+     0.21,
+     0.32,
+     0.56,
+     0.28,
+     0.07,
+     0.37,
+     0.61,
+     1.69,
+     1.31,
+     0.97,
+     0.97,
+     1.06,
+     0.79,
+     0.68,
+     0.06,
+     0.56
+    ],
+    "max_adjacent_shift_px": 1.69,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/309.JPG",
+     "sha256": "63d2802af5369d776c6128cd4c2166042082125f632838ad09e6d34e27c45816",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      4,
+      8,
+      13,
+      17
+     ],
+     "three": [
+      0,
+      8,
+      17
+     ],
+     "two": [
+      0,
+      17
+     ],
+     "close": [
+      7,
+      8,
+      9
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.44944,
+      "x": 0.47761,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.53933,
+      "x": 0.02985,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.53933,
+      "x": 0.53731,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_332",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/1.JPG",
+     "sha256": "22f4bd22561b52a55aadde41f5cb9aa229e6a6559bd1682361d8dce352ba0f7b",
+     "label": "1.JPG",
+     "mean_luma": 0.047656,
+     "pct_near_black": 67.953,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/2.JPG",
+     "sha256": "d0f6023aa104b69cb4647efc6faaba3c24ca88def5b4d31a731893172769b25b",
+     "label": "2.JPG",
+     "mean_luma": 0.085743,
+     "pct_near_black": 24.318,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/3.JPG",
+     "sha256": "631602eccb503dd8c42f8a64fd4c4509d52c8f84c4f4c2057a8e7bb5e31e441b",
+     "label": "3.JPG",
+     "mean_luma": 0.16369,
+     "pct_near_black": 2.455,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/4.JPG",
+     "sha256": "461757757083c2c751393adaa9f578d82cc50a868608f85aa4b577d53bf9df33",
+     "label": "4.JPG",
+     "mean_luma": 0.268252,
+     "pct_near_black": 0.21,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/5.JPG",
+     "sha256": "a412c5bc97fa4351c027b04f6b80db084d8129132bf242bd2ea840c4b68f5a53",
+     "label": "5.JPG",
+     "mean_luma": 0.422427,
+     "pct_near_black": 0.01,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/6.JPG",
+     "sha256": "0d22469dd55887b8f84117b7d7a019caf2b81fce909a60c7ed4b9e8bfee7ac41",
+     "label": "6.JPG",
+     "mean_luma": 0.617674,
+     "pct_near_black": 0.001,
+     "pct_near_white": 0.819
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/7.JPG",
+     "sha256": "9e3fb90dad0a88887ac288faea0c8e41b21c4a2bdc98983767263b021d71ac6d",
+     "label": "7.JPG",
+     "mean_luma": 0.806318,
+     "pct_near_black": 0.0,
+     "pct_near_white": 24.635
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/8.JPG",
+     "sha256": "79398530c17a9248fbcc759bd89f8fd604cb472d9514f0013e30e8c3d5fea5d1",
+     "label": "8.JPG",
+     "mean_luma": 0.938498,
+     "pct_near_black": 0.0,
+     "pct_near_white": 56.71
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/332/9.JPG",
+     "sha256": "20a69a79f34d81ab74a8ea7d3d48cff2052cb809f8878452d9075d30b82ec334",
+     "label": "9.JPG",
+     "mean_luma": 0.990683,
+     "pct_near_black": 0.0,
+     "pct_near_white": 94.917
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.2,
+     0.34,
+     0.21,
+     0.14,
+     0.29,
+     0.53,
+     0.24,
+     0.71
+    ],
+    "max_adjacent_shift_px": 0.71,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/332.JPG",
+     "sha256": "7883563632044b9b752eeb8a4b4abbc8f5101b359889a1e3a4fbdfc8ffac5a3c",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.62921,
+      "x": 0.38806,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.80899,
+      "x": 0.41791,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.7191,
+      "x": 0.38806,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_337",
+   "width": 4288,
+   "height": 2848,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/1.JPG",
+     "sha256": "82b0dd62ef3d04a553a70006ad349b898b9accaba588aebb93f875a3a3c37c96",
+     "label": "1.JPG",
+     "mean_luma": 0.039796,
+     "pct_near_black": 69.683,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/2.JPG",
+     "sha256": "97959b997ddfc13231f6cf5e6e98a603c2f44fe8046d1bad434539b250508265",
+     "label": "2.JPG",
+     "mean_luma": 0.085425,
+     "pct_near_black": 22.113,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/3.JPG",
+     "sha256": "f8a81afac05eaddf0696549baa6c52d2ee19878965c03eb52939417441d87254",
+     "label": "3.JPG",
+     "mean_luma": 0.163752,
+     "pct_near_black": 7.136,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/4.JPG",
+     "sha256": "afd3afbc0db8d71da3f1a94e0cd9b90f14f742b6a313df655b4cfdc12ce3f98d",
+     "label": "4.JPG",
+     "mean_luma": 0.270357,
+     "pct_near_black": 2.102,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/5.JPG",
+     "sha256": "d17e7d03b48dffb251c6144cbc95d704e55bc25fd63661da910e8825c0fd1e3a",
+     "label": "5.JPG",
+     "mean_luma": 0.422295,
+     "pct_near_black": 0.218,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/6.JPG",
+     "sha256": "7b7b51d6bfe4fefbf1d7cb5fb3e3fea866139033457c3f19715711d5593a3cfe",
+     "label": "6.JPG",
+     "mean_luma": 0.620727,
+     "pct_near_black": 0.008,
+     "pct_near_white": 0.056
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/7.JPG",
+     "sha256": "979a3881e74c555e782a6a383df606c029a3c69dc8fc211e464d551c1718b22e",
+     "label": "7.JPG",
+     "mean_luma": 0.812794,
+     "pct_near_black": 0.0,
+     "pct_near_white": 21.026
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/8.JPG",
+     "sha256": "24e4fcc0fc617462a2b66ed543ece9856225d3298542bfbcee3120135fafb9ac",
+     "label": "8.JPG",
+     "mean_luma": 0.932043,
+     "pct_near_black": 0.0,
+     "pct_near_white": 69.381
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/337/9.JPG",
+     "sha256": "2a985df2c68813eb7b890302798970db63b841abe608f40de88884e1b693ea26",
+     "label": "9.JPG",
+     "mean_luma": 0.97775,
+     "pct_near_black": 0.0,
+     "pct_near_white": 89.19
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.35,
+     0.48,
+     0.26,
+     0.08,
+     0.25,
+     0.78,
+     0.57,
+     0.68
+    ],
+    "max_adjacent_shift_px": 0.78,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/337.JPG",
+     "sha256": "9541fa28acbc20adbbd06fc4023e80113e2ae1d66f6d3c2460c280af0e3176c8",
+     "size": [
+      2848,
+      4288
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.62921,
+      "x": 0.41791,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.44944,
+      "x": 0.14925,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.22472,
+      "x": 0.32836,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_339",
+   "width": 4241,
+   "height": 2817,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/1.JPG",
+     "sha256": "3a96b43fba1f8c1a49d66b5e14021155515b4f92944da1cfc498f770f34b2c38",
+     "label": "1.JPG",
+     "mean_luma": 0.04707,
+     "pct_near_black": 67.116,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/2.JPG",
+     "sha256": "77694b07bfe5b6165ff360802b84c2be1e2f3d58239cdce28a0b4ce50f95b487",
+     "label": "2.JPG",
+     "mean_luma": 0.094275,
+     "pct_near_black": 34.175,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/3.JPG",
+     "sha256": "665bd3cdaaf3d62784a44ea12bd4cc01d2ca5b55988dbecd89d68787ad966863",
+     "label": "3.JPG",
+     "mean_luma": 0.169825,
+     "pct_near_black": 12.199,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/4.JPG",
+     "sha256": "0c2ed98214620385cb9d876a6b7386de99a556c2a20ad93f10d26fb2143aeaa3",
+     "label": "4.JPG",
+     "mean_luma": 0.281305,
+     "pct_near_black": 2.666,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/5.JPG",
+     "sha256": "d99f3511252dd88837c4453095c6eab9a692d7c170c6e1e2683d6c42c4576e48",
+     "label": "5.JPG",
+     "mean_luma": 0.421212,
+     "pct_near_black": 0.274,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/6.JPG",
+     "sha256": "f25df0bd3baee644c57739f74d2b256dcae7641f221f0509de01d495b18569ec",
+     "label": "6.JPG",
+     "mean_luma": 0.606002,
+     "pct_near_black": 0.006,
+     "pct_near_white": 10.63
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/7.JPG",
+     "sha256": "5b1929c4a7dc8b21ca6b767d606b7c22cfbd08e729cfe3eea8c65724ef1ea166",
+     "label": "7.JPG",
+     "mean_luma": 0.771491,
+     "pct_near_black": 0.0,
+     "pct_near_white": 24.604
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/8.JPG",
+     "sha256": "5b7c5efd289bfe2d39287dfe1e6dae19af6a495381bdae5575800df4141e4ca7",
+     "label": "8.JPG",
+     "mean_luma": 0.894246,
+     "pct_near_black": 0.0,
+     "pct_near_white": 53.977
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/339/9.JPG",
+     "sha256": "eff77373f820d6e49a8efe90434064961590067cbf514c85900982762bb10aa7",
+     "label": "9.JPG",
+     "mean_luma": 0.961573,
+     "pct_near_black": 0.0,
+     "pct_near_white": 79.239
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.14,
+     0.29,
+     0.07,
+     0.13,
+     0.26,
+     0.23,
+     0.19,
+     0.3
+    ],
+    "max_adjacent_shift_px": 0.3,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/339.JPG",
+     "sha256": "a185e3b7ad2ab000e997e037f128ab42a24d506cb21499684ddcafeca384b38a",
+     "size": [
+      2817,
+      4241
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.27195,
+      "x": 0.87382,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.67989,
+      "x": 0.30132,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.36261,
+      "x": 0.24105,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_344",
+   "width": 4241,
+   "height": 2817,
+   "exposures": [
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/1.JPG",
+     "sha256": "9cbe8f7b7a4979263c9058908322ec31a3944878bfabf2f747f2949783b1d575",
+     "label": "1.JPG",
+     "mean_luma": 0.043254,
+     "pct_near_black": 81.639,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/2.JPG",
+     "sha256": "2ff208066d70daebbb5f1d7ceb934ff01d2bf43cd95533e9700e8265f2f7e1f8",
+     "label": "2.JPG",
+     "mean_luma": 0.069586,
+     "pct_near_black": 49.177,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/3.JPG",
+     "sha256": "c47abe377fc4996c8b4e8f809bd7053ab23fca5689bd5864d3883e693a709a8f",
+     "label": "3.JPG",
+     "mean_luma": 0.133429,
+     "pct_near_black": 19.182,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/4.JPG",
+     "sha256": "54dbedf42c0fef053f679f51eb785207254cbc4ed6050c10a32981227c85a6bf",
+     "label": "4.JPG",
+     "mean_luma": 0.225101,
+     "pct_near_black": 10.123,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/5.JPG",
+     "sha256": "a9672b2089599a3d1b6d5abb0cc6e4d463d940f6a494a395aa53522b6d372b65",
+     "label": "5.JPG",
+     "mean_luma": 0.348012,
+     "pct_near_black": 2.976,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/6.JPG",
+     "sha256": "b7ef3de1283c9ed475992b853f3852233040ca208d8297034b6e6f430ab9be5b",
+     "label": "6.JPG",
+     "mean_luma": 0.508333,
+     "pct_near_black": 0.433,
+     "pct_near_white": 7.308
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/7.JPG",
+     "sha256": "dec8757860338a587843834c39ce72c239f71f8903c390bd237993b16fa96b29",
+     "label": "7.JPG",
+     "mean_luma": 0.681154,
+     "pct_near_black": 0.002,
+     "pct_near_white": 15.683
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/8.JPG",
+     "sha256": "895522ce3e0714a82ad4285e10fce8b812549fcbc163be23ad4403b89297efc2",
+     "label": "8.JPG",
+     "mean_luma": 0.830575,
+     "pct_near_black": 0.0,
+     "pct_near_white": 28.998
+    },
+    {
+     "path": "data/SICE_Part1/Dataset_Part1/344/9.JPG",
+     "sha256": "67a5ba9a53195e4f072ad3bf1fe06cddc47d1ab6bbac025b0adeacd277d986e7",
+     "label": "9.JPG",
+     "mean_luma": 0.923321,
+     "pct_near_black": 0.0,
+     "pct_near_white": 73.114
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "k": 9,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.15,
+     0.53,
+     0.24,
+     0.35,
+     0.33,
+     0.16,
+     0.51,
+     0.65
+    ],
+    "max_adjacent_shift_px": 0.65,
+    "reference": {
+     "path": "data/SICE_Part1/Dataset_Part1/Label/344.JPG",
+     "sha256": "6c068819f6430f131118566f741087cbf9e8607041ff57590cedad1aca3cdd1c",
+     "size": [
+      2817,
+      4241
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "three": [
+      0,
+      4,
+      8
+     ],
+     "two": [
+      0,
+      8
+     ],
+     "close": [
+      3,
+      4,
+      5
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.77054,
+      "x": 0.51224,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.31728,
+      "x": 0.78343,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.77054,
+      "x": 0.87382,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_27",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/1.JPG",
+     "sha256": "223c8b39656d8c27e64128c83f8165a6d4480ac352b517c8fba74e786e81efc5",
+     "label": "1.JPG",
+     "mean_luma": 0.076079,
+     "pct_near_black": 34.95,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/2.JPG",
+     "sha256": "6964f4beb9ebe1be49e20814e356ff7e2c727a186205cabebf36ba556551b8d3",
+     "label": "2.JPG",
+     "mean_luma": 0.119788,
+     "pct_near_black": 13.883,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/3.JPG",
+     "sha256": "2f14e26c0c68a6c6bbbe7afc12e3b6f860afa3112fab6d1e09515ada1b5906e5",
+     "label": "3.JPG",
+     "mean_luma": 0.183571,
+     "pct_near_black": 4.604,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/4.JPG",
+     "sha256": "c9f75ec4f592ececb4d21e32ad5c5b920a77b867aa1e6a0cf459a996730721ff",
+     "label": "4.JPG",
+     "mean_luma": 0.280531,
+     "pct_near_black": 2.322,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/5.JPG",
+     "sha256": "4f71e4c5277d36c72e816c3adae20ceca630c36dace4a89ee823239b97d37326",
+     "label": "5.JPG",
+     "mean_luma": 0.410939,
+     "pct_near_black": 0.38,
+     "pct_near_white": 0.001
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/6.JPG",
+     "sha256": "beafd9ff31ca976f1374b7fafd661805dc30fa0cdfbe6ade9e8ad0b7982036d6",
+     "label": "6.JPG",
+     "mean_luma": 0.560408,
+     "pct_near_black": 0.0,
+     "pct_near_white": 1.594
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/27/7.JPG",
+     "sha256": "c1da46f2afd424e8645a3113ace41691fd029ef03a362d5933740ffb9635aa92",
+     "label": "7.JPG",
+     "mean_luma": 0.713441,
+     "pct_near_black": 0.0,
+     "pct_near_white": 19.124
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.03,
+     0.07,
+     0.1,
+     0.14,
+     0.16,
+     0.24
+    ],
+    "max_adjacent_shift_px": 0.24,
+    "reference": {
+     "path": "data/SICE_Part2/Dataset_Part2/Label/27.JPG",
+     "sha256": "83ba8cdbab3eef3e3e6d516780397f3028800106305b526ebd91a1e101c04891",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.18421,
+      "x": 0.64474,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.85965,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.18421,
+      "x": 0.61404,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_54",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/1.JPG",
+     "sha256": "e4cfcf271849cf31a492d46148f222cc372cc8f34f3623cfd9e70f0d33c2b000",
+     "label": "1.JPG",
+     "mean_luma": 0.070768,
+     "pct_near_black": 17.594,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/2.JPG",
+     "sha256": "946b5e6809da399826be5f4e12be4894670cef6a177dba7bbcf483085c98b963",
+     "label": "2.JPG",
+     "mean_luma": 0.104885,
+     "pct_near_black": 11.261,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/3.JPG",
+     "sha256": "402527d5efa7426526b9114719897a8c29c69252334798d7605d43795a81048f",
+     "label": "3.JPG",
+     "mean_luma": 0.161293,
+     "pct_near_black": 6.091,
+     "pct_near_white": 0.027
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/4.JPG",
+     "sha256": "bddcce792a7d8c4e40ca23eda582088230c1b0f2d61d6e9b65275397140ca2b1",
+     "label": "4.JPG",
+     "mean_luma": 0.253312,
+     "pct_near_black": 2.063,
+     "pct_near_white": 0.083
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/5.JPG",
+     "sha256": "26468b11b8b6993684298d045bc695363d91111d08542b1f6a95d8ac1d82742f",
+     "label": "5.JPG",
+     "mean_luma": 0.392081,
+     "pct_near_black": 0.047,
+     "pct_near_white": 0.189
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/6.JPG",
+     "sha256": "254ebce06bd3df861320a92f770bc274be1d97e76996f8a8a1ea75daecd8ae8d",
+     "label": "6.JPG",
+     "mean_luma": 0.576229,
+     "pct_near_black": 0.0,
+     "pct_near_white": 0.521
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/54/7.JPG",
+     "sha256": "f4b68f25cd4cabbfc3f844be56e205f34dbd8bc5716ec8ba101b8356e06d6364",
+     "label": "7.JPG",
+     "mean_luma": 0.746737,
+     "pct_near_black": 0.0,
+     "pct_near_white": 1.105
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.04,
+     0.1,
+     0.07,
+     0.08,
+     0.08,
+     0.11
+    ],
+    "max_adjacent_shift_px": 0.11,
+    "reference": {
+     "path": "data/SICE_Part2/Dataset_Part2/Label/54.JPG",
+     "sha256": "9ddf8a9ee683f4979f574bfd42d34dc51f0f089b0541fbe6d7bfba1d47f8590a",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.59868,
+      "x": 0.27632,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.18421,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.59868,
+      "x": 0.27632,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_57",
+   "width": 5472,
+   "height": 3648,
+   "exposures": [
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/1.JPG",
+     "sha256": "f3a525abce0b44e54fb870d6149f529340f57114c8a89a261a8eae4c0c40cbf1",
+     "label": "1.JPG",
+     "mean_luma": 0.084505,
+     "pct_near_black": 33.955,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/2.JPG",
+     "sha256": "e4f1fde021740d9bb1953df47a9e5d693230c7828b197b236f8b3370fc1b6dd7",
+     "label": "2.JPG",
+     "mean_luma": 0.133237,
+     "pct_near_black": 11.405,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/3.JPG",
+     "sha256": "64fc1cbbbad57cc87738761f72881172f5b5d9cfc4de1b4de05459ffaf95d555",
+     "label": "3.JPG",
+     "mean_luma": 0.202317,
+     "pct_near_black": 4.145,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/4.JPG",
+     "sha256": "78809f7d2f26fd5dee1b3871a5257a4c846cfdb5552c4cb8653eb85b01277b38",
+     "label": "4.JPG",
+     "mean_luma": 0.301298,
+     "pct_near_black": 1.501,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/5.JPG",
+     "sha256": "a87e65220f4aadda9eb11b5c40d1d4dd16a738a9828f6a38efdc9ba3b15a34d4",
+     "label": "5.JPG",
+     "mean_luma": 0.426685,
+     "pct_near_black": 0.396,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/6.JPG",
+     "sha256": "7db20126ee151a8ab01e72ce9157a1e80a4a2e498d2755b4b00e120b981b53dd",
+     "label": "6.JPG",
+     "mean_luma": 0.562978,
+     "pct_near_black": 0.099,
+     "pct_near_white": 10.574
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/57/7.JPG",
+     "sha256": "a06048fde1937b7dae7f5ef17fec88ec3dea0b89fafbfe7b3540733cb29e1225",
+     "label": "7.JPG",
+     "mean_luma": 0.710316,
+     "pct_near_black": 0.002,
+     "pct_near_white": 27.248
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": true,
+    "adjacent_shift_px": [
+     0.43,
+     0.11,
+     0.39,
+     0.72,
+     1.03,
+     0.85
+    ],
+    "max_adjacent_shift_px": 1.03,
+    "reference": {
+     "path": "data/SICE_Part2/Dataset_Part2/Label/57.JPG",
+     "sha256": "23feb0a61da2baf117bb60af320a9d9e9bb7c6cd340ec599b7b329d602c6c11e",
+     "size": [
+      3648,
+      5472
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.27632,
+      "x": 0.55263,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.64474,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.73684,
+      "x": 0.67544,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_120",
+   "width": 3968,
+   "height": 2232,
+   "exposures": [
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/1.JPG",
+     "sha256": "4a742cfd4b34a4533ac198ebc6530e9837ac4fbd25320e9cec86e63150d02560",
+     "label": "1.JPG",
+     "mean_luma": 0.101268,
+     "pct_near_black": 33.851,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/2.JPG",
+     "sha256": "4659ad380cfef1d70597703cdb3f53f706fcab5ac86c16f5668e7ee2856535f5",
+     "label": "2.JPG",
+     "mean_luma": 0.171399,
+     "pct_near_black": 10.019,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/3.JPG",
+     "sha256": "074c910e4c4c5fbfb506a8f07b64cf0b40de678a5f4cc4221b03a616ce3c0a13",
+     "label": "3.JPG",
+     "mean_luma": 0.317393,
+     "pct_near_black": 0.454,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/7.JPG",
+     "sha256": "17001335597fc3733a7dfab316d4793e2f98d65128cdbd25a1d4dc4ddd5c4942",
+     "label": "7.JPG",
+     "mean_luma": 0.472226,
+     "pct_near_black": 0.0,
+     "pct_near_white": 6.82
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/4.JPG",
+     "sha256": "88b18188cd91fca90b302aeb02b4206a04716413333ba1fbec19daad8d30a803",
+     "label": "4.JPG",
+     "mean_luma": 0.63654,
+     "pct_near_black": 0.0,
+     "pct_near_white": 8.648
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/5.JPG",
+     "sha256": "145fa6d302261c5ed343a1425ed6a770f6b151e854e3ba1826146906913927a9",
+     "label": "5.JPG",
+     "mean_luma": 0.828329,
+     "pct_near_black": 0.0,
+     "pct_near_white": 21.59
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/120/6.JPG",
+     "sha256": "1c3b92b6447d80f669437a19de074bfa184e9ff8a10f09d62743f1ee9785e0a0",
+     "label": "6.JPG",
+     "mean_luma": 0.927175,
+     "pct_near_black": 0.0,
+     "pct_near_white": 57.062
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.15,
+     0.34,
+     0.3,
+     0.25,
+     0.24,
+     0.13
+    ],
+    "max_adjacent_shift_px": 0.34,
+    "reference": {
+     "path": "data/SICE_Part2/Dataset_Part2/Label/120.JPG",
+     "sha256": "f9bf8a7d67b44518759c419337e818cadf0158e769906fe61635a5e0f8849fce",
+     "size": [
+      2232,
+      3968
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.21505,
+      "x": 0.0,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.53763,
+      "x": 0.0,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.32258,
+      "x": 0.21169,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_121",
+   "width": 2854,
+   "height": 2183,
+   "exposures": [
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/1.JPG",
+     "sha256": "7788da9b46d96f78f03bbd3f0a05152b90ece81c46eafe53e016664c5cc7b2bd",
+     "label": "1.JPG",
+     "mean_luma": 0.105185,
+     "pct_near_black": 42.439,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/2.JPG",
+     "sha256": "1313128a68b77b26ab1704dd7fc120a4b94fbf56c32bc5f757b67f0b76682598",
+     "label": "2.JPG",
+     "mean_luma": 0.181384,
+     "pct_near_black": 21.975,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/3.JPG",
+     "sha256": "fceb820291db3b174b9c24ce1b4723b405bc2279c4ceb052daf6759d04e3b92a",
+     "label": "3.JPG",
+     "mean_luma": 0.330415,
+     "pct_near_black": 3.732,
+     "pct_near_white": 0.0
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/7.JPG",
+     "sha256": "67961ba27b1a7d6eb0c1579a057a851eb1e52b4cc5c06e8e39cda0b8df26dbde",
+     "label": "7.JPG",
+     "mean_luma": 0.470913,
+     "pct_near_black": 0.33,
+     "pct_near_white": 3.212
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/4.JPG",
+     "sha256": "7bfe13d0307189943c3a946ee1e4f5200eed0b9fe7098fa952c6594193b549bc",
+     "label": "4.JPG",
+     "mean_luma": 0.620112,
+     "pct_near_black": 0.056,
+     "pct_near_white": 12.05
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/5.JPG",
+     "sha256": "ab5d10dc7fb3e53c3016092c66e19d41acd998cc0780dfbb3eb7236295dde773",
+     "label": "5.JPG",
+     "mean_luma": 0.799914,
+     "pct_near_black": 0.0,
+     "pct_near_white": 34.407
+    },
+    {
+     "path": "data/SICE_Part2/Dataset_Part2/121/6.JPG",
+     "sha256": "2eb365ac8392471eb94527c18ab6b934c6f4e343f29df1dd14c7aa7b715a4109",
+     "label": "6.JPG",
+     "mean_luma": 0.897393,
+     "pct_near_black": 0.0,
+     "pct_near_white": 54.245
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "k": 7,
+    "sizes_agree": true,
+    "file_order_is_luma_order": false,
+    "adjacent_shift_px": [
+     0.24,
+     0.3,
+     0.06,
+     0.2,
+     0.11,
+     0.21
+    ],
+    "max_adjacent_shift_px": 0.3,
+    "reference": {
+     "path": "data/SICE_Part2/Dataset_Part2/Label/121.JPG",
+     "sha256": "b8480682341fb2518a62cf38ac76c1040f16086f163cac0be9a3cfa47fb91ad3",
+     "size": [
+      2183,
+      2854
+     ]
+    },
+    "exposure_sets": {
+     "five": [
+      0,
+      2,
+      3,
+      4,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.20147,
+      "x": 0.70868,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.0,
+      "x": 0.40056,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.16117,
+      "x": 0.80112,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     }
+    }
+   }
+  }
+ ]
+}

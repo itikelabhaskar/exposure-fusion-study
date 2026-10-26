@@ -100,10 +100,16 @@ RESOURCES.update(
             "DeghostingIQADatabase.rar",
         ),
         "sice-part1": DriveArchiveResource(
-            "1HiLtYiyT9R7dR9DRTLRlUUrAicC4zzWN", None, "SICE_Part1", "SICE_Dataset_Part1.rar"
+            "1HiLtYiyT9R7dR9DRTLRlUUrAicC4zzWN",
+            "244e2ef40a18955aa13290d8b76b6ded46cbdbca7c2b070477cbae19712f4a4d",
+            "SICE_Part1",
+            "SICE_Dataset_Part1.rar",
         ),
         "sice-part2": DriveArchiveResource(
-            "16VoHNPAZ5Js19zspjFOsKiGRrfkDgHoN", None, "SICE_Part2", "SICE_Dataset_Part2.rar"
+            "16VoHNPAZ5Js19zspjFOsKiGRrfkDgHoN",
+            "107bc7a8e321d1647439d8f271c4464763e4a1ab76939280854f19fbfe51e729",
+            "SICE_Part2",
+            "SICE_Dataset_Part2.rar",
         ),
     }
 )
