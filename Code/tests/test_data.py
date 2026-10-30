@@ -92,11 +92,17 @@ def test_resize_policy():
 
 def test_crops_find_planted_regions():
     stack = np.full((3, 64, 96, 3), 0.5, np.float32)
-    stack[2, 40:56, 70:86] = 1.0  # highlight in brightest
-    stack[0, 4:20, 4:20] = 0.0  # shadow in darkest
-    stack[1, 30:46, 20:36] = np.indices((16, 16)).sum(0)[..., None] % 2  # texture
+    checker = (np.indices((16, 16)).sum(0)[..., None] % 2).astype(np.float32)
+    stack[2, :, :48] = 1.0  # a large blown-out area in the brightest exposure ...
+    stack[0, 40:56, 20:36] = 0.3 + 0.4 * checker  # ... with detail in the darkest here
+    stack[0, 4:20, 70:86] = 0.0  # shadow in the darkest ...
+    stack[2, 4:20, 70:86] = 0.2 + 0.6 * checker  # ... with detail in the brightest
+    stack[1, 30:46, 60:76] = checker  # texture in the middle exposure
     crops = select_crops(stack, size=16)
     # The 16 px window moves on a 4 px grid, so it lands within 4 px of each planted patch.
-    for kind, (y, x) in {"highlights": (40, 70), "shadows": (4, 4), "texture": (30, 20)}.items():
+    planted = {"highlights": (40, 20), "shadows": (4, 70), "texture": (30, 60)}
+    for kind, (y, x) in planted.items():
         assert abs(crops[kind]["y"] - y) <= 4 and abs(crops[kind]["x"] - x) <= 4, kind
-        assert crops[kind]["size"] == 16
+        assert crops[kind]["size"] == 16 and crops[kind]["informative"]
+    flat = select_crops(np.full((3, 32, 32, 3), 0.5, np.float32), size=16)
+    assert not any(c["informative"] for c in flat.values())
