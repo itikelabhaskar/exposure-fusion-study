@@ -101,6 +101,10 @@ def _write_jobs(path: Path, jobs: list[Job]) -> None:
             handle.write(",".join(fields) + "\n")
 
 
+POLL_S = 1.0
+EXIT_GRACE_S = 30.0  # seconds a finished worker may take to exit
+
+
 def score(
     jobs: list[Job],
     metric: str,
@@ -112,7 +116,9 @@ def score(
 
     Jobs are dealt round-robin to `workers` processes (default: CPU count - 1). A job that
     fails inside MATLAB/Octave gets score NaN and its error message; a worker that dies
-    raises, so a partial result is never mistaken for a complete one.
+    raises, so a partial result is never mistaken for a complete one. Completion is
+    proven by the worker's `.done` marker, written after its CSV is closed, not by its
+    exit code: a worker that hangs on exit after writing it is killed and accepted.
     """
     if metric not in METRICS:
         raise ValueError(f"metric must be one of {METRICS}")
@@ -123,7 +129,7 @@ def score(
         return pd.DataFrame(columns=["id", "score", "seconds", "error"])
     runtime = runtime or find_runtime()
     workers = max(1, min(workers or (os.cpu_count() or 2) - 1, len(jobs)))
-    with tempfile.TemporaryDirectory(prefix="mef_metrics_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="mef_metrics_", ignore_cleanup_errors=True) as tmp:
         tmp = Path(tmp)
         procs = []
         for w in range(workers):
@@ -144,19 +150,39 @@ def score(
                 )
             )
         start = time.monotonic()
-        for proc, log, _, w in procs:
-            remaining = None if timeout is None else max(1.0, timeout - (time.monotonic() - start))
-            try:
-                proc.wait(timeout=remaining)
-            except subprocess.TimeoutExpired:
-                for other, *_ in procs:
-                    other.kill()
-                raise
-            finally:
+        finished: dict[int, float] = {}  # worker -> when its .done marker was first seen
+        try:
+            while True:
+                running = 0
+                for proc, _, out_csv, w in procs:
+                    if proc.poll() is not None:
+                        continue
+                    if Path(f"{out_csv}.done").exists():
+                        # MATLAB on Windows occasionally hangs on exit after its work is
+                        # written; the marker proves the CSV is complete, so stop it.
+                        seen = finished.setdefault(w, time.monotonic())
+                        if time.monotonic() - seen > EXIT_GRACE_S:
+                            proc.kill()
+                            proc.wait()
+                            continue
+                    running += 1
+                if not running:
+                    break
+                if timeout is not None and time.monotonic() - start > timeout:
+                    raise subprocess.TimeoutExpired(runtime.name, timeout)
+                time.sleep(POLL_S)
+        finally:
+            for proc, log, _, _ in procs:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
                 log.close()
-            if proc.returncode:
+        for proc, _, out_csv, w in procs:
+            if not Path(f"{out_csv}.done").exists():
                 text = (tmp / f"log{w}.txt").read_text(encoding="utf-8", errors="replace")
-                raise RuntimeError(f"{runtime.name} worker {w} failed:\n{text[-3000:]}")
+                raise RuntimeError(
+                    f"{runtime.name} worker {w} failed (exit {proc.returncode}):\n{text[-3000:]}"
+                )
         frames = []
         for _, _, out_csv, _ in procs:
             with out_csv.open(encoding="utf-8") as handle:

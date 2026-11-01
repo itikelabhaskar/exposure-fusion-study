@@ -8,6 +8,7 @@ function mef_metrics_batch(jobs_csv, out_csv, metric)
 %             fused images for large scenes were made this way (manifest notes).
 %             Octave's imresize does not antialias, so it differs from MATLAB there.
 %   out_csv:  header "id,score,seconds,error"; one row per job, written as it finishes.
+%             An empty <out_csv>.done is created once every row is written.
 %   metric:   'mef_ssim'  - MEFB's metricsMEF_SSIM pipeline, generalised to K inputs:
 %                           rgb2gray(uint8) per input, double(rgb2gray(fused)),
 %                           mef_ms_ssim with its defaults (3 scales, K = 0.03).
@@ -61,6 +62,8 @@ for j = 1:numel(jobs)
     fflush_portable(fid);
 end
 fclose(fid);
+% Completion marker: the bridge trusts this, not the exit code (see bridge.score).
+fid = fopen([out_csv '.done'], 'w'); fclose(fid);
 end
 
 function seq = load_sequence(paths, reorder, resize)
