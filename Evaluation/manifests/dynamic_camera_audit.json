@@ -1,0 +1,723 @@
+{
+ "schema": 1,
+ "rule": "DeghostingIQA's paper describes aligned (tripod) sequences, so object motion is the\nvariable under study. A scene is flagged for camera motion only if, for some exposure,\nequalised ECC (affine) and equalised SIFT (partial affine, RANSAC) registered against the\nSPD-MEF reference exposure both converge, agree within 1 px, and both move the 5x5\ninterior grid by more than 1.5 px on average (study geometry). Agreement between two\ndifferent estimators guards against moving objects pulling one of them. A flagged scene\ngets a separately reported registered arm; an unflagged one is fused as captured.",
+ "flagged": [],
+ "scenes": [
+  {
+   "id": "Arch",
+   "reference": 3,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.5143906259983845,
+     "sift_px": 0.06687508799910102,
+     "agreement_px": 0.5023029558630637,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.40678823829815886,
+     "sift_px": 0.11723372451245045,
+     "agreement_px": 0.34043686873713624,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.441542414426476,
+     "sift_px": 0.022393159043962843,
+     "agreement_px": 0.4344738755489887,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6066394528064383,
+     "sift_px": 0.05525308424718938,
+     "agreement_px": 0.6384679003821457,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Brunswick",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.8130651844477641,
+     "sift_px": 0.16327608797811755,
+     "agreement_px": 0.6731707810078127,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 1.3729651945263197,
+     "sift_px": 0.33785548899898094,
+     "agreement_px": 1.5666302823317941,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Campus",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.764841914576346,
+     "sift_px": 0.43952298091693753,
+     "agreement_px": 0.49837078937274853,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.8572060095611148,
+     "sift_px": 0.3139143003212262,
+     "agreement_px": 0.7820890472565937,
+     "camera_motion": false
+    },
+    {
+     "exposure": 3,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6421646039217934,
+     "sift_px": 0.4069319045849818,
+     "agreement_px": 0.5657483561286125,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.8265921813510162,
+     "sift_px": 0.7813384267102461,
+     "agreement_px": 0.13431746787138046,
+     "camera_motion": false
+    },
+    {
+     "exposure": 5,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6527056451220473,
+     "sift_px": 0.7645517034703241,
+     "agreement_px": 0.23645029353472274,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Cliff",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.19253957553975287,
+     "sift_px": 0.09668069111270025,
+     "agreement_px": 0.14409971286772907,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.9309003670791195,
+     "sift_px": 0.27742446784037406,
+     "agreement_px": 1.078493329898243,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Forest",
+   "reference": 2,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.2802279216855466,
+     "sift_px": 0.17405590978319718,
+     "agreement_px": 0.14116691536425774,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.18883165244742217,
+     "sift_px": 0.11738492589745297,
+     "agreement_px": 0.1567317333843186,
+     "camera_motion": false
+    },
+    {
+     "exposure": 3,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.339317561467142,
+     "sift_px": 0.43297419103083695,
+     "agreement_px": 0.22326199022342255,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Horse",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 1.2157444545066978,
+     "sift_px": 0.2792759364149908,
+     "agreement_px": 1.1668152442640434,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 1.4985088367329769,
+     "sift_px": 0.39083633918122695,
+     "agreement_px": 1.5184653054574653,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Lady",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.5916705779987186,
+     "sift_px": 0.33116180433911313,
+     "agreement_px": 0.37657222964792547,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 2.441778329698211,
+     "sift_px": 0.6860890892670681,
+     "agreement_px": 2.2122651888697806,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Llandudno",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.21039489023670746,
+     "sift_px": 0.2589224631585687,
+     "agreement_px": 0.20817345399676612,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.22364912303994175,
+     "sift_px": 0.13826540155481537,
+     "agreement_px": 0.11538629215677577,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Men",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6253481083337875,
+     "sift_px": 0.7354556223964123,
+     "agreement_px": 0.3139617848747713,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.4158738099606504,
+     "sift_px": 0.2786585728485822,
+     "agreement_px": 0.18754453859174233,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "NoiseCam",
+   "reference": 8,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.18062091351318443,
+     "sift_px": 0.1814552882368593,
+     "agreement_px": 0.2766167820828836,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.1929895695934655,
+     "sift_px": 0.18994491261506508,
+     "agreement_px": 0.08255824571596937,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.12954828525172704,
+     "sift_px": 0.1555650329221237,
+     "agreement_px": 0.14946819124552038,
+     "camera_motion": false
+    },
+    {
+     "exposure": 3,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.17979591417385216,
+     "sift_px": 0.2300530092342295,
+     "agreement_px": 0.17436526568861338,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.10719619987753744,
+     "sift_px": 0.09838040378383506,
+     "agreement_px": 0.06104789569056072,
+     "camera_motion": false
+    },
+    {
+     "exposure": 5,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.22438266867181675,
+     "sift_px": 0.17115571471349586,
+     "agreement_px": 0.18651566320903684,
+     "camera_motion": false
+    },
+    {
+     "exposure": 6,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.271476452057062,
+     "sift_px": 0.1558770194885703,
+     "agreement_px": 0.2063377160221441,
+     "camera_motion": false
+    },
+    {
+     "exposure": 7,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.12173445830540414,
+     "sift_px": 0.11039077117996833,
+     "agreement_px": 0.1112090651007755,
+     "camera_motion": false
+    },
+    {
+     "exposure": 9,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.17111803548947546,
+     "sift_px": 0.2233316683793311,
+     "agreement_px": 0.17974232934952147,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Office",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.5870270160046133,
+     "sift_px": 0.615401052691013,
+     "agreement_px": 0.31721843573735214,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.2811117208885123,
+     "sift_px": 0.1029905780551786,
+     "agreement_px": 0.20968925662347904,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "ProfJeonEigth",
+   "reference": 2,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.35338973114890043,
+     "sift_px": 0.1968555730196676,
+     "agreement_px": 0.4603264015409147,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.38142805823408943,
+     "sift_px": 0.16179160576019297,
+     "agreement_px": 0.46398602210986395,
+     "camera_motion": false
+    },
+    {
+     "exposure": 3,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.45602343801839157,
+     "sift_px": 0.6356343351344984,
+     "agreement_px": 0.40208527065253563,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6285636038718208,
+     "sift_px": 0.29534654342974426,
+     "agreement_px": 0.39185758306983864,
+     "camera_motion": false
+    },
+    {
+     "exposure": 5,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.5587578276551214,
+     "sift_px": 0.16494255068376582,
+     "agreement_px": 0.42087217797179355,
+     "camera_motion": false
+    },
+    {
+     "exposure": 6,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.4764318367642189,
+     "sift_px": 0.30587769129184766,
+     "agreement_px": 0.31665427998240653,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Puppets",
+   "reference": 3,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 4.171266890713323,
+     "sift_px": 0.38541715022354167,
+     "agreement_px": 3.9073176720130065,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 3.991103772587425,
+     "sift_px": 0.20974171228519511,
+     "agreement_px": 3.9061046981452274,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 3.5367746014499435,
+     "sift_px": 0.27093460808529346,
+     "agreement_px": 3.4996899805698867,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.08487577771053148,
+     "sift_px": 0.05545236315005027,
+     "agreement_px": 0.03996160194808412,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Readingman",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 2.9707577336918534,
+     "sift_px": 0.7103295244428994,
+     "agreement_px": 2.6850219132855373,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 13.781109959253792,
+     "sift_px": 0.272154501824564,
+     "agreement_px": 13.964292369233332,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Russ1",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.5113748545790937,
+     "sift_px": 0.17838376633189068,
+     "agreement_px": 0.41091538780130427,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.28667456922607204,
+     "sift_px": 0.1808969300675951,
+     "agreement_px": 0.2163920705553986,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "SculptureGarden",
+   "reference": 3,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.3814803352212324,
+     "sift_px": 0.20190512865285484,
+     "agreement_px": 0.38319958390916403,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.17181060749110003,
+     "sift_px": 0.11191792158175964,
+     "agreement_px": 0.09869677341699289,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.09882743536294364,
+     "sift_px": 0.09034062127380228,
+     "agreement_px": 0.06225803384627613,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.23054324223092293,
+     "sift_px": 0.13767831135389963,
+     "agreement_px": 0.19690628827982226,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Square",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.4716974772757832,
+     "sift_px": 0.06341723461886585,
+     "agreement_px": 0.4672029926999318,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.8569714933704663,
+     "sift_px": 0.26357735816187994,
+     "agreement_px": 0.8947096007780244,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Tate3",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.11755921989515167,
+     "sift_px": 0.1323815872779705,
+     "agreement_px": 0.09357542202530783,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.318420005888172,
+     "sift_px": 0.12318691629835268,
+     "agreement_px": 0.3615565584019888,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "Wroclav",
+   "reference": 1,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.32700748840159444,
+     "sift_px": 0.10402799366829432,
+     "agreement_px": 0.24076031785749585,
+     "camera_motion": false
+    },
+    {
+     "exposure": 2,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.6570867047459749,
+     "sift_px": 0.20544776670522705,
+     "agreement_px": 0.7364798152573637,
+     "camera_motion": false
+    }
+   ]
+  },
+  {
+   "id": "YWFusionopolis",
+   "reference": 2,
+   "camera_motion": false,
+   "exposures": [
+    {
+     "exposure": 0,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.350297131520054,
+     "sift_px": 0.20140923430294483,
+     "agreement_px": 0.24625130592015534,
+     "camera_motion": false
+    },
+    {
+     "exposure": 1,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.22879422831376187,
+     "sift_px": 0.1293753348238321,
+     "agreement_px": 0.14574475296609132,
+     "camera_motion": false
+    },
+    {
+     "exposure": 3,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.18185981101686796,
+     "sift_px": 0.02769011820017145,
+     "agreement_px": 0.18591167822380603,
+     "camera_motion": false
+    },
+    {
+     "exposure": 4,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.11709002324529111,
+     "sift_px": 0.06534659937409369,
+     "agreement_px": 0.0675479076232145,
+     "camera_motion": false
+    },
+    {
+     "exposure": 5,
+     "ecc_converged": true,
+     "sift_converged": true,
+     "ecc_px": 0.2513605445497119,
+     "sift_px": 0.1303301876643743,
+     "agreement_px": 0.18159892436951813,
+     "camera_motion": false
+    }
+   ]
+  }
+ ]
+}

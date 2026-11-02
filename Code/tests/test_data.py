@@ -106,3 +106,37 @@ def test_crops_find_planted_regions():
         assert crops[kind]["size"] == 16 and crops[kind]["informative"]
     flat = select_crops(np.full((3, 32, 32, 3), 0.5, np.float32), size=16)
     assert not any(c["informative"] for c in flat.values())
+
+
+def test_load_stack_streams_subset_and_resize(tmp_path):
+    """Selected exposures come back resized one at a time, in the requested order."""
+    scene = make_scene(tmp_path)
+    full = load_stack(scene, root=tmp_path)
+    part = load_stack(scene, root=tmp_path, indices=[2, 0], max_side=4)
+    assert part.shape == (2, 3, 4, 3) and part.dtype == np.float32
+    np.testing.assert_allclose(part[1], apply_policy(full[0], 4))
+    with pytest.raises(ValueError):
+        load_stack(scene, root=tmp_path, indices=[3])
+
+
+def test_edge_and_motion_crops_find_planted_features():
+    """The edge crop sits on a bright/dark boundary; the motion crop on a moved block."""
+    from mef.data.crops import select_edge_crop, select_motion_crop
+
+    stack = np.full((3, 256, 256, 3), 0.2, np.float32)
+    stack[:, :, 150:] = 0.8  # one vertical boundary at x = 150
+    for i, gain in enumerate((0.5, 1.0, 1.5)):
+        stack[i] = np.clip(stack[i] * gain, 0, 1)
+    edge = select_edge_crop(stack, size=64)
+    assert edge["informative"] and edge["x"] <= 150 <= edge["x"] + 64
+    stack[2, 20:60, 20:60] = 0.3  # an object present only in the brightest exposure
+    motion = select_motion_crop(stack, reference=1, size=64)
+    assert motion["informative"] and motion["x"] <= 40 <= motion["x"] + 64
+    assert motion["y"] <= 40 <= motion["y"] + 64
+
+
+def test_resize_policy_stays_within_unit_range():
+    """Area resampling must not push values past [0, 1] by float rounding."""
+    image = np.ones((1000, 1500, 3), np.float32)  # unclipped, this resize gives 1 + 1.2e-7
+    out = apply_policy(image, 683)
+    assert out.min() >= 0.0 and out.max() <= 1.0

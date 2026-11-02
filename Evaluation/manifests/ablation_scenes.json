@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "rule": "Input-free seeded draws, fixed before any ablation output: 20 of the 100 MEFB pairs (seed 1702, from IDs sorted by name) and 10 of the 30 SICE study scenes (seed 1703), the latter on their five-exposure set at 1024 px.",
+ "mefb": [
+  "ArchSequence",
+  "BarHarborSunrise",
+  "Cave",
+  "ChineseGarden",
+  "Church",
+  "Garage",
+  "ICCV_01",
+  "ICCV_02",
+  "ICCV_09",
+  "Knossos7",
+  "LivingRoom",
+  "Office",
+  "Preschool",
+  "WillyDesk",
+  "WindowTrim",
+  "building",
+  "flower",
+  "flowerGate2",
+  "town",
+  "town2"
+ ],
+ "sice": [
+  "P1_126",
+  "P1_168",
+  "P1_173",
+  "P1_22",
+  "P1_274",
+  "P1_309",
+  "P1_337",
+  "P1_42",
+  "P1_78",
+  "P1_8"
+ ]
+}

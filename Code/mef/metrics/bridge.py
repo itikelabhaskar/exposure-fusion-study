@@ -50,7 +50,8 @@ class Runtime:
                 "--eval",
                 statement,
             ]
-        return [self.executable, "-batch", statement]
+        # One computational thread per worker: parallelism comes from worker count.
+        return [self.executable, "-singleCompThread", "-batch", statement]
 
     def version(self) -> str:
         out = subprocess.run(
@@ -77,7 +78,13 @@ def find_runtime(name: str | None = None) -> Runtime:
         )
     elif name == "matlab":
         candidates = [os.environ.get("MEF_MATLAB"), shutil.which("matlab")]
-        candidates += sorted(glob.glob(r"C:\Program Files\MATLAB\R*\bin\matlab.exe"), reverse=True)
+        for pattern in (  # newest release first, on Windows, macOS and Linux
+            r"C:\Program Files\MATLAB\R*\bin\matlab.exe",
+            "/Applications/MATLAB_R*.app/bin/matlab",
+            "/usr/local/MATLAB/R*/bin/matlab",
+            "/opt/MATLAB/R*/bin/matlab",
+        ):
+            candidates += sorted(glob.glob(pattern), reverse=True)
     else:
         raise ValueError(f"unknown runtime {name!r}")
     for candidate in candidates:
@@ -102,6 +109,17 @@ def _write_jobs(path: Path, jobs: list[Job]) -> None:
 
 
 POLL_S = 1.0
+
+
+def _kill(proc: subprocess.Popen) -> None:
+    """Stop a worker and every child it started (MATLAB's launcher spawns one)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+    else:
+        proc.kill()
+    proc.wait()
+
+
 EXIT_GRACE_S = 30.0  # seconds a finished worker may take to exit
 
 
@@ -111,6 +129,7 @@ def score(
     workers: int | None = None,
     runtime: Runtime | None = None,
     timeout: float | None = None,
+    log_dir: Path | None = None,
 ) -> pd.DataFrame:
     """Score every job; returns one row per job: id, score, seconds, error, runtime info.
 
@@ -132,26 +151,26 @@ def score(
     with tempfile.TemporaryDirectory(prefix="mef_metrics_", ignore_cleanup_errors=True) as tmp:
         tmp = Path(tmp)
         procs = []
-        for w in range(workers):
-            share = jobs[w::workers]
-            jobs_csv, out_csv = tmp / f"jobs{w}.csv", tmp / f"out{w}.csv"
-            _write_jobs(jobs_csv, share)
-            statement = (
-                f"addpath('{_quote(REPO / 'matlab')}'); "
-                f"mef_metrics_batch('{_quote(jobs_csv)}', '{_quote(out_csv)}', '{metric}');"
-            )
-            log = (tmp / f"log{w}.txt").open("w", encoding="utf-8")
-            procs.append(
-                (
-                    subprocess.Popen(runtime.command(statement), stdout=log, stderr=log),
-                    log,
-                    out_csv,
-                    w,
-                )
-            )
         start = time.monotonic()
         finished: dict[int, float] = {}  # worker -> when its .done marker was first seen
         try:
+            for w in range(workers):
+                share = jobs[w::workers]
+                jobs_csv, out_csv = tmp / f"jobs{w}.csv", tmp / f"out{w}.csv"
+                _write_jobs(jobs_csv, share)
+                statement = (
+                    f"addpath('{_quote(REPO / 'matlab')}'); "
+                    f"mef_metrics_batch('{_quote(jobs_csv)}', '{_quote(out_csv)}', '{metric}');"
+                )
+                log = (tmp / f"log{w}.txt").open("w", encoding="utf-8")
+                procs.append(
+                    (
+                        subprocess.Popen(runtime.command(statement), stdout=log, stderr=log),
+                        log,
+                        out_csv,
+                        w,
+                    )
+                )
             while True:
                 running = 0
                 for proc, _, out_csv, w in procs:
@@ -162,8 +181,7 @@ def score(
                         # written; the marker proves the CSV is complete, so stop it.
                         seen = finished.setdefault(w, time.monotonic())
                         if time.monotonic() - seen > EXIT_GRACE_S:
-                            proc.kill()
-                            proc.wait()
+                            _kill(proc)
                             continue
                     running += 1
                 if not running:
@@ -174,9 +192,12 @@ def score(
         finally:
             for proc, log, _, _ in procs:
                 if proc.poll() is None:
-                    proc.kill()
-                    proc.wait()
+                    _kill(proc)
                 log.close()
+            if log_dir is not None:
+                Path(log_dir).mkdir(parents=True, exist_ok=True)
+                for _, _, _, w in procs:
+                    shutil.copyfile(tmp / f"log{w}.txt", Path(log_dir) / f"{metric}_worker{w}.log")
         for proc, _, out_csv, w in procs:
             if not Path(f"{out_csv}.done").exists():
                 text = (tmp / f"log{w}.txt").read_text(encoding="utf-8", errors="replace")

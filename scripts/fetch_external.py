@@ -221,8 +221,11 @@ def extract_with_inventory(archive: Path, actual: str, destination: Path, source
             if sha256_file(destination / relative) != expected:
                 raise RuntimeError(f"extracted file changed: {relative}")
         return actual
-    executable = shutil.which("7z") or str(
-        Path(os.environ.get("ProgramFiles", "")) / "7-Zip/7z.exe"
+    # 7z (Windows, p7zip) or 7zz (Homebrew's sevenzip on macOS), else the Windows default
+    executable = (
+        shutil.which("7z")
+        or shutil.which("7zz")
+        or str(Path(os.environ.get("ProgramFiles", "")) / "7-Zip/7z.exe")
     )
     listing = subprocess.run(
         [executable, "l", "-slt", str(archive)], capture_output=True, text=True, check=True

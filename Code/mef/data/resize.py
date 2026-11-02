@@ -30,4 +30,6 @@ def apply_policy(images: np.ndarray, max_side: int | None) -> np.ndarray:
     out = np.stack([cv2.resize(im, (tw, th), interpolation=cv2.INTER_AREA) for im in stack]).astype(
         np.float32
     )
+    # Area resampling can overshoot [0, 1] by float rounding (about 1e-7): clip it back.
+    np.clip(out, 0.0, 1.0, out=out)
     return out[0] if images.ndim == 3 else out
