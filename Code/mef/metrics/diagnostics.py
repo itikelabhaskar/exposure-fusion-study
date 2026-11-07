@@ -1,4 +1,4 @@
-"""Diagnostics: descriptive measurements, NOT quality scores (AGENTS.md section 7).
+"""Diagnostics: descriptive measurements, NOT quality scores (PROTOCOL.md section 7).
 
 Never rank methods by these. Definitions are frozen here before M6 and must not change
 after results exist. All are computed on a float RGB image in [0, 1], shape (H, W, 3),

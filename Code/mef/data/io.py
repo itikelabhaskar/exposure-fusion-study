@@ -1,6 +1,6 @@
 """Image I/O at the boundary: files on disk <-> float32 RGB in [0, 1].
 
-This is the only module that touches OpenCV's BGR channel order (AGENTS.md section 6).
+This is the only module that touches OpenCV's BGR channel order (the study protocol).
 """
 
 import hashlib

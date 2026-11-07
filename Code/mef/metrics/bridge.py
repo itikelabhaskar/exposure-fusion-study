@@ -8,7 +8,7 @@ go in and out, so the official code sees exactly what MATLAB's imread gives it: 
 Runtime selection: $MEF_RUNTIME = "octave" (default) or "matlab". Executables come from
 $MEF_OCTAVE / $MEF_MATLAB, else PATH, else the default Windows install locations.
 Under Octave, MEF-SSIMd uses an approximate imhistmatch, so its scores are labelled
-`approximate=True` and are not comparable with published MEF-SSIMd numbers (context.md).
+`approximate=True` and are not comparable with published MEF-SSIMd numbers (PROTOCOL.md).
 """
 
 import csv

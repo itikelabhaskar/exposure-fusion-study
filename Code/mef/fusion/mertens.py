@@ -2,7 +2,7 @@
 
 Inputs are float32 RGB (K,H,W,3), nominally darkest to brightest. No I/O or
 registration occurs here. Defaults follow the author code, where the paper is silent.
-See repro/m2/NOTES.md for source lines and the alternative OpenCV conventions.
+See Evaluation/m2/NOTES.md for source lines and the alternative OpenCV conventions.
 """
 
 from collections.abc import Sequence

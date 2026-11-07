@@ -1,0 +1,11 @@
+# CO4: exposure count (2/3/5) and selection on the 30-scene SICE subset (PROTOCOL.md P7, D3, D4).
+[study]
+kind = "exposure"
+name = "exposure"
+manifest = "sice_study"
+required_scenes = 20
+methods = ["mertens", "spd_baseline", "spd_robust"]
+
+[params.mertens]
+[params.spd_baseline]
+[params.spd_robust]

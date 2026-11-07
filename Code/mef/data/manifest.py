@@ -1,6 +1,6 @@
 """Dataset manifests: what a scene is, without the pixels.
 
-A manifest (manifests/<dataset>.json, committed) records where the data came from and,
+A manifest (Evaluation/manifests/<dataset>.json, committed) records where the data came from and,
 per scene, the exposure files ordered darkest to brightest with a sha256 each. Paths are
 relative to `data_root()` (the repo root by default) and use forward slashes, so the
 same manifest works on every machine.
@@ -45,7 +45,7 @@ def data_root() -> Path:
 
 
 def manifest_dir() -> Path:
-    return REPO / "manifests"
+    return REPO / "Evaluation/manifests"
 
 
 @dataclass(frozen=True)
@@ -133,7 +133,7 @@ class Manifest:
 
 
 def load_manifest(name_or_path: str | Path) -> Manifest:
-    """Load manifests/<name>.json, or an explicit path."""
+    """Load Evaluation/manifests/<name>.json, or an explicit path."""
     path = Path(name_or_path)
     if path.suffix != ".json":
         path = manifest_dir() / f"{name_or_path}.json"

@@ -1,4 +1,4 @@
-"""PSNR and SSIM against a genuine reference image, and only that (AGENTS.md section 7).
+"""PSNR and SSIM against a genuine reference image, and only that (PROTOCOL.md section 7).
 
 These are not no-reference MEF scores. The API makes misuse hard: they take a
 `Reference`, which must name where the image came from, never a bare array. In this

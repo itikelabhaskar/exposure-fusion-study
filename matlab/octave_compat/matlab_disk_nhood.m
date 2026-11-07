@@ -5,7 +5,7 @@ function nhood = matlab_disk_nhood(r)
 % 1993; Jones & Soille 1996) and then two short lines to make up the radius. Octave's
 % strel('disk') is a true Euclidean disk, so imopen with it differs. This rebuilds the
 % MATLAB footprint from that construction; it reproduces the N=21 shape recorded from
-% native MATLAB in repro/m3/NOTES.md (41x41, top row 21 wide) and is checked against
+% native MATLAB in Evaluation/m3/NOTES.md (41x41, top row 21 wide) and is checked against
 % the Python twin in tests/test_metrics.py. Not yet compared with getnhood() in MATLAB
 % for r = 11; matlab/probe_matlab.m exports that.
 if r < 3

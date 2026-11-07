@@ -1,4 +1,4 @@
-"""Fixed evaluation crops, chosen from the input exposures only (AGENTS.md section 7).
+"""Fixed evaluation crops, chosen from the input exposures only (PROTOCOL.md section 7).
 
 The crop locations must be frozen before any fused image exists, so they are a function
 of the inputs alone and are written into the manifest. Three kinds, each the window that
@@ -17,6 +17,7 @@ highlights by near-white share alone, which ties everywhere when the brightest
 exposure is mostly saturated (15 of 30 proposed SICE crops landed at the origin).
 """
 
+import cv2
 import numpy as np
 
 from .io import luminance
@@ -64,3 +65,53 @@ def select_crops(stack: np.ndarray, size: int = 128) -> dict[str, dict]:
         y, x, total = _best_window(score, size, stride)
         crops[kind] = {"y": y, "x": x, "size": int(size), "informative": total > 0}
     return crops
+
+
+def _windowed(score: np.ndarray, size: int) -> dict:
+    y, x, total = _best_window(score, size, max(1, size // 4))
+    return {"y": y, "x": x, "size": int(size), "informative": total > 0}
+
+
+def select_edge_crop(stack: np.ndarray, size: int = 128) -> dict:
+    """Seams and halos: the strongest large-scale luminance boundary, input-only.
+
+    Pyramid blending leaves halos where a large bright region meets a large dark one, so
+    the score is the gradient magnitude of the middle exposure's luma after a Gaussian
+    blur (sigma 4 px), which ignores fine texture and keeps region boundaries.
+    """
+    k, h, w = stack.shape[:3]
+    mid = luminance(stack[(k - 1) // 2]).astype(np.float32)
+    smooth = cv2.GaussianBlur(mid, (0, 0), 4.0, borderType=cv2.BORDER_REFLECT_101)
+    return _windowed(_gradient(smooth), min(size, h, w))
+
+
+def _match_to(source: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """Map source luma onto target luma by matching their 256-bin CDFs."""
+    bins = np.linspace(0, 1, 257)
+    s_cdf = np.cumsum(np.histogram(source, bins)[0]) / source.size
+    t_cdf = np.cumsum(np.histogram(target, bins)[0]) / target.size
+    centres = (bins[:-1] + bins[1:]) / 2
+    mapping = np.interp(s_cdf, t_cdf, centres)
+    index = np.clip((source * 256).astype(int), 0, 255)
+    return mapping[index]
+
+
+def select_motion_crop(stack: np.ndarray, reference: int, size: int = 128) -> dict:
+    """Moving-object boundaries: where an exposure disagrees most with the reference.
+
+    Each other exposure's luma is mapped onto the reference's luma by histogram matching
+    (an intensity mapping, input-only); the absolute disagreement is kept where both
+    images are well exposed (luma in [0.05, 0.95]), since clipped pixels carry no
+    motion evidence, and the maximum over exposures is lightly blurred (sigma 2 px).
+    """
+    k, h, w = stack.shape[:3]
+    ref = luminance(stack[reference])
+    score = np.zeros((h, w))
+    for i in range(k):
+        if i == reference:
+            continue
+        other = luminance(stack[i])
+        valid = (ref > BLACK) & (ref < WHITE) & (other > BLACK) & (other < WHITE)
+        score = np.maximum(score, np.abs(_match_to(other, ref) - ref) * valid)
+    score = cv2.GaussianBlur(score.astype(np.float32), (0, 0), 2.0)
+    return _windowed(score, min(size, h, w))

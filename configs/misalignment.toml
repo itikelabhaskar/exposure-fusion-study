@@ -1,0 +1,17 @@
+# CO5: controlled misalignment on 15 input-selected MEFB pairs (PROTOCOL.md P5, D2).
+[study]
+kind = "misalignment"
+name = "misalignment"
+manifest = "mefb"
+scenes_file = "Evaluation/manifests/misalignment_scenes.json"
+required_scenes = 15
+methods = ["mertens", "spd_baseline", "spd_robust"]
+
+[perturbation]
+translations = [0.0, 0.25, 0.5, 1.0, 2.0, 4.0]   # px
+rotations = [0.0, 0.1, 0.25, 0.5, 1.0]           # degrees, about the image centre
+seeds = [1701, 1702, 1703]
+
+[params.mertens]
+[params.spd_baseline]
+[params.spd_robust]

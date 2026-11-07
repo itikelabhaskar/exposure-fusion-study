@@ -4,7 +4,7 @@
 
 Run after scripts/fetch_external.py. Reads pixels only to record size, mean luma
 (exposure ordering) and input-only crops; never reads a fused image's content except to
-hash it. Output: manifests/<dataset>.json.
+hash it. Output: Evaluation/manifests/<dataset>.json.
 """
 
 import argparse
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "Code"))
 
 from mef.data.crops import select_crops  # noqa: E402
 from mef.data.io import luminance, read_image, sha256_file  # noqa: E402
@@ -125,7 +125,7 @@ def build_mefb() -> Manifest:
         "util/configImgs.m (extras.mefb_index) and metrics follow util/configMetrics.m "
         "(source.metrics), but the METHOD axis follows source.mat_method_order, not "
         "util/configMethods.m (source.methods): established by rescoring the distributed "
-        "fused images (repro/m4/MEF_SSIM_CHECK.md)."
+        "fused images (Evaluation/m4/MEF_SSIM_CHECK.md)."
     )
     notes.append(
         "Crops are input-only (mef.data.crops) and were fixed when this manifest was built."
@@ -360,7 +360,7 @@ def build_sice() -> Manifest:
                 flush=True,
             )
     notes += [
-        "Candidate list: every SICE sequence. The D3 subset is manifests/sice_subset.json.",
+        "Candidate list: every SICE sequence. The D3 subset is Evaluation/manifests/sice_subset.json.",
         "Exposures ordered darkest first by mean luma of a 1/8-scale decode; 'label' is the "
         "upstream file name; pct_near_black / pct_near_white are the shares of that decode "
         "with luma <= 0.05 / >= 0.95.",
@@ -379,7 +379,7 @@ def build_sice() -> Manifest:
             "Part2": "https://drive.google.com/file/d/16VoHNPAZ5Js19zspjFOsKiGRrfkDgHoN",
         },
         "retrieved": TODAY,
-        "paper": "Cai, Gu & Zhang, IEEE TIP 2018 (docs/papers/Cai_Gu_Zhang_2018_SICE.pdf)",
+        "paper": "Cai, Gu & Zhang, IEEE TIP 2018 (Project Report/papers/Cai_Gu_Zhang_2018_SICE.pdf)",
     }
     return Manifest("SICE", source, tuple(scenes), tuple(notes))
 
@@ -392,7 +392,7 @@ def main() -> None:
     parser.add_argument("datasets", nargs="+", choices=sorted(BUILDERS))
     for name in parser.parse_args().datasets:
         manifest = BUILDERS[name]()
-        out = ROOT / "manifests" / f"{name}.json"
+        out = ROOT / "Evaluation/manifests" / f"{name}.json"
         save_manifest(manifest, out)
         print(f"wrote {rel(out)}: {len(manifest.scenes)} scenes")
 

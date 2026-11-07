@@ -1,23 +1,25 @@
-"""Propose the SICE subset for M7 (decision D3) from manifests/sice.json.
+"""Propose the SICE subset for M7 (decision D3) from Evaluation/manifests/sice.json.
 
     uv run python scripts/select_sice_subset.py [--count 30] [--seed 20261108]
 
-The criteria are fixed here, before any fusion result exists (AGENTS.md section 7), and
-copied verbatim into manifests/sice_subset.json. The output is a PROPOSAL: it becomes
-the D3 decision only when the team signs it off in context.md.
+The criteria are fixed here, before any fusion result exists (PROTOCOL.md section 7), and
+copied verbatim into Evaluation/manifests/sice_subset.json. The output is a PROPOSAL: it becomes
+the D3 decision only when the team signs it off in PROTOCOL.md.
 
 Eligibility (all must hold):
   1. a reference image exists and every exposure has the same size;
   2. K >= 7 exposures: Cai et al. 2018 III-B shot indoor scenes on a tripod with 7-18
-     exposures and outdoor ones handheld in bracket mode with 3-5, so K >= 7 selects the
-     static, tripod-captured sequences;
+     exposures and outdoor ones handheld in bracket mode with 3-5. K >= 7 is only a
+     candidate filter: the distributed archive does not record capture conditions, and
+     the selected sample contains outdoor scenes too (corrected 2026-11-12; the selection
+     itself is unchanged);
   3. max_adjacent_shift_px <= 8 (no gross misalignment at the 1/8-scale screen);
   4. the bracket covers the scene: highlights survive in the darkest exposure (<= 1%
      near-white pixels) and shadows in the brightest (<= 1% near-black), so every
      region is well exposed in some image;
   5. the ends are genuinely under- and over-exposed: darkest mean luma <= 0.15,
      brightest >= 0.70.
-  Clipping shares and means come from the 1/8-scale decode in manifests/sice.json.
+  Clipping shares and means come from the 1/8-scale decode in Evaluation/manifests/sice.json.
   Criteria 4-5 replaced "darkest mean <= 0.10 and brightest >= 0.90" on 2026-11-08,
   before any fusion ran: a brightest exposure with mean luma >= 0.90 is almost entirely
   blown out, so that rule kept only 58 of 589 scenes and 1 from Part 2.
@@ -41,7 +43,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "Code"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_manifests import TODAY, read_reduced  # noqa: E402
@@ -127,7 +129,7 @@ def main() -> None:
         by_k[s.k] = by_k.get(s.k, 0) + 1
         by_part[s.extras["part"]] = by_part.get(s.extras["part"], 0) + 1
     notes = [
-        "PROPOSED D3 subset; becomes the decision only once recorded in context.md.",
+        "PROPOSED D3 subset; becomes the decision only once recorded in PROTOCOL.md.",
         f"Criteria (scripts/select_sice_subset.py docstring): {CRITERIA}.",
         f"Eligible scenes: {len(pool)} of {len(candidates.scenes)}; "
         f"by K: {dict(sorted(by_k.items()))}; by part: {dict(sorted(by_part.items()))}.",
@@ -139,8 +141,8 @@ def main() -> None:
     source = dict(candidates.source)
     source.update({"selected": TODAY, "criteria": CRITERIA, "seed": args.seed})
     subset = Manifest("SICE subset (proposed D3)", source, tuple(chosen), tuple(notes))
-    save_manifest(subset, ROOT / "manifests/sice_subset.json")
-    print(f"wrote manifests/sice_subset.json: {len(chosen)} of {len(pool)} eligible")
+    save_manifest(subset, ROOT / "Evaluation/manifests/sice_subset.json")
+    print(f"wrote Evaluation/manifests/sice_subset.json: {len(chosen)} of {len(pool)} eligible")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+# CO6: all 20 DeghostingIQA sequences, scored with MEF-SSIMd (PROTOCOL.md P6).
+# Robust SPD-MEF is the method under test for motion; baseline is a labelled extra.
+[study]
+kind = "dynamic"
+name = "dynamic"
+manifest = "deghostingiqa_study"
+required_scenes = 20
+# Input-only camera-motion audit; a flagged scene stops the study (no registered arm).
+camera_audit = "Evaluation/manifests/dynamic_camera_audit.json"
+methods = ["mertens", "spd_robust", "spd_baseline"]
+
+[params.mertens]
+[params.spd_robust]
+[params.spd_baseline]

@@ -2,7 +2,7 @@
 
 RGB float32 (K,H,W,3), darkest first. The robust path deliberately retains the
 reference's original-index statistics when substituting latent image patches.
-See repro/m3/NOTES.md. No image-patch Python loop or cross-method import is used.
+See Evaluation/m3/NOTES.md. No image-patch Python loop or cross-method import is used.
 """
 
 import cv2
