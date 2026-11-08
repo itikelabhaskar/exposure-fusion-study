@@ -1,0 +1,158 @@
+"""M0 acceptance: does our MEF-SSIM bridge reproduce MEFB's stored values?
+
+    uv run python repro/m4/validate_mef_ssim.py [--pairs 5] [--select smallest|spread]
+                                               [--methods SPD_MEF DEM U2Fusion]
+
+Scores MEFB's own precomputed fused images through mef.metrics.bridge (official
+mef_ms_ssim, MEFB's grey conversion) and compares with
+output/evaluation_metrics/evaluationMetrics.mat. Scoring several methods, including the
+first and last of the method axis, also confirms the .mat axis mapping. The method axis
+is indexed by the manifest's source.mat_method_order, which differs from
+util/configMethods.m. Pairs are fixed in advance, by size only: `smallest` (default) takes the
+`pairs` smallest pairs, which keeps the check tractable in Octave (about 1 ms of CPU per
+pixel); `spread` takes every (100 / pairs)-th pair in MEFB order, for MATLAB runs.
+
+Writes results/m4/mef_ssim_check/{scores.csv,provenance.json} and the summary table
+repro/m4/MEF_SSIM_CHECK.md. Pass criterion (PLAN.md M0): agreement to 4 decimal places
+(|diff| < 5e-5) on >= 5 pairs, else the discrepancy is explained.
+"""
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import scipy.io
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import RESULTS, ROOT, provenance, write_json  # noqa: E402
+
+from mef.data.manifest import data_root, load_manifest  # noqa: E402
+from mef.metrics import bridge  # noqa: E402
+
+TOLERANCE = 5e-5
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pairs", type=int, default=5)
+    parser.add_argument("--select", choices=["smallest", "spread"], default="smallest")
+    parser.add_argument("--methods", nargs="+", default=None, help="default: all 21 MEFB methods")
+    parser.add_argument("--workers", type=int, default=None)
+    args = parser.parse_args()
+
+    manifest = load_manifest("mefb")
+    # The method axis of the .mat is NOT configMethods.m order (manifest notes).
+    methods = manifest.source["mat_method_order"]
+    metrics = manifest.source["metrics"]
+    stored = scipy.io.loadmat(
+        ROOT / "external/MEFB/output/evaluation_metrics/evaluationMetrics.mat"
+    )["resultsMetrics"]
+    if stored.shape != (len(manifest.scenes), len(methods), len(metrics)):
+        raise SystemExit(f"unexpected .mat shape {stored.shape}")
+    metric_axis = metrics.index("MEF_SSIM")
+    if args.select == "smallest":
+        scenes = sorted(manifest.scenes, key=lambda s: (s.width * s.height, s.id))[: args.pairs]
+    else:
+        step = max(1, len(manifest.scenes) // args.pairs)
+        scenes = manifest.scenes[::step][: args.pairs]
+
+    args.methods = args.methods or list(methods)
+    root = data_root()
+    jobs, expected = [], {}
+    for scene in scenes:
+        inputs = tuple(root / e.path for e in scene.exposures)
+        for method in args.methods:
+            job_id = f"{scene.id}__{method}"
+            jobs.append(bridge.Job(job_id, root / scene.extras["fused"][method]["path"], inputs))
+            expected[job_id] = stored[
+                scene.extras["mefb_index"], methods.index(method), metric_axis
+            ]
+
+    runtime = bridge.find_runtime()
+    start = time.perf_counter()
+    result = bridge.score(jobs, "mef_ssim", workers=args.workers, runtime=runtime)
+    wall = time.perf_counter() - start
+    result["scene"], result["method"] = zip(*(i.split("__") for i in result["id"]), strict=True)
+    result["stored"] = result["id"].map(expected)
+    result["abs_diff"] = (result["score"] - result["stored"]).abs()
+    result["pass"] = result["abs_diff"] < TOLERANCE
+
+    out = RESULTS / "mef_ssim_check"
+    out.mkdir(parents=True, exist_ok=True)
+    result.to_csv(out / "scores.csv", index=False)
+    write_json(
+        out / "provenance.json",
+        provenance(
+            runtime,
+            "mefb",
+            {
+                "pairs": [s.id for s in scenes],
+                "selection": args.select,
+                "methods": args.methods,
+                "tolerance": TOLERANCE,
+                "wall_seconds": round(wall, 1),
+                "stored_values": "external/MEFB/output/evaluation_metrics/evaluationMetrics.mat",
+            },
+        ),
+    )
+    write_report(result, runtime, wall, len(scenes))
+    print(result[["scene", "method", "score", "stored", "abs_diff", "pass"]].to_string(index=False))
+    print(
+        f"passed {int(result['pass'].sum())}/{len(result)}; "
+        f"max |diff| {result['abs_diff'].max():.2e}"
+    )
+
+
+def write_report(result: pd.DataFrame, runtime, wall: float, n_pairs: int) -> None:
+    by_method = result.groupby("method").agg(
+        jobs=("pass", "size"),
+        passed=("pass", "sum"),
+        max_abs_diff=("abs_diff", "max"),
+        mean_seconds=("seconds", "mean"),
+    )
+    lines = [
+        "# MEF-SSIM bridge check against MEFB's stored values",
+        "",
+        "Generated by `repro/m4/validate_mef_ssim.py`; do not edit by hand. Provenance:",
+        "`results/m4/mef_ssim_check/provenance.json`.",
+        "",
+        f"Runtime: {runtime.name} ({runtime.version()}). {n_pairs} pairs x "
+        f"{result['method'].nunique()} methods = {len(result)} jobs, wall {wall:.0f} s.",
+        f"Pass: |ours - stored| < {TOLERANCE:g} (4 decimal places).",
+        "",
+        "| Method | Jobs | Passed | Max abs diff | Mean s/job |",
+        "|---|---|---|---|---|",
+    ]
+    for method, row in by_method.iterrows():
+        lines.append(
+            f"| {method} | {row.jobs} | {row.passed} | {row.max_abs_diff:.2e} | "
+            f"{row.mean_seconds:.1f} |"
+        )
+    errors = result[result["error"] != ""]
+    if len(errors):
+        lines += [
+            "",
+            "Errors:",
+            *[f"- {i}: {e}" for i, e in zip(errors.id, errors.error, strict=True)],
+        ]
+    lines += [
+        "",
+        "Per job:",
+        "",
+        "| Pair | Method | Ours | Stored | Abs diff |",
+        "|---|---|---|---|---|",
+    ]
+    for row in result.itertuples():
+        lines.append(
+            f"| {row.scene} | {row.method} | {row.score:.6f} | {row.stored:.6f} | "
+            f"{row.abs_diff:.2e} |"
+        )
+    (ROOT / "repro/m4/MEF_SSIM_CHECK.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    np.set_printoptions(suppress=True)
+    main()
