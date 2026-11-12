@@ -1,0 +1,348 @@
+<!-- Body of guide.html; build_dashboard.py wraps it in the site shell. Math: \( \) and \[ \] (KaTeX). -->
+<div class="guide">
+<div class="kicker">Start</div>
+<h1>Guide: how to read this site</h1>
+<p class="lede">What the project is, how to move around, and what every number on every page
+means. New here? Read <a href="#project">The project</a> first. Otherwise jump straight to the
+part you need.</p>
+
+<ol class="guide-toc">
+  <li><a href="#project"><b>1</b>The project in two minutes</a></li>
+  <li><a href="#around"><b>2</b>Getting around</a></li>
+  <li><a href="#overview"><b>3</b>Overview page</a></li>
+  <li><a href="#list"><b>4</b>Scene explorer: the list</a></li>
+  <li><a href="#example"><b>5</b>Worked example: one scene card</a></li>
+  <li><a href="#scene"><b>6</b>Scene explorer: one scene</a></li>
+  <li><a href="#index"><b>7</b>Scene index</a></li>
+  <li><a href="#tags"><b>8</b>Failure tags</a></li>
+  <li><a href="#metrics"><b>9</b>The metrics</a></li>
+  <li><a href="#stats"><b>10</b>Statistics in the tables</a></li>
+  <li><a href="#pages"><b>11</b>Every other page</a></li>
+  <li><a href="#sources"><b>12</b>Where the numbers come from</a></li>
+  <li><a href="#glossary"><b>13</b>Glossary</a></li>
+</ol>
+
+<!-- ======================================================================= -->
+<h2 id="project">1 · The project in two minutes</h2>
+<p><b>The problem.</b> A camera cannot capture a bright window and a dark room in one photo.
+<i>Exposure fusion</i> takes several photos of the same scene at different exposures (a
+<i>bracket</i>) and blends the well-exposed parts of each into one image, without first
+building an HDR radiance map.</p>
+
+<div class="two">
+  <div class="note">
+    <h4><span class="badge method-mertens">Mertens</span> &nbsp;Mertens, Kautz and Van Reeth (2007)</h4>
+    Scores every pixel of every photo for <b>contrast</b>, <b>saturation</b> and
+    <b>well-exposedness</b>, turns the scores into weights, and blends the photos in a
+    Laplacian pyramid so that no seams appear. Fast and simple, but it does not know that
+    anything moved, so moving objects appear several times, half-transparent: <b>ghosts</b>.
+  </div>
+  <div class="note">
+    <h4><span class="badge method-spd_robust">SPD-MEF</span> &nbsp;Ma et al. (2017)</h4>
+    <i>Structural patch decomposition.</i> Cuts every photo into overlapping 21 × 21 patches
+    and splits each patch into <b>strength</b> (contrast), <b>structure</b> (pattern) and
+    <b>mean</b> (brightness), fusing each part with its own rule. Two variants here:
+    the <span class="badge method-spd_baseline">baseline</span> uses every patch;
+    the <span class="badge method-spd_robust">robust</span> variant first checks each patch
+    against a <i>reference</i> photo and replaces patches that disagree (something moved)
+    with the reference re-toned to that exposure. This removes ghosts.
+  </div>
+</div>
+
+<h3>The three datasets</h3>
+<div class="table-wrap"><table>
+<tr><th>Dataset</th><th class="num">Scenes</th><th class="num">Photos per scene</th><th>What it tests</th><th>Score used</th></tr>
+<tr><td><b>MEFB</b></td><td class="num">100</td><td class="num">2</td><td>static scenes, one dark and one bright photo; 26 pairs have a small measured camera shift</td><td>MEF-SSIM</td></tr>
+<tr><td><b>SICE</b> (our subset)</td><td class="num">30</td><td class="num">5</td><td>static tripod scenes with more exposures</td><td>MEF-SSIM</td></tr>
+<tr><td><b>DeghostingIQA</b></td><td class="num">20</td><td class="num">3 to 10</td><td>people, cars and leaves moving between the shots</td><td>MEF-SSIMd</td></tr>
+</table></div>
+
+<h3>The studies</h3>
+<dl>
+  <dt>Static</dt><dd>All three methods on MEFB's 100 pairs.</dd>
+  <dt>Misalignment</dt><dd>One photo of 15 MEFB pairs is shifted or rotated by a known amount, then fused as is or after registration.</dd>
+  <dt>Dynamic</dt><dd>The 20 DeghostingIQA scenes, compared with the database's own deghosting methods and its human scores.</dd>
+  <dt>Exposure</dt><dd>SICE scenes fused from two, three or five photos.</dd>
+  <dt>Ablation</dt><dd>Which parts of Mertens matter: pyramid depth and the three cues.</dd>
+  <dt>Extensions (Analysis group)</dt><dd>Failure cases, motion, metric reliability, hyperparameter sweeps and choosing settings per image.</dd>
+</dl>
+
+<div class="callout"><b>The short answer.</b> On static, aligned scenes Mertens and the SPD-MEF
+baseline are tied. Robust SPD-MEF removes ghosts and wins all 20 moving scenes. But its motion
+test also throws away good patches on two-photo static pairs, so there it falls below its own
+baseline on 97 of 100 MEFB pairs. Registering the photos first recovers most of the damage from
+camera shake.</div>
+
+<!-- ======================================================================= -->
+<h2 id="around">2 · Getting around</h2>
+<dl>
+  <dt>Sidebar</dt><dd>Every page, in five groups: <b>Start</b>, <b>Documents</b> (talk, proposal, report as PDFs), <b>Results</b>, <b>Analysis</b>, <b>Background</b>. The current page is highlighted.</dd>
+  <dt>Find a scene</dt><dd>The box at the top of the sidebar, or press <span class="kbd">/</span> on any page. Type part of a name (<code>arch</code>, <code>P1_1</code>), move with <span class="kbd">↑</span> <span class="kbd">↓</span>, open with <span class="kbd">Enter</span>.</dd>
+  <dt>Scene index (A–Z)</dt><dd>All 150 scenes on one sortable page.</dd>
+  <dt>Shareable links</dt><dd>A scene's address, e.g. <code>explorer.html#/deghostingiqa/Arch</code>, opens exactly that scene for anyone with the dashboard.</dd>
+  <dt>Stale page?</dt><dd>After a rebuild, reload with <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">R</span>.</dd>
+</dl>
+
+<!-- ======================================================================= -->
+<h2 id="overview">3 · Overview page</h2>
+<p>The four tiles at the top are headline numbers from the team's study runs:</p>
+<dl>
+  <dt>Mertens, MEF-SSIM</dt><dd>Mean score on MEFB's 100 static pairs. The line underneath gives SPD baseline and robust on the same pairs.</dd>
+  <dt>SPD-MEF robust, MEF-SSIMd</dt><dd>Mean score on the 20 moving scenes, with Mertens for comparison.</dd>
+  <dt>Mertens at a 4 px shift</dt><dd>The score after one photo is shifted by 4 pixels, next to the aligned score and what ECC registration gives back.</dd>
+  <dt>SPD port vs authors' code</dt><dd>The worst PSNR between our Python SPD-MEF and the authors' MATLAB code over 100 pairs. Above 40 dB the two cannot be told apart; above 100 dB they are equal up to rounding.</dd>
+</dl>
+<p>Below the tiles, <b>What we found</b> gives one finding per line, each linking to its
+evidence, and <b>Explore</b> links to the main pages.</p>
+
+<!-- ======================================================================= -->
+<h2 id="list">4 · Scene explorer: the list</h2>
+<p>The toolbar at the top stays visible while you scroll. Left to right:</p>
+<dl>
+  <dt><span class="mock">MEFB 100 · SICE 30 · DeghostingIQA 20</span></dt><dd>Switch dataset; the small number is its scene count.</dd>
+  <dt><span class="mock">All scene types ▾</span></dt><dd><i>Static</i>; <i>moving objects</i> (DeghostingIQA); <i>camera motion</i> (MEFB pairs where the team's alignment screen measured a real camera shift between the two photos).</dd>
+  <dt><span class="mock">All failure tags ▾</span></dt><dd>Show only scenes with one particular tag (<a href="#tags">section 8</a>).</dd>
+  <dt><span class="mock">☐ Failure cases only</span></dt><dd>Only scenes with at least one tag.</dd>
+  <dt><span class="mock">Sort ▾</span></dt><dd>By name; by one method's score, worst first (the fastest way to find failures); by <i>SPD robust − Mertens</i>, most negative first (where robust loses most); by the share of patches SPD replaced, most first; by the number of exposures.</dd>
+  <dt><span class="mock">Search scene…</span></dt><dd>Filter the list by name.</dd>
+  <dt><span class="mock">12 of 100 scenes</span></dt><dd>How many scenes match the filters.</dd>
+</dl>
+<p>20 scenes are shown at a time; <b>Show 20 more</b> at the bottom loads the next ones. Click
+a card, or press <span class="kbd">Enter</span> on it, to open the scene.</p>
+
+<!-- ======================================================================= -->
+<h2 id="example">5 · Worked example: reading one scene card</h2>
+<p>This is the card for <a href="explorer.html#/deghostingiqa/Arch">Arch</a> (DeghostingIQA),
+with every number explained.</p>
+
+<div class="scene" style="cursor:default">
+  <div class="scene-head"><b>Arch</b> <span class="badge moving">moving objects</span> <span class="badge fail">Mertens far below SPD robust</span> <span class="meta">5 exposures · 669×1024 · SPD replaced 22.8% of patches</span></div>
+  <div class="rows">
+    <div class="rowlab">Inputs</div>
+    <div class="strip small">
+      <figure><img src="media/thumbs/deghostingiqa/Arch/in0.jpg" alt=""><figcaption>Exposure 1 · mean 0.18</figcaption></figure>
+      <figure><img src="media/thumbs/deghostingiqa/Arch/in1.jpg" alt=""><figcaption>Exposure 2 · mean 0.23</figcaption></figure>
+      <figure><img src="media/thumbs/deghostingiqa/Arch/in2.jpg" alt=""><figcaption>Exposure 3 · mean 0.34</figcaption></figure>
+      <figure><img src="media/thumbs/deghostingiqa/Arch/in3.jpg" alt=""><figcaption>Exposure 4 · mean 0.42</figcaption></figure>
+      <figure><img src="media/thumbs/deghostingiqa/Arch/in4.jpg" alt=""><figcaption>Exposure 5 · mean 0.58</figcaption></figure>
+    </div>
+    <div class="rowlab">Outputs</div>
+    <div class="strip">
+      <figure><img src="media/thumbs/deghostingiqa/Arch/mertens.jpg" alt=""><figcaption><span class="badge method-mertens">Mertens</span> <b>0.842</b></figcaption></figure>
+      <figure><img src="media/thumbs/deghostingiqa/Arch/spd_baseline.jpg" alt=""><figcaption><span class="badge method-spd_baseline">SPD-MEF baseline</span> <b>0.838</b></figcaption></figure>
+      <figure class="best"><img src="media/thumbs/deghostingiqa/Arch/spd_robust.jpg" alt=""><figcaption><span class="badge method-spd_robust">SPD-MEF robust</span> <b>0.983</b> <span class="muted">best</span></figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<dl>
+  <dt><span class="badge moving">moving objects</span></dt><dd>The scene type. MEFB scenes are <span class="badge static">static</span> or <span class="badge camera">camera motion</span>.</dd>
+  <dt><span class="badge fail">Mertens far below SPD robust</span></dt><dd>A failure tag: here Mertens scores at least 0.05 below robust SPD-MEF, because it leaves ghosts of the walking people (<a href="#tags">section 8</a>).</dd>
+  <dt>5 exposures · 669×1024</dt><dd>The bracket has five photos of 669 × 1024 pixels (width × height).</dd>
+  <dt>SPD replaced 22.8% of patches</dt><dd>Robust SPD-MEF's motion test. Exposure 4 is the reference. Of the other four photos' patches, 26.0%, 20.7%, 20.4% and 24.1% were judged inconsistent and replaced by the re-toned reference; 22.8% is their average. On a static scene this should be close to 0%.</dd>
+  <dt>Exposure 1 · mean 0.18</dt><dd>The photo's average brightness from 0 (black) to 1 (white). Photos are sorted darkest first.</dd>
+  <dt><b>0.842</b> · <b>0.838</b> · <b>0.983</b></dt><dd>Each method's quality score on this dataset's metric (MEF-SSIMd for DeghostingIQA; MEF-SSIM for MEFB and SICE). Higher is better and 1 is the maximum. The highest is outlined and marked <i>best</i>. Scores can be compared <b>within</b> a dataset, not across datasets.</dd>
+</dl>
+<div class="callout">The same scene shows why the dynamic metric matters. On the static metric
+MEF-SSIM, the ghosted SPD baseline scores highest (0.972) and the ghost-free robust result
+lowest (0.939). Open the scene and look at the scores table: it shows both metrics.</div>
+
+<!-- ======================================================================= -->
+<h2 id="scene">6 · Scene explorer: one scene</h2>
+<h3>Header</h3>
+<p><i>← back to the list</i>, the scene name and its badges, and <i>Previous / Next</i>, which
+follow the list as you filtered and sorted it. Keys: <span class="kbd">←</span>
+<span class="kbd">→</span> previous / next scene, <span class="kbd">Esc</span> back to the
+list. A blue note under the header, when present, gives a measured camera shift or something
+seen by eye (e.g. moving water).</p>
+
+<h3>Scores table</h3>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Meaning</th><th>Arch, robust</th></tr>
+<tr><td>MEF-SSIM / MEF-SSIMd</td><td>Quality scores. DeghostingIQA scenes show both; MEF-SSIMd is the one that counts there.</td><td class="num">0.939 / 0.983</td></tr>
+<tr><td>Mean brightness</td><td>Average grey level of the result (0 black, 1 white).</td><td class="num">0.41</td></tr>
+<tr><td>Near-black</td><td>Share of pixels with grey level ≤ 0.02 (crushed shadows).</td><td class="num">3.6%</td></tr>
+<tr><td>Near-white</td><td>Share of pixels with grey level ≥ 0.98 (blown highlights).</td><td class="num">1.0%</td></tr>
+<tr><td>Replaced</td><td>Robust SPD-MEF only: mean share of non-reference patches replaced.</td><td class="num">22.8%</td></tr>
+<tr><td>Fusion time</td><td>Seconds the authors' MATLAB code took on this laptop. Mertens takes about 0.3 s here.</td><td class="num">6.9 s</td></tr>
+</table></div>
+
+<h3>Compare</h3>
+<p>A viewer for any two images: our three results, every input photo, and (MEFB and
+DeghostingIQA) the published results of other methods.</p>
+<dl>
+  <dt>Left / Right</dt><dd>Choose the two images.</dd>
+  <dt>Slider</dt><dd>One image over the other; drag the white handle to wipe between them.</dd>
+  <dt>Side by side</dt><dd>Two panels that zoom and pan together.</dd>
+  <dt>Zoom and pan</dt><dd>Scroll to zoom towards the mouse, drag to pan. <i>1:1</i> shows real pixels, <i>Fit</i> the whole image, and <i>Pixels (no smoothing)</i> stops blurring when zoomed in.</dd>
+</dl>
+<p>Try: put Mertens on the left and SPD robust on the right, then zoom into a walking person
+to watch the ghost disappear.</p>
+
+<h3>How each result was made</h3>
+<p>Three tabs, one per method, show the intermediate images that the authors' MATLAB code
+produced for this scene; in every map, white means high. Each step has its formula, typeset
+the way the papers write it:</p>
+<dl>
+  <dt>Mertens</dt><dd>(1) the three cues per pixel and photo; (2) the normalised weights, with the share of pixels each photo dominates; (3) the blended pyramid, finest detail first; (4) the result.</dd>
+  <dt>SPD-MEF robust</dt><dd>(1) patch mean and strength maps; (2) the consistency check: a bar per photo giving the share replaced, then the structure, brightness, combined <i>kept</i> masks (white kept, black replaced) and the synthetic replacement; (3) the mean and structure weights; (4) the result.</dd>
+  <dt>SPD-MEF baseline</dt><dd>The same without step 2: every patch is used.</dd>
+</dl>
+
+<h3>Other methods on this scene</h3>
+<p>For MEFB and DeghostingIQA: the outputs published with the dataset, best first, scored with
+the same metric code. <b>MOS</b> (DeghostingIQA only) is the mean opinion score from the
+database's user study, as a z-score: higher means people preferred it. Click an image to put it
+in the Compare viewer.</p>
+
+<!-- ======================================================================= -->
+<h2 id="index">7 · Scene index</h2>
+<p>All 150 scenes in one table: name, dataset, type, exposures, the three scores (each on its
+dataset's metric), <i>Robust − Mertens</i> (negative means robust scores lower) and the failure
+tags (<i>Flags</i>). Filter at the top. Click a column header to sort, and click it again to
+reverse. When sorted by name, the A–Z letters jump to a letter. Click a name to open the
+scene.</p>
+
+<!-- ======================================================================= -->
+<h2 id="tags">8 · Failure tags: how a scene gets one</h2>
+<p>Tags come from fixed rules, plus a few added by hand. They point at scenes worth a look;
+they are <b>not</b> a verdict that the result is bad.</p>
+<div class="table-wrap"><table>
+<tr><th>Tag</th><th>Rule</th></tr>
+<tr><td><span class="badge fail">low score: Mertens</span> <span class="badge fail">low score: SPD robust</span></td><td>That method's score is in the bottom 10% of its dataset.</td></tr>
+<tr><td><span class="badge fail">SPD robust far below Mertens</span></td><td>Robust scores at least 0.05 below Mertens.</td></tr>
+<tr><td><span class="badge fail">Mertens far below SPD robust</span></td><td>Mertens scores at least 0.05 below robust (all 20 moving scenes: ghosts).</td></tr>
+<tr><td><span class="badge fail">dark output</span></td><td>Some method leaves more than 25% of pixels near-black (≤ 0.02).</td></tr>
+<tr><td><span class="badge fail">clipped highlights</span></td><td>Some method leaves more than 5% of pixels near-white (≥ 0.98).</td></tr>
+<tr><td><span class="badge fail">SPD replaced most patches</span></td><td>A static scene (MEFB, SICE) where robust SPD-MEF replaced more than half the patches.</td></tr>
+<tr><td><span class="badge fail">possible small motion: water</span> …</td><td>Added by hand after looking at the MEFB images.</td></tr>
+</table></div>
+<p class="small muted">Limits: the <i>low score</i> tags always mark about 10% of a dataset,
+even when those results look fine. The thresholds are judgement calls, not tuned. Score-based
+tags share the metric's blind spots (no colour, a liking for blends). <i>Clipped
+highlights</i> also fires on scenes that really are white, such as a bright sky. The
+<a href="failures.html">Failure cases</a> page explains each kind of failure and its cause.</p>
+
+<!-- ======================================================================= -->
+<h2 id="metrics">9 · The metrics: what a score means</h2>
+<h3>MEF-SSIM (Ma, Zeng and Wang, 2015): static scenes</h3>
+<p>For every 11 × 11 window, the metric builds the patch an ideal fusion would contain, from
+the input photos: the largest contrast among them and their structures blended (photos with
+more contrast count more). It then measures how closely the fused image's patch \(\mathbf{y}\)
+matches it with the structure term of SSIM:</p>
+\[ q(\hat{\mathbf{x}}, \mathbf{y}) = \frac{2\,\sigma_{\hat x y} + C}{\sigma_{\hat x}^2 + \sigma_y^2 + C},
+\qquad Q_s = \frac{1}{M}\sum_{\text{windows}} q, \qquad
+\text{MEF-SSIM} = \prod_{s=1}^{3} Q_s^{\,\beta_s} \]
+<p class="small muted">\(\sigma\): standard deviations and covariance of the two patches;
+\(C = (0.03 \cdot 255)^2\); the score is computed at three scales, each half the size of the
+previous one, and combined with fixed weights \(\beta\). Grey images only.</p>
+<dl>
+  <dt>Range</dt><dd>Up to 1 (the ideal everywhere). Typical values: MEFB 0.93–0.99, SICE 0.94–0.997; robust SPD-MEF on MEFB goes as low as 0.70.</dd>
+  <dt>Blind spots</dt><dd>Works on the grey image, so it <b>does not see colour</b>. It is designed for static scenes, so it <b>does not penalise ghosts</b> and on moving scenes even prefers them (<a href="metrics.html">Can we trust the metrics?</a>).</dd>
+</dl>
+
+<h3>MEF-SSIMd (Fang et al., 2020): dynamic scenes</h3>
+<p>Splits the image into static and dynamic regions with a structure-consistency test. Static
+regions are scored as in MEF-SSIM. Dynamic regions are scored against an ideal built from one
+consistent reference photo instead of a blend, so ghosts lose points. It tries every photo as
+the reference and keeps the best:</p>
+\[ \text{MEF-SSIMd} = \tfrac{1}{2}\left( Q_{\text{static}} + \max_{r}\, Q_{\text{dynamic}}^{(r)} \right) \]
+<p>It is built from the same ingredients as robust SPD-MEF (structure consistency against a
+reference), which helps robust score well. Typical values on DeghostingIQA: 0.76–0.99.</p>
+
+<h3>How big is a difference?</h3>
+<div class="table-wrap"><table>
+<tr><th>Difference in score</th><th>What it usually means</th></tr>
+<tr><td class="num">about ±0.002</td><td>Invisible; only meaningful if it is consistent over many scenes.</td></tr>
+<tr><td class="num">0.01 to 0.02</td><td>A consistent but modest effect.</td></tr>
+<tr><td class="num">0.05 or more</td><td>Usually visible side by side.</td></tr>
+</table></div>
+
+<h3>Other numbers</h3>
+<dl>
+  <dt>PSNR (dB)</dt><dd>Pixel difference between two images on a log scale: \(\text{PSNR} = 10\log_{10}\!\left(1/\text{MSE}\right)\) for images in [0, 1]. Used to check our code against the authors' (above 40 dB: indistinguishable) and, as a rough supplementary check, against SICE's reference image.</dd>
+  <dt>MOS</dt><dd>Mean opinion score from people in DeghostingIQA's study. Used to test which metric agrees with humans.</dd>
+  <dt>Laplacian variance</dt><dd>Sharpness: the variance of the Laplacian-filtered grey image. Higher means more fine detail (or more noise).</dd>
+</dl>
+
+<!-- ======================================================================= -->
+<h2 id="stats">10 · Statistics used in the tables</h2>
+<dl>
+  <dt>Mean difference (paired)</dt><dd>For each scene, the score of A minus the score of B, then the average: \(\bar d = \frac{1}{n}\sum_i (a_i - b_i)\). Positive means A scores higher.</dd>
+  <dt>[low, high]</dt><dd>The 95% bootstrap interval of that mean: scenes are resampled with replacement thousands of times. If it excludes 0, the difference is unlikely to be chance.</dd>
+  <dt>Wilcoxon p</dt><dd>A paired test on ranks instead of values. Below 0.05 means the difference is consistent across scenes.</dd>
+  <dt>Wins / ties / losses</dt><dd>Scenes where A is higher, equal (difference below 0.0001), or lower.</dd>
+  <dt>Spearman ρ</dt><dd>Rank correlation from −1 to +1, e.g. between the share of replaced patches and the score loss.</dd>
+  <dt>Leave-one-out</dt><dd>For each scene, a rule is chosen on all <i>other</i> scenes and tested on this one, so no rule is graded on the scenes it was fitted to.</dd>
+  <dt>Oracle</dt><dd>Each scene's best setting, chosen with its own score: an upper bound no real rule can reach.</dd>
+</dl>
+
+<!-- ======================================================================= -->
+<h2 id="pages">11 · Every other page</h2>
+<h3>Documents</h3>
+<dl>
+  <dt><a href="presentation.html">Presentation</a></dt><dd>The 20-minute talk as a PDF. The editable <code>.pptx</code> with speaker notes is in <code>Project Report/presentation/</code>.</dd>
+  <dt><a href="proposal.html">Proposal</a></dt><dd>The revised project proposal.</dd>
+  <dt><a href="report.html">Report</a></dt><dd>The team's final report.</dd>
+</dl>
+<p class="small muted">Each opens in the browser's PDF viewer; <i>Open in a new tab</i> gives a
+full-window view and <i>Download</i> saves the file.</p>
+
+<h3>Results</h3>
+<dl>
+  <dt><a href="results.html">Benchmarks</a></dt><dd>Every study as tables and charts.
+    <i>At a glance</i>: mean score per dataset and method.
+    <i>Static</i>: paired comparisons; scatter plots with one dot per scene (below the diagonal, the method on the vertical axis is worse; click a dot to open the scene); our methods ranked among the 21 published with MEFB.
+    <i>Misalignment</i>: no perturbation, a 4 px shift and a 1° rotation; <i>raw</i> fuses as is, <i>ECC</i> / <i>SIFT</i> register first, <i>control</i> moves both photos together (the cost of resampling alone).
+    <i>Moving objects</i>: one dot per scene (black tick = mean), our results among the database's 9 methods, metric against human opinion.
+    <i>Exposures</i>: two, three or five photos, and which three.
+    <i>Ablations</i>, <i>Runtime</i>, <i>Output diagnostics</i>, and <i>Validation</i> of our code against the authors'.</dd>
+  <dt><a href="benchmark.html">Datasets and metrics</a></dt><dd>What each dataset and metric can and cannot test.</dd>
+  <dt><a href="comparison.html">Against the papers</a></dt><dd>Our numbers next to the published ones, and why they differ.</dd>
+  <dt><a href="crosscheck.html">Re-check of the numbers</a></dt><dd>The team's results reproduced with the authors' MATLAB code on a second machine. The one scene that differs (NoiseCam) is explained.</dd>
+  <dt>Static … Ablation</dt><dd>The team's study reports, each with its exact run, tables and figures.</dd>
+</dl>
+
+<h3>Analysis</h3>
+<dl>
+  <dt><a href="failures.html">Failure cases</a></dt><dd>Why robust SPD-MEF loses on static pairs, plus Mertens' dark shadows and ghosts and the SICE cases. Each is linked to example scenes.</dd>
+  <dt><a href="motion.html">Moving objects</a></dt><dd>Robust SPD-MEF is ghost-free on 20 of 20 scenes. Where it rejects patches, though, the result shows the <i>reference</i> photo's content, so a person absent from the reference vanishes.</dd>
+  <dt><a href="metrics.html">Can we trust the metrics?</a></dt><dd>Agreement with people (MEF-SSIMd 0.74, MEF-SSIM 0.21 within scenes), the static metric rewarding ghosts, and colour blindness (a black-and-white copy scores the same).</dd>
+  <dt><a href="sweeps.html">Hyperparameters</a></dt><dd>Every setting changed one at a time around the authors' defaults. Tables give the paired difference to the default, charts the mean score per value. The defaults are near-optimal; the one real trade-off is robust SPD-MEF's structure threshold.</dd>
+  <dt><a href="adaptive.html">Choosing settings per image</a></dt><dd>Can a one-line rule ("two exposures → threshold 0.5") beat the fixed default? It is compared with the best single value and with the oracle.</dd>
+  <dt><a href="shake.html">Camera shake</a></dt><dd>The 20 moving-object scenes with a simulated shaking camera (1–4 px, 0.5°), fused as is or after ECC or SIFT registration. The numbers are MEF-SSIMd against the unshaken photos, so the clean fusion is the ceiling; "ECC, no shake" shows what registering costs when only people move.</dd>
+</dl>
+
+<h3>Background</h3>
+<dl>
+  <dt><a href="literature.html">Related work</a></dt><dd>Later improvements to both methods, and fusion under camera motion.</dd>
+  <dt><a href="audit.html">Proposal and code audit</a></dt><dd>Every promise of the proposal (done, partial or changed), line-by-line code checks, and the contradictions found (C1–C16).</dd>
+  <dt><a href="demo.html">Live demo</a></dt><dd>How to fuse your own photos live in MATLAB during the talk.</dd>
+  <dt><a href="status.html">Project status</a></dt><dd>The course outcomes CO1–CO8 and the project phases. <span class="badge state" style="background:#23855f">met</span> or <span class="badge state" style="background:#23855f">pass</span> appears only when the evidence file behind it passes an automatic check; otherwise the page says <i>evidence missing</i>.</dd>
+  <dt><a href="runs.html">Runs</a></dt><dd>Every result folder on this machine. <i>Cases ok</i> counts fused images, <i>Scores valid</i> metric scores; the run each report cites is marked. The separate table lists the one-scene implementation audits made before each study: trials, mostly unscored, that no reported number comes from.</dd>
+  <dt><a href="visual.html">Visual QA</a></dt><dd>Crop sheets and contact sheets used to check results by eye.</dd>
+</dl>
+
+<!-- ======================================================================= -->
+<h2 id="sources">12 · Where the numbers come from</h2>
+<dl>
+  <dt>Study numbers</dt><dd>Overview tiles, Benchmarks tables and study reports come from the team's study runs with our Python implementations. These match the authors' MATLAB code to at least 105 dB (SPD-MEF) and 57 dB (Mertens) on all 100 MEFB pairs (Benchmarks → Validation).</dd>
+  <dt>MATLAB explorer</dt><dd>The explorer, the charts marked "MATLAB explorer", the sweeps and the demo run the authors' own MATLAB code on this laptop.</dd>
+  <dt>Scores</dt><dd>Always the official MATLAB metric code (MEF-SSIM from MEFB, MEF-SSIMd from its authors).</dd>
+  <dt>Agreement</dt><dd>The two sources agree on every study mean (<a href="crosscheck.html">Re-check of the numbers</a>); single scenes can differ in the fourth decimal.</dd>
+</dl>
+
+<!-- ======================================================================= -->
+<h2 id="glossary">13 · Glossary</h2>
+<dl>
+  <dt>Exposure, bracket</dt><dd>One photo; the set of photos of one scene at different exposures.</dd>
+  <dt>EV</dt><dd>Exposure value; +1 EV doubles the light.</dd>
+  <dt>Ghost</dt><dd>A moving object that appears several times, or half-transparent, in the result.</dd>
+  <dt>Reference (robust SPD)</dt><dd>The photo whose content wins wherever motion is detected.</dd>
+  <dt>Synthetic (latent) exposure</dt><dd>The reference re-toned by histogram matching to look like another photo.</dd>
+  <dt>Structure threshold</dt><dd>How similar a patch's pattern must be to the reference's to be kept (default 0.8).</dd>
+  <dt>Laplacian pyramid</dt><dd>An image split into detail layers at several scales, plus a coarse base.</dd>
+  <dt>Registration (ECC, SIFT)</dt><dd>Aligning one photo to another before fusion.</dd>
+  <dt>Static, moving, camera motion</dt><dd>Nothing moves; objects move; the whole camera moved slightly between shots.</dd>
+</dl>
+</div>

@@ -111,7 +111,7 @@ def matlab_disk_nhood(r: int) -> np.ndarray:
 
 
 def test_disk_footprint_matches_native_matlab_facts():
-    # repro/m3/NOTES.md, from native MATLAB getnhood(strel('disk', 21)): 41x41, top row 21.
+    # Evaluation/m3/NOTES.md, from native MATLAB getnhood(strel('disk', 21)): 41x41, top row 21.
     n21 = matlab_disk_nhood(21)
     assert n21.shape == (41, 41) and n21[0].sum() == 21
     for r in (5, 11, 21, 31):
