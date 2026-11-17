@@ -1,0 +1,45 @@
+{
+  "id": "house_spd",
+  "method": "spd_baseline",
+  "fusion_seconds": 3.237296,
+  "params": {},
+  "size": [
+    500,
+    752,
+    4
+  ],
+  "diagnostics": {
+    "mean_intensity": 0.49112503073684577,
+    "std_intensity": 0.26308664226897888,
+    "near_black": 0.0334468085106383,
+    "near_white": 0.035502659574468083,
+    "laplacian_variance": 0.0163675701606738
+  },
+  "steps": {
+    "reference_index": 2,
+    "rejected_fraction": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "structure_rejected": [
+      0.58147199453551934,
+      0.23040471311475375,
+      0,
+      0.24698599726775927
+    ],
+    "intensity_rejected": [
+      0.28816313752276845,
+      0.026499886156648444,
+      0,
+      0.31054758652094705
+    ],
+    "strength_scale": 14.019510051208464,
+    "grid": [
+      480,
+      732
+    ]
+  },
+  "scores": {}
+}
