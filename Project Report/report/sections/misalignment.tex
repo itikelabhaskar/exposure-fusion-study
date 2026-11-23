@@ -1,0 +1,57 @@
+\section{Controlled misalignment (CO5)}
+\label{sec:misalignment}
+
+\textbf{Design.} Fifteen MEFB pairs were drawn (seed 1701) from the 59 whose clean exposures
+are already aligned according to two independent registrations (ECC and SIFT agree within
+0.5~px and see at most 0.5~px of intrinsic shift), so every misalignment in the study is one
+we inject. The darker exposure is translated by 0.25--4~px or rotated by 0.1--1$^\circ$
+about the image centre (three seeds), while the brighter exposure is the fixed reference.
+Four arms are kept separate: \emph{raw} (fuse the misaligned pair), \emph{ECC} and
+\emph{SIFT} (register, then fuse) and a \emph{common-motion control} in which both exposures
+receive the same transform and the result is warped back, which measures resampling and
+common motion rather than misalignment. Every output is scored with MEF-SSIM against the
+clean pair, after removing the same 24~px border. All
+\R{misalignment.summary.cases_expected} cases were fused and scored, none failed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{misalignment/figures/curves.png}
+\caption{MEF-SSIM against the clean pair as the injected translation (top) or rotation
+(bottom) grows: mean $\pm$ SD over 15 scenes after averaging seeds within each scene.}
+\label{fig:misalignment}
+\end{figure}
+
+\textbf{Without registration every method degrades, and robust SPD-MEF degrades most}
+(Figure~\ref{fig:misalignment}). At a 4~px shift, MEF-SSIM falls by
+\R{misalignment.contrasts.mertens_raw_4_px_zero.mean_diff} for Mertens,
+\R{misalignment.contrasts.spd_mef_baseline_raw_4_px_zero.mean_diff} for baseline SPD-MEF and
+\R{misalignment.contrasts.spd_mef_robust_raw_4_px_zero.mean_diff} for robust SPD-MEF. The
+baseline stays slightly ahead of Mertens under misalignment (difference
+\R{misalignment.contrasts.spd_mef_baseline_mertens_raw_4_px.mean_diff}, CI
+[\R{misalignment.contrasts.spd_mef_baseline_mertens_raw_4_px.ci_low},
+\R{misalignment.contrasts.spd_mef_baseline_mertens_raw_4_px.ci_high}],
+\R{misalignment.contrasts.spd_mef_baseline_mertens_raw_4_px.wins} of 15 scenes), while robust
+SPD-MEF falls well behind (\R{misalignment.contrasts.spd_mef_robust_mertens_raw_4_px.mean_diff}
+relative to Mertens). The robust variant's structural consistency test cannot tell a
+shifted exposure from a moving object: misaligned patches look inconsistent everywhere, so
+it replaces them with the intensity-mapped reference and discards the other exposure's
+information. Its protection against motion becomes a liability under misalignment.
+Visually, the raw arms show the expected double edges on thin structures (branches and their
+shadows); robust SPD-MEF hides the doubling by falling back to one exposure, which flattens
+those regions instead.
+
+\textbf{Registration recovers most of the loss.} ECC and SIFT recover the injected
+transforms to about 0.2~px on average (ECC \R{misalignment.reg_error_mean.ecc}~px, SIFT
+\R{misalignment.reg_error_mean.sift}~px over every case; worst case SIFT
+\R{misalignment.reg_error_max.sift}~px; no registration failure). At 4~px, ECC gains
+\R{misalignment.contrasts.mertens_ecc_raw_at_4_px.mean_diff} for Mertens and
+\R{misalignment.contrasts.spd_mef_robust_ecc_raw_at_4_px.mean_diff} for robust SPD-MEF over the
+raw arm, improving all 15 scenes. A small loss remains against the clean pair (ECC at 4~px
+minus clean: \R{misalignment.contrasts.mertens_ecc_4_px_clean.mean_diff} for Mertens,
+\R{misalignment.contrasts.spd_mef_baseline_ecc_4_px_clean.mean_diff} for the baseline), so
+registration recovers most, not all, of the score. These pairs were chosen because both
+registrations succeed on them, so the success rate itself does not generalise. Under the
+common-motion control, where both exposures move together, the loss is about 0.01; the two
+paths process images differently, so this is a comparison, not a bound on the resampling
+share of the raw loss. The practical conclusion is that, for small rigid misalignment,
+registering before fusion matters far more than the choice of fusion method.
