@@ -1,0 +1,19 @@
+{
+  "_about": "Hand-written notes per scene, merged into the dashboard explorer (scripts/build_dashboard.py). 'tags' add to the automatic failure tags; 'type' overrides the dataset label. MEFB motion tags come from a visual check (2026-11-30) of every pair: the bright exposure next to |histogram-matched dark - bright|, at thumbnail size, so they mark possible small motion, not measured motion.",
+  "mefb/Sky": {"tags": ["possible small motion: waves"], "note": "Hand check: the breaking waves differ between the two exposures."},
+  "mefb/Night": {"tags": ["possible small motion: fountain"], "note": "Hand check: the fountain spray differs between the exposures; robust SPD-MEF replaces many patches here."},
+  "mefb/Stream": {"tags": ["possible small motion: foliage"], "note": "Hand check: leaves and branches differ between the exposures (wind), beyond what the camera shift explains."},
+  "mefb/uk_01": {"tags": ["possible small motion: people"], "note": "Hand check: a crowd on the steps; people may have moved between the two shots."},
+  "mefb/Venice": {"tags": ["possible small motion: boat"], "note": "Hand check: a boat on the canal and its wake."},
+  "mefb/hyderPark": {"tags": ["possible small motion: water"]},
+  "mefb/crete": {"tags": ["possible small motion: water"]},
+  "mefb/tianchi": {"tags": ["possible small motion: water"]},
+  "mefb/road": {"note": "Worst robust SPD-MEF scene (MEF-SSIM 0.698 vs 0.967 for its baseline). Measured 2.3 px camera shift; robust replaces 99.6% of the bright exposure's patches, so the fused image keeps almost only the dark exposure's information and the trees turn blotchy."},
+  "mefb/building": {"note": "Measured 3.4 px camera shift; robust SPD-MEF replaces 97% of the bright exposure's patches and loses 0.24 MEF-SSIM to its baseline. The mask in step 2 shows almost the whole bright exposure rejected."},
+  "mefb/Memorial": {"note": "Robust SPD-MEF output turns green in the shadows: the synthetic exposure, made by histogram-matching a very dark reference, amplifies its colour noise, and it replaces most patches."},
+  "mefb/Window2": {"note": "Robust SPD-MEF adds magenta/green speckle inside the window (substituted patches from a crushed dark reference). Mertens and the baseline are clean."},
+  "mefb/Lamp": {"note": "All methods struggle with the bare bulb; robust SPD-MEF adds a hard halo around the lamp head."},
+  "mefb/sculpture": {"note": "Worst Mertens scene (0.933): well-exposedness favours the bright background, so the dark bronze stays murky. Also the one pair where OpenCV MergeMertens differs from ours (float32 saturation on grey pixels)."},
+  "mefb/Balloons": {"note": "Mertens leaves a dark band across the sky: the sky's low frequencies come from the dark exposure (a brightness reversal at large scale). SPD-MEF's brighter mean weights avoid it."},
+  "mefb/Chair": {"note": "Lowest SPD baseline scene; all methods keep glow halos around the two lamps."}
+}
