@@ -1,0 +1,24 @@
+{
+  "dataset": "MEFB",
+  "scene": "Memorial",
+  "run": "static-ff0b6573-976e0283",
+  "resolution": [
+    341,
+    512
+  ],
+  "condition": "native static pair, original alignment, default parameters",
+  "methods": {
+    "mertens": {
+      "rgb8_sha256": "0eaf3dd08534493a9cb46d30f12ed91f03697a51796e7c9057bbd18ee88e14bd",
+      "matlab_mef_ssim": 0.9525889635
+    },
+    "spd_baseline": {
+      "rgb8_sha256": "03cb5f0f5e57b16bee136d37f486ca876c1e3e5c53d5abdc541e2a800aaff49f",
+      "matlab_mef_ssim": 0.9574598314
+    },
+    "spd_robust": {
+      "rgb8_sha256": "07270bbc74c90d5572efc6967589881c169028716658bbf3766e165f70f285c6",
+      "matlab_mef_ssim": 0.7689452279
+    }
+  }
+}

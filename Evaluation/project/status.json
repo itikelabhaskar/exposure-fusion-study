@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "updated": "2026-11-12",
+ "states": "not-started | in-progress | blocked | partial | pass | fail (phases); met | partial | in-progress | not-started | blocked (outcomes)",
+ "outcomes": [
+  {
+   "id": "CO1",
+   "promise": "Documented Python implementation, pinned dependencies, one script reproducing every result",
+   "state": "met",
+   "evidence": [
+    "scripts/reproduce_all.py",
+    "Project Report/REPRODUCE.md",
+    "Evaluation/project/REGENERATION.md"
+   ],
+   "note": "A fresh local clone of the pushed commit 418a595, sharing only the hash-checked downloads, regenerated end to end (about 5.5 h). Checked against the task graph: 7,339 generated images bit-identical, 179 supplied database outputs identical, 1 disclosed failure, 7,968 equal scores, 100 validation pairs and 2,007 report numbers identical; only timings differ."
+  },
+  {
+   "id": "CO2",
+   "promise": "Validation: Mertens vs MergeMertens, SPD-MEF vs the authors, all 100 MEFB pairs",
+   "state": "met",
+   "evidence": [
+    "Evaluation/validation/REPORT.md"
+   ],
+   "note": "SPD-MEF parity on 100/100 (both variants); Mertens 100/100 vs authors, 99/100 vs MergeMertens with the one gap explained."
+  },
+  {
+   "id": "CO3",
+   "promise": "Static comparison of both methods on the full MEFB set",
+   "state": "met",
+   "evidence": [
+    "Evaluation/static/REPORT.md"
+   ],
+   "note": "300/300 cases scored."
+  },
+  {
+   "id": "CO4",
+   "promise": "Exposure count (2/3/5) and selection on >= 20 SICE sequences",
+   "state": "met",
+   "evidence": [
+    "Evaluation/exposure/REPORT.md"
+   ],
+   "note": "30 SICE scenes (indoor and outdoor), 540 cases, 990 scores; all valid."
+  },
+  {
+   "id": "CO5",
+   "promise": "Misalignment study on >= 15 static scenes",
+   "state": "met",
+   "evidence": [
+    "Evaluation/misalignment/REPORT.md"
+   ],
+   "note": "15 scenes, 5,220 cases scored; registration recovers most of the quality for every method (a small residual loss remains)."
+  },
+  {
+   "id": "CO6",
+   "promise": "Dynamic comparison on all 20 DeghostingIQA sequences with MEF-SSIMd, checked against MOS",
+   "state": "met",
+   "evidence": [
+    "Evaluation/dynamic/REPORT.md"
+   ],
+   "note": "20 scenes, 239/240 (one published image unreadable upstream). Robust SPD-MEF exceeds our Mertens and baseline on all 20 scenes; first among readable database outputs on 10/20 (counted from the cited run's scores.csv, Project Report/analysis/motion.md), median rank 1.5 (Evaluation/dynamic/REPORT.md). Brunswick SRCC unexplained."
+  },
+  {
+   "id": "CO7",
+   "promise": "Mertens weight and depth ablations; runtime for both methods",
+   "state": "met",
+   "evidence": [
+    "Evaluation/ablation/REPORT.md",
+    "Evaluation/runtime/REPORT.md"
+   ],
+   "note": "1,219 ablation cases; 56/56 runtime cells on an idle machine."
+  },
+  {
+   "id": "CO8",
+   "promise": "Final report and presentation with failure cases",
+   "state": "met",
+   "evidence": [
+    "Project Report/report/report.pdf",
+    "Project Report/slides/slides.pdf"
+   ],
+   "note": "Report (10 pp) and slides (12) with a failure-case section; three independent reviews and two verifications of the fixes addressed."
+  }
+ ],
+ "phases": [
+  {
+   "id": "P1",
+   "name": "Integrate and reconcile",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/manifests/study_crops.json",
+    "PROTOCOL.md"
+   ],
+   "note": "2,852 manifest files verified; crops inspected."
+  },
+  {
+   "id": "P2",
+   "name": "Runner, provenance, dashboard",
+   "state": "pass",
+   "evidence": [
+    "Code/mef/experiments/engine.py",
+    "scripts/build_dashboard.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P3",
+   "name": "CO2 validation",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/validation/REPORT.md"
+   ],
+   "note": "Independent review 1 done; all 17 findings addressed."
+  },
+  {
+   "id": "P4",
+   "name": "CO3 static",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/static/REPORT.md",
+    "Evaluation/project/VISUAL_QA.md",
+    "Evaluation/project/VISUAL_QA_SAMPLE.md"
+   ],
+   "note": "Contact sheets for every scene; galleries and a retrospective sample (extremes per method, scene and case; three random scenes; failures) inspected and logged. Ablation extremes per setting family, not per setting; sample rows are thumbnails."
+  },
+  {
+   "id": "P5",
+   "name": "CO5 misalignment",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/misalignment/REPORT.md",
+    "Evaluation/project/VISUAL_QA.md",
+    "Evaluation/project/VISUAL_QA_SAMPLE.md"
+   ],
+   "note": "Contact sheets for every scene; galleries and a retrospective sample (extremes per method, scene and case; three random scenes; failures) inspected and logged. Ablation extremes per setting family, not per setting; sample rows are thumbnails."
+  },
+  {
+   "id": "P6",
+   "name": "CO6 dynamic",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/dynamic/REPORT.md",
+    "Evaluation/project/VISUAL_QA.md",
+    "Evaluation/project/VISUAL_QA_SAMPLE.md"
+   ],
+   "note": "Contact sheets for every scene; galleries and a retrospective sample (extremes per method, scene and case; three random scenes; failures) inspected and logged. Ablation extremes per setting family, not per setting; sample rows are thumbnails."
+  },
+  {
+   "id": "P7",
+   "name": "CO4 exposure",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/exposure/REPORT.md",
+    "Evaluation/project/VISUAL_QA.md",
+    "Evaluation/project/VISUAL_QA_SAMPLE.md"
+   ],
+   "note": "Contact sheets for every scene; galleries and a retrospective sample (extremes per method, scene and case; three random scenes; failures) inspected and logged. Ablation extremes per setting family, not per setting; sample rows are thumbnails."
+  },
+  {
+   "id": "P8",
+   "name": "CO7 ablations and runtime",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/ablation/REPORT.md",
+    "Evaluation/runtime/REPORT.md",
+    "Evaluation/project/VISUAL_QA.md",
+    "Evaluation/project/VISUAL_QA_SAMPLE.md"
+   ],
+   "note": "Contact sheets for every scene; galleries and a retrospective sample (extremes per method, scene and case; three random scenes; failures) inspected and logged. Ablation extremes per setting family, not per setting; sample rows are thumbnails."
+  },
+  {
+   "id": "P9",
+   "name": "CO8 report and slides",
+   "state": "pass",
+   "evidence": [
+    "Project Report/report/report.pdf",
+    "Project Report/slides/slides.pdf"
+   ],
+   "note": "Reviews 2 and 3 addressed; every run-derived number (2,007) generated from numbers.json; a few hand-typed counts and bounds checked against their sources."
+  },
+  {
+   "id": "P10",
+   "name": "CO1 regeneration and audit",
+   "state": "pass",
+   "evidence": [
+    "Evaluation/project/REGENERATION.md",
+    "Evaluation/project/status.json"
+   ],
+   "note": "Fresh-clone regeneration reproduced everything; review 3 (8 findings) and two verifications of its fixes: every item fixed or stated as a limitation."
+  }
+ ]
+}

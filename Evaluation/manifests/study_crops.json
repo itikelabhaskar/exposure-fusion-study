@@ -1,0 +1,4050 @@
+{
+ "schema": 1,
+ "definition": "Input-only (mef.data.crops). Edge = largest large-scale luma boundary of the middle exposure; motion = largest histogram-matched disagreement with the SPD-MEF reference exposure, well-exposed pixels only. Coordinates are in each study's own pixel geometry (PROTOCOL.md D4).",
+ "mefb": {
+  "building": {
+   "highlights": {
+    "y": 512,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 512,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 512,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "buildingRoad": {
+   "highlights": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 512,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "disney1": {
+   "highlights": {
+    "y": 192,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "disney2": {
+   "highlights": {
+    "y": 480,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 480,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "door2": {
+   "highlights": {
+    "y": 352,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 608,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "flower": {
+   "highlights": {
+    "y": 544,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 576,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 544,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "flowerGate": {
+   "highlights": {
+    "y": 288,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "flowerGate2": {
+   "highlights": {
+    "y": 384,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 384,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "hyderPark": {
+   "highlights": {
+    "y": 320,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "road": {
+   "highlights": {
+    "y": 544,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 608,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 576,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "town": {
+   "highlights": {
+    "y": 256,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 608,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 448,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "town2": {
+   "highlights": {
+    "y": 320,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 544,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "hongkong_01": {
+   "highlights": {
+    "y": 448,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 672,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "hongkong_02": {
+   "highlights": {
+    "y": 256,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 416,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "uk_01": {
+   "highlights": {
+    "y": 352,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "horse": {
+   "highlights": {
+    "y": 320,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 288,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "dessert": {
+   "highlights": {
+    "y": 640,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 640,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "crete": {
+   "highlights": {
+    "y": 448,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 480,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "sculpture": {
+   "highlights": {
+    "y": 672,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 608,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "tianchi": {
+   "highlights": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_01": {
+   "highlights": {
+    "y": 192,
+    "x": 896,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 640,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_02": {
+   "highlights": {
+    "y": 416,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 640,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_03": {
+   "highlights": {
+    "y": 224,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 288,
+    "x": 1056,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 224,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_04": {
+   "highlights": {
+    "y": 192,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 416,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_05": {
+   "highlights": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 256,
+    "x": 1056,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_06": {
+   "highlights": {
+    "y": 352,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 320,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_07": {
+   "highlights": {
+    "y": 416,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 1024,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 448,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_08": {
+   "highlights": {
+    "y": 320,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_09": {
+   "highlights": {
+    "y": 224,
+    "x": 928,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_10": {
+   "highlights": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 288,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_11": {
+   "highlights": {
+    "y": 416,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 1024,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 416,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_12": {
+   "highlights": {
+    "y": 544,
+    "x": 928,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 608,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 544,
+    "x": 928,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_13": {
+   "highlights": {
+    "y": 384,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_14": {
+   "highlights": {
+    "y": 352,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 256,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ICCV_15": {
+   "highlights": {
+    "y": 64,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Candle": {
+   "highlights": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "TableLamp": {
+   "highlights": {
+    "y": 192,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Memorial": {
+   "highlights": {
+    "y": 64,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": false
+   },
+   "texture": {
+    "y": 64,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Arno": {
+   "highlights": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Balloons": {
+   "highlights": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "BelgiumHouse": {
+   "highlights": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Cave": {
+   "highlights": {
+    "y": 128,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ChineseGarden": {
+   "highlights": {
+    "y": 0,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Church": {
+   "highlights": {
+    "y": 320,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 320,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Farmhouse": {
+   "highlights": {
+    "y": 64,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "House": {
+   "highlights": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 64,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Kluki": {
+   "highlights": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Lamp": {
+   "highlights": {
+    "y": 96,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Landscape": {
+   "highlights": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Laurenziana": {
+   "highlights": {
+    "y": 384,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Lighthouse": {
+   "highlights": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "MadisonCapitol": {
+   "highlights": {
+    "y": 32,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 64,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Mask": {
+   "highlights": {
+    "y": 32,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 32,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Office": {
+   "highlights": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 32,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Ostrow": {
+   "highlights": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Room": {
+   "highlights": {
+    "y": 160,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 160,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Set": {
+   "highlights": {
+    "y": 96,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Studio": {
+   "highlights": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Tower": {
+   "highlights": {
+    "y": 224,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Venice": {
+   "highlights": {
+    "y": 128,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Window": {
+   "highlights": {
+    "y": 128,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 256,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "YellowHall": {
+   "highlights": {
+    "y": 128,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "507": {
+   "highlights": {
+    "y": 64,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "AirBellowsGap": {
+   "highlights": {
+    "y": 64,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "AmikeusBeaverDam": {
+   "highlights": {
+    "y": 0,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ArtistPalette": {
+   "highlights": {
+    "y": 224,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 224,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "BalancedRock": {
+   "highlights": {
+    "y": 160,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 160,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "BarHarborSunrise": {
+   "highlights": {
+    "y": 96,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Bathtub": {
+   "highlights": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "BloomingGorse": {
+   "highlights": {
+    "y": 192,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Exploratorium": {
+   "highlights": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "WaffleHouse": {
+   "highlights": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "WallDrug": {
+   "highlights": {
+    "y": 96,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 64,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Zentrum": {
+   "highlights": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 64,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Knossos6": {
+   "highlights": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Knossos7": {
+   "highlights": {
+    "y": 0,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Knossos8": {
+   "highlights": {
+    "y": 0,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 160,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Lake1": {
+   "highlights": {
+    "y": 128,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Museum1": {
+   "highlights": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Stream": {
+   "highlights": {
+    "y": 480,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 32,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 480,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "TestChart1": {
+   "highlights": {
+    "y": 128,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 128,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Chair": {
+   "highlights": {
+    "y": 0,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ColorChecker": {
+   "highlights": {
+    "y": 224,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 224,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 224,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Door": {
+   "highlights": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Garage": {
+   "highlights": {
+    "y": 32,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Igloo": {
+   "highlights": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 160,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Land": {
+   "highlights": {
+    "y": 288,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 1056,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 384,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "LivingRoom": {
+   "highlights": {
+    "y": 96,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Night": {
+   "highlights": {
+    "y": 352,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 416,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 352,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "PantrySmallISO": {
+   "highlights": {
+    "y": 320,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Preschool": {
+   "highlights": {
+    "y": 160,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 160,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "SevenElevenNight": {
+   "highlights": {
+    "y": 256,
+    "x": 928,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 320,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 224,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 832,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Sky": {
+   "highlights": {
+    "y": 160,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Tree": {
+   "highlights": {
+    "y": 96,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 96,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "TreyRatcliff": {
+   "highlights": {
+    "y": 256,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Villa": {
+   "highlights": {
+    "y": 64,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 544,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 64,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "Window2": {
+   "highlights": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "WindowTrim": {
+   "highlights": {
+    "y": 288,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 128,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "WillyDesk": {
+   "highlights": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "ArchSequence": {
+   "highlights": {
+    "y": 768,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 512,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 640,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  }
+ },
+ "deghostingiqa": {
+  "Arch": {
+   "highlights": {
+    "y": 768,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 512,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 640,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 704,
+    "x": 128,
+    "size": 128,
+    "informative": true,
+    "reference": 3
+   }
+  },
+  "Brunswick": {
+   "highlights": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 416,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 320,
+    "x": 832,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Campus": {
+   "highlights": {
+    "y": 416,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 288,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 416,
+    "x": 576,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Cliff": {
+   "highlights": {
+    "y": 544,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 544,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 512,
+    "x": 896,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Forest": {
+   "highlights": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 320,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 160,
+    "x": 64,
+    "size": 128,
+    "informative": true,
+    "reference": 2
+   }
+  },
+  "Horse": {
+   "highlights": {
+    "y": 512,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 832,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 352,
+    "x": 288,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Lady": {
+   "highlights": {
+    "y": 256,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 768,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 544,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 576,
+    "x": 480,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Llandudno": {
+   "highlights": {
+    "y": 160,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 448,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 448,
+    "x": 576,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 352,
+    "x": 480,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Men": {
+   "highlights": {
+    "y": 160,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 320,
+    "x": 512,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "NoiseCam": {
+   "highlights": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": false
+   },
+   "shadows": {
+    "y": 288,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 0,
+    "x": 224,
+    "size": 128,
+    "informative": true,
+    "reference": 8
+   }
+  },
+  "Office": {
+   "highlights": {
+    "y": 352,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 320,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 448,
+    "x": 480,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "ProfJeonEigth": {
+   "highlights": {
+    "y": 352,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 896,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 896,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 512,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 256,
+    "x": 544,
+    "size": 128,
+    "informative": true,
+    "reference": 2
+   }
+  },
+  "Puppets": {
+   "highlights": {
+    "y": 480,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 576,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 608,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 576,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 576,
+    "x": 416,
+    "size": 128,
+    "informative": true,
+    "reference": 3
+   }
+  },
+  "Readingman": {
+   "highlights": {
+    "y": 96,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 416,
+    "x": 448,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 448,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 576,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 448,
+    "x": 320,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Russ1": {
+   "highlights": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 0,
+    "x": 256,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "SculptureGarden": {
+   "highlights": {
+    "y": 160,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 96,
+    "x": 832,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 256,
+    "x": 864,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 480,
+    "x": 640,
+    "size": 128,
+    "informative": true,
+    "reference": 3
+   }
+  },
+  "Square": {
+   "highlights": {
+    "y": 160,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 192,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 192,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 416,
+    "x": 576,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Tate3": {
+   "highlights": {
+    "y": 64,
+    "x": 256,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 384,
+    "x": 576,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 288,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 192,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 224,
+    "x": 0,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "Wroclav": {
+   "highlights": {
+    "y": 160,
+    "x": 704,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 352,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 224,
+    "x": 704,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 704,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 384,
+    "x": 288,
+    "size": 128,
+    "informative": true,
+    "reference": 1
+   }
+  },
+  "YWFusionopolis": {
+   "highlights": {
+    "y": 352,
+    "x": 128,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 512,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 384,
+    "x": 608,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   },
+   "motion": {
+    "y": 448,
+    "x": 288,
+    "size": 128,
+    "informative": true,
+    "reference": 2
+   }
+  }
+ },
+ "sice": {
+  "P1_8": {
+   "highlights": {
+    "y": 94,
+    "x": 785,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 534,
+    "x": 597,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 220,
+    "x": 345,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 704,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_22": {
+   "highlights": {
+    "y": 314,
+    "x": 408,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 440,
+    "x": 628,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 440,
+    "x": 628,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 640,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_28": {
+   "highlights": {
+    "y": 377,
+    "x": 817,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 440,
+    "x": 346,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 377,
+    "x": 817,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 832,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_39": {
+   "highlights": {
+    "y": 315,
+    "x": 440,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 346,
+    "x": 0,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 503,
+    "x": 755,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 768,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_42": {
+   "highlights": {
+    "y": 0,
+    "x": 692,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 126,
+    "x": 598,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 157,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_78": {
+   "highlights": {
+    "y": 252,
+    "x": 440,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 535,
+    "x": 566,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 252,
+    "x": 440,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 576,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_95": {
+   "highlights": {
+    "y": 541,
+    "x": 223,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 254,
+    "x": 604,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 350,
+    "x": 858,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 352,
+    "x": 480,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_99": {
+   "highlights": {
+    "y": 350,
+    "x": 0,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 477,
+    "x": 795,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 159,
+    "x": 95,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 128,
+    "x": 320,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_115": {
+   "highlights": {
+    "y": 541,
+    "x": 668,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 890,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 541,
+    "x": 668,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 544,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_117": {
+   "highlights": {
+    "y": 240,
+    "x": 330,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 60,
+    "x": 809,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 120,
+    "x": 270,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_126": {
+   "highlights": {
+    "y": 256,
+    "x": 384,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 480,
+    "x": 352,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 416,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 32,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_129": {
+   "highlights": {
+    "y": 0,
+    "x": 189,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 126,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 31,
+    "x": 157,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 32,
+    "x": 160,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_149": {
+   "highlights": {
+    "y": 350,
+    "x": 699,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 254,
+    "x": 318,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 127,
+    "x": 540,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_155": {
+   "highlights": {
+    "y": 347,
+    "x": 190,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 189,
+    "x": 663,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 284,
+    "x": 379,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 416,
+    "x": 416,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_168": {
+   "highlights": {
+    "y": 347,
+    "x": 221,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 284,
+    "x": 884,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 32,
+    "x": 442,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_173": {
+   "highlights": {
+    "y": 408,
+    "x": 565,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 440,
+    "x": 157,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 126,
+    "x": 471,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 288,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_274": {
+   "highlights": {
+    "y": 886,
+    "x": 550,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 825,
+    "x": 31,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 795,
+    "x": 520,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 896,
+    "x": 544,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_275": {
+   "highlights": {
+    "y": 122,
+    "x": 92,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 520,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 0,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 288,
+    "x": 96,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_293": {
+   "highlights": {
+    "y": 244,
+    "x": 703,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 428,
+    "x": 367,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 183,
+    "x": 581,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 704,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_294": {
+   "highlights": {
+    "y": 520,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 306,
+    "x": 886,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 183,
+    "x": 734,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 192,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_309": {
+   "highlights": {
+    "y": 306,
+    "x": 489,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 367,
+    "x": 31,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 367,
+    "x": 550,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 384,
+    "x": 512,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_332": {
+   "highlights": {
+    "y": 428,
+    "x": 397,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 550,
+    "x": 428,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 489,
+    "x": 397,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 160,
+    "x": 64,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_337": {
+   "highlights": {
+    "y": 428,
+    "x": 428,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 306,
+    "x": 153,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 153,
+    "x": 336,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 896,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_339": {
+   "highlights": {
+    "y": 185,
+    "x": 895,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 462,
+    "x": 309,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 247,
+    "x": 247,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 256,
+    "x": 224,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P1_344": {
+   "highlights": {
+    "y": 524,
+    "x": 525,
+    "size": 127,
+    "informative": true
+   },
+   "shadows": {
+    "y": 216,
+    "x": 802,
+    "size": 127,
+    "informative": true
+   },
+   "texture": {
+    "y": 524,
+    "x": 895,
+    "size": 127,
+    "informative": true
+   },
+   "edges": {
+    "y": 64,
+    "x": 800,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P2_27": {
+   "highlights": {
+    "y": 126,
+    "x": 660,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 503,
+    "x": 880,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 126,
+    "x": 629,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 576,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P2_54": {
+   "highlights": {
+    "y": 409,
+    "x": 283,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 503,
+    "x": 189,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 409,
+    "x": 283,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 480,
+    "x": 736,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P2_57": {
+   "highlights": {
+    "y": 189,
+    "x": 566,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 503,
+    "x": 660,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 503,
+    "x": 692,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 224,
+    "x": 576,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P2_120": {
+   "highlights": {
+    "y": 124,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "shadows": {
+    "y": 310,
+    "x": 0,
+    "size": 128,
+    "informative": true
+   },
+   "texture": {
+    "y": 186,
+    "x": 217,
+    "size": 128,
+    "informative": true
+   },
+   "edges": {
+    "y": 448,
+    "x": 672,
+    "size": 128,
+    "informative": true
+   }
+  },
+  "P2_121": {
+   "highlights": {
+    "y": 158,
+    "x": 726,
+    "size": 129,
+    "informative": true
+   },
+   "shadows": {
+    "y": 0,
+    "x": 410,
+    "size": 129,
+    "informative": true
+   },
+   "texture": {
+    "y": 126,
+    "x": 820,
+    "size": 129,
+    "informative": true
+   },
+   "edges": {
+    "y": 96,
+    "x": 832,
+    "size": 128,
+    "informative": true
+   }
+  }
+ }
+}

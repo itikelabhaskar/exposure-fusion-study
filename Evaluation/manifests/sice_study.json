@@ -1,0 +1,3270 @@
+{
+ "schema": 1,
+ "dataset": "SICE subset (study inputs)",
+ "source": {
+  "derived_from": "Evaluation/manifests/sice_subset.json",
+  "decoder": "OpenCV imread",
+  "resize": "long side capped at 1024 px, INTER_AREA (mef.data.resize)"
+ },
+ "notes": [
+  "Only the exposures used by the study (five-set and close triple) are kept; exposure_sets are re-indexed into this list, in luminance order."
+ ],
+ "scenes": [
+  {
+   "id": "P1_8",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_8/0.png",
+     "sha256": "ae9d197b75b52b3c2af4c283fdb2478fb184fb342e4e7be89f3d733e50c8b3a8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/8/1.JPG",
+     "source_sha256": "8c142920c11ca75695390c7c4369616a14b201fd8b7f7f1752685015161789b6",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_8/2.png",
+     "sha256": "10e52088b843a82fd031243116085da5b6af90df732a8af8135580ccae786cfa",
+     "source_path": "data/SICE_Part1/Dataset_Part1/8/3.JPG",
+     "source_sha256": "06071f8ba443a4f4d887d477b52376abe335086d1c873cd6b88c776a66205bf7",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_8/3.png",
+     "sha256": "1a8d418c541926ffde58065e07c2359fb115e20141388c02277a69f67c85624b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/8/4.JPG",
+     "source_sha256": "114f65f681ccdd1ad242c915a90d2be722e25b9a02297d8b7f04a9fba6205948",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_8/4.png",
+     "sha256": "ccf4d9f653b8c5c72cf06379cea8cfe7d40aa0e8aa24db345d8166c08e96fdee",
+     "source_path": "data/SICE_Part1/Dataset_Part1/8/5.JPG",
+     "source_sha256": "f2f2e013b632f0db179cd08774475e9b2862ce1c775ba65b0c8a30b5f68afe38",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_8/6.png",
+     "sha256": "c5efbbdc28edad8550b2d631a5f2285d908de7feb41821ad1a821c4ce2ccb2a5",
+     "source_path": "data/SICE_Part1/Dataset_Part1/8/7.JPG",
+     "source_sha256": "479753f07007da94d5ec02093d7bade198f83da60541899b62a29d2652d2a808",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3999,
+     5999
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_8/reference.png",
+     "sha256": "e97cd86657ec726b18b5b955c0b8e0ef603902b803a7e5ee5f8b214f98bbdcb0",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/8.JPG",
+     "source_sha256": "3e25a5ae267ee78a38c5a8efbef155e76502d8932b2dfd2fb799665a8ddbb1af"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.138,
+      "x": 0.76667,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.782,
+      "x": 0.58267,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.322,
+      "x": 0.33733,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_22",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_22/0.png",
+     "sha256": "dab48cff05ff7b1847db4f742152a833028031af153667ec279ce2c31973d3f7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/1.JPG",
+     "source_sha256": "61918a0fafc2327c87c1f280403ac0435fd7acb4a02bf8e1795b89841c27c6ff",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_22/4.png",
+     "sha256": "c9ad94112dd0740fb95e60a11026266b39d4bdd5bed2e3ee27b9bdfeae63ba13",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/15.JPG",
+     "source_sha256": "cd74cb95f1c360d41168f3f931a76bd4d7bf6719b3467d2473126d70df194fb9",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_22/8.png",
+     "sha256": "32c4b88a8a4b395c293c2b0107120ee95d61a2b9dd1b54a564cf1dbf36064a8b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/19.JPG",
+     "source_sha256": "5f10e7551fece165d4602e19c03504d474cd7c5a98be1c116108f422b48e0eb6",
+     "bracket_index": 8
+    },
+    {
+     "path": "data/study/sice/P1_22/9.png",
+     "sha256": "b85e96982a7cb2561c1a2d9e5a9a97aeb40958b069ebf2186bd27032ef7c8e21",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/2.JPG",
+     "source_sha256": "85045f192c84448cc86197f3fdf14c785cde3d12c8c1fa513f575f34700076cc",
+     "bracket_index": 9
+    },
+    {
+     "path": "data/study/sice/P1_22/10.png",
+     "sha256": "e80ad2a1507a3f71e663050d3d784ce3860b9f473355cbe1c332160ca3c31b7a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/3.JPG",
+     "source_sha256": "ea4f2c7357cf633aafd8779f42dd4a64841d8009c8eee89ea655271bb3634f24",
+     "bracket_index": 10
+    },
+    {
+     "path": "data/study/sice/P1_22/14.png",
+     "sha256": "5ee4ad2bcc07a81f706b44d9b98309f217835b51113015498ff99881ab6bdf60",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/7.JPG",
+     "source_sha256": "b2ac4af9fa323a3c25c596a480ce6fd0dd0dc39dcc634e51d17d178d79296d9e",
+     "bracket_index": 14
+    },
+    {
+     "path": "data/study/sice/P1_22/18.png",
+     "sha256": "8c472131fa0f87babfa94f0dfaa2d131dd36c74d641882815d94f2f594515a12",
+     "source_path": "data/SICE_Part1/Dataset_Part1/22/11.JPG",
+     "source_sha256": "b1fba40f132848a77f779a261a5e85a810a434f51495d72796c0a320861542be",
+     "bracket_index": 18
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 19,
+    "native_size": [
+     4000,
+     6000
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_22/reference.png",
+     "sha256": "8dbefb3ebdd7b0048206706aedb7031ec2d7e850610d4f97d28f328b0eb5706b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/22.JPG",
+     "source_sha256": "9129c5c86ef1d8261ecffe8416b9bac5c2faeaacac1e1b21a779c25ffbcdc25d"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.46,
+      "x": 0.39867,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.644,
+      "x": 0.61333,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.644,
+      "x": 0.61333,
+      "h": 0.188,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_28",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_28/0.png",
+     "sha256": "d2b3d5326eda3429c082bf9ccd5d3887c5a64419df2f7dd2924f4beef6c0292d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/1.JPG",
+     "source_sha256": "748cfe6874877ac46275167a4c2de8dd77cb5c11209bedab074badb56c205def",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_28/2.png",
+     "sha256": "a36864ebca3f90bc99089f4384ab7e493eb71cb17c4ff93cead378b802888d1b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/3.JPG",
+     "source_sha256": "e22886a2e93b06d075db82ad33bb7bc8106a53d09c377ba9319bd9695fef8e40",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_28/3.png",
+     "sha256": "e8c9444a845694a3944e65e07489ec5c206eec333ef83e1688181ebc7e6e4d23",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/4.JPG",
+     "source_sha256": "359f0b86ef5a0521fe1e59901d18b6445e1ee708e735de8f37f85557249761ab",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_28/4.png",
+     "sha256": "c2a0010227569cf6e8c5954231bb00c2a118d2c6b4fbcbe8c3874256d33fd61f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/5.JPG",
+     "source_sha256": "cb1ce310569a0896bc16e10e6359b19e9636c37a328381b6f366d0f06e2249ae",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_28/5.png",
+     "sha256": "8357cac6816c61585befe88899d2e829dd55c357c040863a98315225ec02048e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/6.JPG",
+     "source_sha256": "d2118822b7a27889a8608aeed1d371c35470f206d85818fa98a4c89cde3af245",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_28/6.png",
+     "sha256": "0cbab61abdd6a66dd002fb131a50e202f632eebaf51e14b053418b07e2c7acd1",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/8.JPG",
+     "source_sha256": "01f931e10b956addab06e5cc3fb2434b012b6a5eb530ad66508a955c66621eeb",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_28/8.png",
+     "sha256": "47dab81a346ae9763aabb1ce98ed0ff194d2cb75bdd239bb7df3bb05efaca1d4",
+     "source_path": "data/SICE_Part1/Dataset_Part1/28/9.JPG",
+     "source_sha256": "2428a1ebd6287be9a056ae3279d6fcf802f0e3f02c90bc00fb5781f6d3b0a543",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_28/reference.png",
+     "sha256": "368cdd1cbf351ff8566aea8e71cc39126607270bb1f3c1a9b64fadf0a8918444",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/28.JPG",
+     "source_sha256": "013b01476fab5980fb91ee2cddf602615ff61e65d495af5f6b91bd87edb905d9"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.55263,
+      "x": 0.79825,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.64474,
+      "x": 0.33772,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.55263,
+      "x": 0.79825,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_39",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_39/0.png",
+     "sha256": "90437e60a0048c1633162b91177168a908af118a44ddc3381809da731c029729",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/2.JPG",
+     "source_sha256": "7a0e860b9473aa95f6ecc9fa3b5d2f27f9a8ee94bfd4b147e46236cf4785de91",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_39/2.png",
+     "sha256": "bf5176380fb889dc96c1ac048b7f4a6aedea50f8ec70eb71ad7c599df313f40d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/3.JPG",
+     "source_sha256": "6e6d728ccfa778bd5c79825314432f0834e3ca593a53621f3bbc4d7bbd2e5b12",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_39/3.png",
+     "sha256": "b02988a2a8feab453f984954f183b9d320c1642b9d14b15c199f6c6e8b165123",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/5.JPG",
+     "source_sha256": "aefeffb33379b401ac5ec161d3313882d9334e6e65253cd76f947853cbe88608",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_39/4.png",
+     "sha256": "46063a4dfaf7d3e25c894195d6037eb030014f0a46fe4422efe56d97ecd405b8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/4.JPG",
+     "source_sha256": "e2cff383af57189a05081dde96e4952def3ede6e5c1931bf2d64f7daf0dabb63",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_39/5.png",
+     "sha256": "f45b55136c32bff4418323827505fe6e0ca239ea10a1c8d9f3309ca281afa758",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/6.JPG",
+     "source_sha256": "59c82963dc29e5486efe1c9558c373de8bf31c834d68c558ac932f1663166350",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_39/6.png",
+     "sha256": "97c9f3730406ff7c4a8cc960b60cbdd3a8ba80903155d35d3063ee07d67548b8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/8.JPG",
+     "source_sha256": "a024e362407d5c1157b53084528639a4676439f3ec571dd423a4581e8edf847c",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_39/8.png",
+     "sha256": "18ff015e2835515e57e64b4b00ad0660f31a702195e0e246c2c96ed8dcbe5540",
+     "source_path": "data/SICE_Part1/Dataset_Part1/39/9.JPG",
+     "source_sha256": "c48da4afdae5df53bb90a27921a048045cbe4f93a64f78c8e870a980f2c6f9e7",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_39/reference.png",
+     "sha256": "f8c8f07633116e13a9c5201a7e1d72dd151c15ff8da01d6a813e2b3b49da263b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/39.JPG",
+     "source_sha256": "8458cce5eb693591893c21d279b0611cff05560cf6e370ac8d2ce19d575f6c26"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.46053,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.50658,
+      "x": 0.0,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.73684,
+      "x": 0.73684,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_42",
+   "width": 1024,
+   "height": 687,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_42/0.png",
+     "sha256": "5cdf931fac4ae6eb207922daba7fb559fcc86c2b44db8311432bc74aca5328eb",
+     "source_path": "data/SICE_Part1/Dataset_Part1/42/1.JPG",
+     "source_sha256": "afe859b93825e96910b612392bd795a99ba3c217e4672b853c3b18419dec6355",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_42/2.png",
+     "sha256": "19b11c6f52a4e5545fac605dcd06e2e231b33ffed8b9e6e3d3229f0c99bed20b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/42/3.JPG",
+     "source_sha256": "15ad736711b37ae8820af9df01ef5744ccf76ad6227eca0126bd2f5be13573fd",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_42/3.png",
+     "sha256": "d91ec44bd6243821a6565dff4a80bf98a8ffb66126bd86dad9eec83b8287d391",
+     "source_path": "data/SICE_Part1/Dataset_Part1/42/4.JPG",
+     "source_sha256": "62b2c283100f35c0be6caef317a082b63f601d00d8522852f28350ebece9404e",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_42/4.png",
+     "sha256": "a99c39bd4536c908657366502f1b7daf07782d58648470e8e2081f5b1633a44b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/42/5.JPG",
+     "source_sha256": "b80568231ebc030239556bf694ecd3650aba7623b02fca1adef24b5c248c360b",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_42/6.png",
+     "sha256": "4bfd37711a8280faf4328ac136eb968668096f87036db5729a557aae1e315677",
+     "source_path": "data/SICE_Part1/Dataset_Part1/42/7.JPG",
+     "source_sha256": "dc0aa885a13b07271a808736efe7bb75a0d7fb4765a1319abb31c3a317a8f1d2",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     2616,
+     3900
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_42/reference.png",
+     "sha256": "a1bd240542a908d42b7f80e10898a16f371e89bcbe3bbe872b53797d86dca076",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/42.JPG",
+     "source_sha256": "8af730cd072f6006a18f2f065aae28f59fce64f36fcd3f0bc80e9e2dd2f14dad"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.0,
+      "x": 0.67623,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.18349,
+      "x": 0.58402,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.0,
+      "x": 0.15369,
+      "h": 0.18654,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_78",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_78/0.png",
+     "sha256": "d39a5ba0d4bf02b884a5c9ea012f78eed48f9e787471f71c59b64de848fb6a26",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/2.JPG",
+     "source_sha256": "98da46993ca3c058355ffec70119bcab8fbabbeb5c1b7c1cf5c968c36d4d5f08",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_78/2.png",
+     "sha256": "60feb57145c158b597d78a05d525292ef8c7ff72e71199955cbc8040347ca326",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/3.JPG",
+     "source_sha256": "a67a57b66015a1d7f678dbe8c7a97fe6cf7e6262b387bf8b8d3e41226ee2aa90",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_78/3.png",
+     "sha256": "f1ffeca5151fbd4c48018226591eb9d1647677db9d4d8b179958d572632937e6",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/5.JPG",
+     "source_sha256": "606e2ae1fd9294ec6d2c10f3ac13c5732958a7f64526c1dcf4b83a98a0e05a16",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_78/4.png",
+     "sha256": "62d7c762de855419f92dcb1a74c55fe6cc82709db6eed8b91e9dff4bd8254663",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/4.JPG",
+     "source_sha256": "57e748d22a80b44bd052604fc79a7fd8279821a7b4c6c1358a7ffaf5c5ad462b",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_78/5.png",
+     "sha256": "b7ffc9a411906870cdc73f3eacfc3cea08a95d1789d188ac56ad892ae1d4c0a4",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/6.JPG",
+     "source_sha256": "f5140772fc823685e5fad877979fc20adfc37758c7f45d3146b425395905dd88",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_78/6.png",
+     "sha256": "c70a226dc08e263572a241785380c2fefba8a625e8b4fb62e85df892f4d990d5",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/8.JPG",
+     "source_sha256": "258497c36cf284b0f7af85bd32462ade85732aa023b632e08d8c4ecc8eb8b21e",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_78/8.png",
+     "sha256": "57cf12f126bdc5672fe86d52aa9981a69f560953a3c1ea908cdff0c522f6411d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/78/9.JPG",
+     "source_sha256": "c9241db34d714652ae56a33dd6b473ede534e3ce83d77140b94330f238ce7a49",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_78/reference.png",
+     "sha256": "7b47a9b12360252cfcc612a473f6c10b12daaba25bb25f9a82abbc619ce1b0d1",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/78.JPG",
+     "source_sha256": "129697ac9fbcca5dc83b88d3b9fb1a8ebe6e85ff32baa49fa04a999071c4f223"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.36842,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.78289,
+      "x": 0.55263,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.36842,
+      "x": 0.42982,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_95",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_95/0.png",
+     "sha256": "4b0f5731e65aeea2602898bff02a10fd1baf6a47ac9aec7c386725670f0ed585",
+     "source_path": "data/SICE_Part1/Dataset_Part1/95/1.JPG",
+     "source_sha256": "c3cff59fe9d5a1517b00666871e42d5b77335dfcd59384994c35227c1bf82ca6",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_95/2.png",
+     "sha256": "a2023768d969b628b56633a3f91e9d06096b0ea3f0b5597737402db69c068adb",
+     "source_path": "data/SICE_Part1/Dataset_Part1/95/3.JPG",
+     "source_sha256": "31bfed29b36dd34ed7c5ddac54ffd3a644dfaaec269b0d7487bc2795b920968f",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_95/3.png",
+     "sha256": "a193b07f165c4c3469fbd1a5e4a3afaef19c40658e2b44bb6e74a97141ad7268",
+     "source_path": "data/SICE_Part1/Dataset_Part1/95/4.JPG",
+     "source_sha256": "61b089f04c976a2b4ab010b00ff2e13bfc2b09ad5861c207741df7427bc86050",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_95/4.png",
+     "sha256": "31e0e5f620f254024b24460409022a5b1f67b568ca85dd10ebc2109ed72c42e6",
+     "source_path": "data/SICE_Part1/Dataset_Part1/95/5.JPG",
+     "source_sha256": "a182227b9dfeaf9f413f40bf1d1ad4a66fe1df0eb50ce7b8a46129b272e88ce3",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_95/6.png",
+     "sha256": "c7ab9a9d0ffc30503033dc57432cbad16ab4c76c7d0af3dc469ddd96159d6300",
+     "source_path": "data/SICE_Part1/Dataset_Part1/95/7.JPG",
+     "source_sha256": "0fce1de8995df3ff8349b8e517ec407efd7420ee173ff526c1f15a3fa66a39d3",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3264,
+     4896
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_95/reference.png",
+     "sha256": "1246d305dd98714c4247334955c4c6121579eba4425913aa0a0ce5077b334c9d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/95.JPG",
+     "source_sha256": "5d71e113ef0f0c2f222e37dfe1ad7e3f492922da06f28fae25cf5b0dc7dc01cb"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.79167,
+      "x": 0.21732,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.37255,
+      "x": 0.58987,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.51225,
+      "x": 0.83824,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_99",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_99/0.png",
+     "sha256": "40adbf353edbd555c14baa95bb078bfd13792b3e583044e3fd862dccfb969a07",
+     "source_path": "data/SICE_Part1/Dataset_Part1/99/1.JPG",
+     "source_sha256": "595fd4cd61ca7527cb6698972ba1ce5a4eef3321cbc0e3bc3fb72b8d5e52f40e",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_99/2.png",
+     "sha256": "7531e8cc0e9edc6f52637ad17b5486e269ea55d7d654bd6da3168a7d5a5dd21d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/99/3.JPG",
+     "source_sha256": "0f5123873ddf9759d40fb60a29f4615374929c4afb68c28af848654296777923",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_99/3.png",
+     "sha256": "823adcce8082674cb969b4e2495f06a0074d3358cc9fc0580d74bca2bd536293",
+     "source_path": "data/SICE_Part1/Dataset_Part1/99/4.JPG",
+     "source_sha256": "82f1ed6968c932d98dd26f3976441a3aebdcb9ce3e72df4a7092f871a40707f2",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_99/4.png",
+     "sha256": "481b9835c3ec3e3f65c353cec509bb9eed7205155457dc8a0c126f3b43e964c3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/99/5.JPG",
+     "source_sha256": "3c451841ad83c9a71616f46577203d87b10c4c938b409d7a01a9d40196647569",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_99/6.png",
+     "sha256": "04cc729e4fcf06a1d29180f89ab9e4589f147f7b40d7c44bec647aa8426645ec",
+     "source_path": "data/SICE_Part1/Dataset_Part1/99/7.JPG",
+     "source_sha256": "3900cecd4f18d29106058cc8de37f4cdf9b4a8e1db31db9e923805d4ad8bc232",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3264,
+     4896
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_99/reference.png",
+     "sha256": "45e6a7bf389c2751162fb6fa3ed65d585bd4c44bf813b489971f3b8f71c40a7f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/99.JPG",
+     "source_sha256": "684879401d4991f7fa4650fb877d8160bbfb85290c45ea867f77935860b1ebbc"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.0,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.69853,
+      "x": 0.77614,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.23284,
+      "x": 0.09314,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_115",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_115/0.png",
+     "sha256": "267cb84e0ec24b59493d2b5e9c238409343837ad3f7d4445c79ad5608a57cce2",
+     "source_path": "data/SICE_Part1/Dataset_Part1/115/1.JPG",
+     "source_sha256": "f215984564e8cd3d7b49e3f97e6cb0eca04dd9e20c9bbb3e8d1def5470a16d5e",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_115/2.png",
+     "sha256": "4321e277ce85b55cd4a1b614611f75188671f3dcde33d7712b541b5342e7b112",
+     "source_path": "data/SICE_Part1/Dataset_Part1/115/3.JPG",
+     "source_sha256": "179116038ef4d2bcd835e470731753397b7d5b19781922504291584c5b1927b1",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_115/3.png",
+     "sha256": "3a010440b1110cfe843af999dc828fff1984481e3755b52d6348c83b932a4b3e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/115/4.JPG",
+     "source_sha256": "577411b90bdc916ab549b11a119b61f0c6c3a9c5685c33299b044d00ec1b1a1a",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_115/4.png",
+     "sha256": "2c536485a6afe49e33e2b631f98d9a0df2dde7b662ecbe3f5ab1580fd2cea0ea",
+     "source_path": "data/SICE_Part1/Dataset_Part1/115/5.JPG",
+     "source_sha256": "6ad0df5aaa0cca20e09c7dd3834d6509c94789117a8238407e402870f9d96a29",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_115/6.png",
+     "sha256": "351b6a946672c1e4f49cc0db5c3eccdf988073ce221548a45e444b9005de0729",
+     "source_path": "data/SICE_Part1/Dataset_Part1/115/7.JPG",
+     "source_sha256": "0156a3e27c54ad749b3b9c75369ab2ee16b99ca00e3916178028d16ecef3bb8a",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3264,
+     4896
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_115/reference.png",
+     "sha256": "31a968b93d71ecd0864c50955320f5af8d21a3b79ffea542733223197979eebc",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/115.JPG",
+     "source_sha256": "1431cf35cf6ff7f84a04db09020bafa2fb48c0d84b4dc19e56c06bdedf6d79b4"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.79167,
+      "x": 0.65196,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.0,
+      "x": 0.86928,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.79167,
+      "x": 0.65196,
+      "h": 0.18627,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_117",
+   "width": 1024,
+   "height": 684,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_117/0.png",
+     "sha256": "e4641b6c7d2287563500e89db3459d6053ca2526890c272cb884865999d6c683",
+     "source_path": "data/SICE_Part1/Dataset_Part1/117/1.JPG",
+     "source_sha256": "a645048114bc2edc7a7815f2e7b006d05baff6e8229d585321020cfe88dbc198",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_117/2.png",
+     "sha256": "f168c1bec0fbf2aadf8d27b49b8b968979843961c678a44b5e1b03d33df4a1de",
+     "source_path": "data/SICE_Part1/Dataset_Part1/117/3.JPG",
+     "source_sha256": "d4b011dba984eadecfb09ba4391912cae17127d4d911673e26c9fba0cdf2ff44",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_117/3.png",
+     "sha256": "86f4a307f27c06d15e5e458e8dfcf64b4efebd2c21336059c0dcad0b6a2755a9",
+     "source_path": "data/SICE_Part1/Dataset_Part1/117/4.JPG",
+     "source_sha256": "7766941d3933c70a70dc0ba13b566439766bc6ad7cfecc3d25463fac295d0a99",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_117/4.png",
+     "sha256": "2d762c3e0edaa630b5ae199915531a5397fbc906db0e41ac95423feb1acba225",
+     "source_path": "data/SICE_Part1/Dataset_Part1/117/5.JPG",
+     "source_sha256": "201a863d3a9d9f8d0ce654de31f8a6ce80d39d5dbe10de055c6e38d636d94915",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_117/6.png",
+     "sha256": "2f09d048b8a6425176c429afe1f3b6d9e88c4fd477dd3a3ecaf190c8e2fd300e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/117/7.JPG",
+     "source_sha256": "79a4e2854cbddc193d73745f9467e354426200a89a50631745cad13ad86d71b6",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     2008,
+     3008
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_117/reference.png",
+     "sha256": "617cb532bf6093f3cd3e524633e99164515fc0945ba7990a84e535c3af3cc44f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/117.JPG",
+     "source_sha256": "8ab2bcb23704f5e591bd4d479de4f9063fb633cd81074c5cd8e1bcb5d42122af"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.3506,
+      "x": 0.32181,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.08765,
+      "x": 0.78989,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.1753,
+      "x": 0.2633,
+      "h": 0.18725,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_126",
+   "width": 1024,
+   "height": 768,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_126/0.png",
+     "sha256": "36ead047e54b25927d385d089b06560786799dec0ee720a26b0d998154df98e3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/126/1.JPG",
+     "source_sha256": "21e2fad3694c7bdc40cd681087180983f6cb2c5f854e6491b31f0ad603a55caf",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_126/2.png",
+     "sha256": "91f605672235b1a94728bf2bd5318e9ac43a603b12ce6446e1f5093c84934d4a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/126/3.JPG",
+     "source_sha256": "0b069f6627d4b9b58826f68fade96902b320eaa7548e53f97eb5111c54723b0a",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_126/3.png",
+     "sha256": "55aebe836fc30313806dd19328ccc643b2808e68e22b7b393d586722b0147c2f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/126/4.JPG",
+     "source_sha256": "48d9f77500a1fdfbb86c308c3a3d343c96b99cc16ad20b1494ff5f47528b1fa4",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_126/4.png",
+     "sha256": "59e0c45b80276ad53fdb8fa020da1cb509c9ae22d25205a591e219f5f3803af9",
+     "source_path": "data/SICE_Part1/Dataset_Part1/126/5.JPG",
+     "source_sha256": "f06edb3dfa2e07413f3b784ddab09f55776238746371dd060ae07ae82364d1f2",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_126/6.png",
+     "sha256": "746433244b90e04616751138e2696890a63fd6f4d723a566e60e3a06707f30f4",
+     "source_path": "data/SICE_Part1/Dataset_Part1/126/7.JPG",
+     "source_sha256": "eb5b256364349e31e4e1d2f4ff40db30d8cf51ca10d1f7d31d8070b23abd183c",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     960,
+     1280
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_126/reference.png",
+     "sha256": "b1519090d0a10e4e59b43466a2c978bab6bb9a19e8e5f2351a995a460bd05430",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/126.JPG",
+     "source_sha256": "8ff31ec7a24c69cffc18ac9e593250871fbe3df472875fd811c3cc438836a0c7"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.33333,
+      "x": 0.375,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.625,
+      "x": 0.34375,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.54167,
+      "x": 0.03125,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_129",
+   "width": 1024,
+   "height": 768,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_129/0.png",
+     "sha256": "06595d8e592c6dcfc86de9bc802c6076b3cb5af78b3908ac42ba16fee79ab157",
+     "source_path": "data/SICE_Part1/Dataset_Part1/129/1.JPG",
+     "source_sha256": "cecb1c4cf7516b79582e3f6a964a19b275bac580420fa967f9c1a4288c016462",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_129/2.png",
+     "sha256": "8b3f176b95adf56e437a545fc660847a08d9d9fcd714894ca082e677bf161817",
+     "source_path": "data/SICE_Part1/Dataset_Part1/129/3.JPG",
+     "source_sha256": "50f3a9972558cd4cf45b0a270ae7dd159aed8614b3132886c2f21a7273a6146e",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_129/3.png",
+     "sha256": "2c506d0f6dd1df671ceb66fb3172556c9d3c4bf55d2887b5c4541fb5cd5baa23",
+     "source_path": "data/SICE_Part1/Dataset_Part1/129/4.JPG",
+     "source_sha256": "e895806f10f868ba8460dbd2467fc87e66c03bbe63e79b4d3cb64608962f9898",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_129/4.png",
+     "sha256": "03d32febb23c48707dd1d030f56aeeb4d8d4283e3abc5f4cb2e1c2dc4951dddb",
+     "source_path": "data/SICE_Part1/Dataset_Part1/129/5.JPG",
+     "source_sha256": "10f39e083117a3f67e5c97fa20b389d4b35b399ece724f48cdb47ae0db09e966",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_129/6.png",
+     "sha256": "2f05f20ea854b5cca0712b9a6b86ee0165bfa8cca3809b3779f6975e30d63968",
+     "source_path": "data/SICE_Part1/Dataset_Part1/129/7.JPG",
+     "source_sha256": "7fad9c4d81dba0f5489419d07cf84b19fefb68e015e7f0f3b36055c604a504be",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     2736,
+     3648
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_129/reference.png",
+     "sha256": "38c92757dac4c22e7fb045beabd880a2be08bcf1f266bb5db92223cea956719f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/129.JPG",
+     "source_sha256": "a06084b0919e9b8b78d73bc01d42bb0e3ef983353031dc8a5b9b5cb3d3fac544"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.0,
+      "x": 0.18421,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.16374,
+      "x": 0.0,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.04094,
+      "x": 0.15351,
+      "h": 0.16667,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_149",
+   "width": 1024,
+   "height": 674,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_149/0.png",
+     "sha256": "f81d564dcf543de05d57207bd8f642740851473d18ae38a6300acfef5c5dcc3a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/149/1.JPG",
+     "source_sha256": "fe6e64e4e9638446bf970a15eeb149923b8a8d2d05fccabab26ed94ddf01eca4",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_149/2.png",
+     "sha256": "aec2dbcdfd9b884dd0c6cde5ac0a4d3bc81b71291ce6a8bcff66ae69c58c38a3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/149/3.JPG",
+     "source_sha256": "ed5f40425c512f8c883da2e971839f2644f5064b605f103570452965c475422e",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_149/3.png",
+     "sha256": "75252d4464dd677049d08bf6e8c17c83ef1919b80c7effd758a3d732f653fb71",
+     "source_path": "data/SICE_Part1/Dataset_Part1/149/4.JPG",
+     "source_sha256": "857d19b3db45dea67470a4a0122afd776ef79c813ccccd6319b1a31d036d2cd1",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_149/4.png",
+     "sha256": "9f6813f567916f01726aa15aadd6bf5ce760c087db4856f1f8361c661a4d265d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/149/5.JPG",
+     "source_sha256": "1c6440b3e4008aa908669b2a29b26136aac1ceae4683ea07c4c6b3d8ab8f266d",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_149/6.png",
+     "sha256": "cb38ac7ff75f0266f77900d78eabd26135836b4cc9261a52201d61653961673e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/149/7.JPG",
+     "source_sha256": "1df7fb6e8152defc7889379aa8394c4af33b51959c156fbbf022817e5ba3e8c0",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3220,
+     4889
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_149/reference.png",
+     "sha256": "1a325120506a77dccef85eecaad551bf613f17f1d93d379ab5cfd74efd5c1a29",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/149.JPG",
+     "source_sha256": "80ad9b0949475d42b1bfd0e40c03bd78136c0cc4116c0f8442ac07a2d33cab6a"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51861,
+      "x": 0.68301,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.37717,
+      "x": 0.31046,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.18859,
+      "x": 0.52778,
+      "h": 0.18859,
+      "w": 0.12418,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_155",
+   "width": 1024,
+   "height": 678,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_155/0.png",
+     "sha256": "709ae7d08e82c68577502cc50e68ca6e6e1ba5fe483b4578b93ca6ac4cf1fc48",
+     "source_path": "data/SICE_Part1/Dataset_Part1/155/1.JPG",
+     "source_sha256": "8bd9a7d2134a47f1d61e4c554f8bda38cd0532d07f70600d55f1062b6988c829",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_155/2.png",
+     "sha256": "540b9f5b03e9835a592033319bc97f496dd92e7cf12f2ab94ef95c150b100e33",
+     "source_path": "data/SICE_Part1/Dataset_Part1/155/3.JPG",
+     "source_sha256": "99d59bdebdfed99e459cfd712cb029c8ff023b68d9702417599da81a48e6627c",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_155/3.png",
+     "sha256": "17020f0c64b1f0b6d6d08a5f21a2eb617e75586bddd762f0554ccda55b9769b2",
+     "source_path": "data/SICE_Part1/Dataset_Part1/155/4.JPG",
+     "source_sha256": "aceebe86973e2de8b67373f1c5f9b4250ec22e8ce3bba0bb1bddffbd75027e2a",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_155/4.png",
+     "sha256": "29974c3aad27c779ee68a62c59c6cd905df630fc323fc0ea37dd3adaa917344d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/155/5.JPG",
+     "source_sha256": "6b15b4d8ca569557924c9eed1c1af77e2eaa11a45d0e1822bc3caffd73a373b7",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_155/6.png",
+     "sha256": "d27a2c123ce8c1d14265798fa8baa5f9393cac69e5fc183ff018a9842749659e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/155/7.JPG",
+     "source_sha256": "b8d3999576b0f2d9e10c4625702896d2225b88d0119d2807fc27eab96ff23788",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3260,
+     4924
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_155/reference.png",
+     "sha256": "9208008ccae239ca3173b9ef8e8db9c371098fd69d07b0624fa07efff7c5e4cb",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/155.JPG",
+     "source_sha256": "ff000b1add21de99c1ca6300fbef22706c9a140e47d5980faf8993f019d30bf0"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.18506,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.27941,
+      "x": 0.64773,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.41912,
+      "x": 0.37013,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_168",
+   "width": 1024,
+   "height": 678,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_168/0.png",
+     "sha256": "8ec9ced3c80e6c9ec088ea39aaca04a2ad827c62ccf3d717d6e6e5458dfab73c",
+     "source_path": "data/SICE_Part1/Dataset_Part1/168/1.JPG",
+     "source_sha256": "c90d045df99f8f1b45b2a1a741938535f898d6b37428b46be7f20d7cbd68776e",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_168/2.png",
+     "sha256": "49579dc01ed92dda7175e04a7ad5c2fbe36dd5fc743f031d83cb1522e6eea623",
+     "source_path": "data/SICE_Part1/Dataset_Part1/168/3.JPG",
+     "source_sha256": "6740a25e2b1e1c0b3df0dfc5b66ae56de0ca37d7471556db9e3a8b16eae03460",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_168/3.png",
+     "sha256": "10fc8f0c652bbc70011819301a28432594d07aa212ca69365ac941a86d104798",
+     "source_path": "data/SICE_Part1/Dataset_Part1/168/4.JPG",
+     "source_sha256": "57a4fbee3a999d8dd609ef8df89b69f742c00cddd62657277f0b558c6f01bd68",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_168/4.png",
+     "sha256": "075f9da8d01682012171b03107d3cf488e7625edfc3913fce08ddbbbd38efeb4",
+     "source_path": "data/SICE_Part1/Dataset_Part1/168/5.JPG",
+     "source_sha256": "f47058fc6a86ef7761276d5832f1a54bdd105a33a151c8b3deb279aca269bce0",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_168/6.png",
+     "sha256": "fecf5c161eee95592c2b435f94f16bdef565dac87d29136df453433cd902d78a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/168/7.JPG",
+     "source_sha256": "ea893c1e0467b14aa82fdd52b2dfeccfd9098f36112ebab47dcb8cd2352cc29a",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 7,
+    "native_size": [
+     3261,
+     4925
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_168/reference.png",
+     "sha256": "ed4b535120f9ea2fd73da755a967c17467306eda6ca2f799241743c6d959c4ec",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/168.JPG",
+     "source_sha256": "05f780151c0b62dbe9a7eb28418978041e577dcd6c54cfeb2a2e84dc21222e79"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.51225,
+      "x": 0.21591,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.41912,
+      "x": 0.86364,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.04657,
+      "x": 0.43182,
+      "h": 0.18873,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_173",
+   "width": 1024,
+   "height": 576,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_173/0.png",
+     "sha256": "ff0ba6b8fa86bc7c36b132139261e3ec8a17a7d1253167986568d2c79303cc34",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/1.JPG",
+     "source_sha256": "57a1d8cb6e136a5480c71ae5fb986fe255b74e242ef3d8fe8fb24beb1cd75c8c",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_173/2.png",
+     "sha256": "dbfd495f22f5dcc79f3c8c812a87d528af02d14840b7a0205b863d937d0f47e3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/4.JPG",
+     "source_sha256": "1706994307971a5e8a2b9da7bb828ea28087468337c89acfba760f26d7433049",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_173/3.png",
+     "sha256": "a471d287bd3eb8e285b643477687c617e5a7945102074759ce13c293113cacb3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/5.JPG",
+     "source_sha256": "27f09396167e5954697e010c387cfbb69f555ae6a4905c5be6f9d1aede162b19",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_173/4.png",
+     "sha256": "8b2723bd2ba1de5ecee9be88733fb6a702d7cdafd8f8a46a723f787e1607ebfa",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/7.JPG",
+     "source_sha256": "7ef7298591cec7fdf2a8cb2813b7d1cca94d73998234bfe6b9c7184e874ed8c1",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_173/5.png",
+     "sha256": "2d99c916b4fdae40637bf861888f8552ee764e1e6012a078496326b7b66aca55",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/6.JPG",
+     "source_sha256": "f1b4be4ac15769a3c90e3daacd48fa3a30b3471becc0cb08eb5977485e02b7c7",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_173/7.png",
+     "sha256": "775f47f3263d9b67f270852b73fbc30e25d2c1aa04aa151a9469395b03b7f25a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/9.JPG",
+     "source_sha256": "43e6a609a564d0648f71815e03c5ba7a52af906af65cfaa126f4df3779dce4f3",
+     "bracket_index": 7
+    },
+    {
+     "path": "data/study/sice/P1_173/9.png",
+     "sha256": "23d31405342b8c4de7b02a2415dcc8891d92572f567fb71ee2a6a2a29677f827",
+     "source_path": "data/SICE_Part1/Dataset_Part1/173/2.JPG",
+     "source_sha256": "4e330a519f535b3b21b2a0fa69f89ad3e114077c87df94f85279d37567fd2d91",
+     "bracket_index": 9
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 10,
+    "native_size": [
+     3376,
+     6000
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_173/reference.png",
+     "sha256": "d0b934b9844ff58c3337514e47d52e368e064aaa5a0d0b7b0940a0d646c92db2",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/173.JPG",
+     "source_sha256": "5bb4b46e22207da5f21b09ca5682a80be4f837880b8a8ce4a2b62054d7ba5635"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.70853,
+      "x": 0.552,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.76303,
+      "x": 0.15333,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.21801,
+      "x": 0.46,
+      "h": 0.22275,
+      "w": 0.12533,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_274",
+   "width": 680,
+   "height": 1024,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_274/0.png",
+     "sha256": "da5f5d7626be67e0fd965ada70b351287a0cae4998503940286dd2a79f95556e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/1.JPG",
+     "source_sha256": "6fcdcbf002fce046595db78df8a5fe06eb4c57b2e0b3e4b39e3611347bd11ebc",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_274/2.png",
+     "sha256": "7c2c53818e47f84b79e176212f9401151cbd999420a14c1772d3937bcb1fa047",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/3.JPG",
+     "source_sha256": "24579789b90393879d8e1c901d10bb1eda3b63a117e951fb081f455a744e87af",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_274/3.png",
+     "sha256": "dc14395f9f05dba80a139ceb08503544c32c068b7bbcaa3a81b934f6a0dfeaf6",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/4.JPG",
+     "source_sha256": "50a9bc841adce0f5d1a408b316c9917546441e774831c1ef771d5bba45f0e6b1",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_274/4.png",
+     "sha256": "a0e92fd154d7ad915c629bddf81bc66678e862208d84e98fb76dadfdd1105870",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/5.JPG",
+     "source_sha256": "0387075fe4e24075cb4d278236f74c975d5ce6b3300de7aff23212b4e3c728bd",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_274/5.png",
+     "sha256": "c6632656efdb1288eca5091a6fced4433249d5c74c934720532bda8b9d96d380",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/6.JPG",
+     "source_sha256": "afee0b12cc2a9b5483accf541cb6028bc555e4a4d602802c5195422fbe5735d2",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_274/6.png",
+     "sha256": "24ce067e3d209d44585a4b4ed3b91f01b51089ffd483140ee6d6d0b48ef3540e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/7.JPG",
+     "source_sha256": "dc38e63696a248a5d476ec8c01a784a0c71530dedf95bdcf2f601fd7abae5c5e",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_274/8.png",
+     "sha256": "9ebb03eef06551dba442f188e2800d772ac0d3037283cc86d0ee600ddf17dfa2",
+     "source_path": "data/SICE_Part1/Dataset_Part1/274/9.JPG",
+     "source_sha256": "471d02b229e273394f8a659fb3faf525aaf549d01ff4b28cec28af09fa06396d",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     4288,
+     2848
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_274/reference.png",
+     "sha256": "f1168e11564cc92d5da06526af26f29e5e00fd7794073f6fa2c34d1542526573",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/274.JPG",
+     "source_sha256": "5cac903bef7f6c35729ac6e6bf0d736f76b36f510ebfe981d03baefbb5c0e04b"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.86567,
+      "x": 0.80899,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.80597,
+      "x": 0.04494,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.77612,
+      "x": 0.76404,
+      "h": 0.125,
+      "w": 0.1882,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_275",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_275/0.png",
+     "sha256": "9ef7ca0e718b1322e64ce68a5b1f940a4afdff621c8f692921e68831673cc8b4",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/1.JPG",
+     "source_sha256": "59907e5fa82da34898d0b5e7833ebdf3105e054c8e754cf3c559f8e3a66e8dba",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_275/2.png",
+     "sha256": "7db2588c5592261f6e1f9359d4d16558d992229c72ed9db23e1affbc4e782bdc",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/3.JPG",
+     "source_sha256": "c1cea87dd9af0b4742a3216f3efff40a53c86e7df9ffc841a50cda7974dcaab5",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_275/3.png",
+     "sha256": "1759628932f88f140b5d8e6e76923d3678b36130908eaee0b47c265f967c97a7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/4.JPG",
+     "source_sha256": "2e2aa9e9f3e70af00683526771d271ccf38cbbee1ffc91a92570982d12a2c210",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_275/4.png",
+     "sha256": "75242598dd69d1669033cfdc79bc1ea35cb32ee22f199549ebe7b20495b88efc",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/5.JPG",
+     "source_sha256": "54b7c63f9cad93443ef521f28ab31253dcd22fb01549e4740026de034e7e72b9",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_275/5.png",
+     "sha256": "d1fa6a46fef47f77acd852ced88651d38db68a612bba6a7827b1523169f47873",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/6.JPG",
+     "source_sha256": "dca28bf0df97bb85080b40545176b2c193bfbcaaa104f6209847355f194e05e7",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_275/6.png",
+     "sha256": "eacb6fa1ea573ab27b28d2888a56f03033b441443dcc684013bfb520df95e107",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/7.JPG",
+     "source_sha256": "5865a0b6e2f2725313d7a62a441d91fd6f61ded5018c9050ce0a74d160b875b5",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_275/8.png",
+     "sha256": "4ff8150acc43b6801a04c69a767ad758563a2ee35c6e77d37279d931e6a000c8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/275/9.JPG",
+     "source_sha256": "1e4428dd3382607e371ec4f250ef008322e9b6f33525a4b31f92b67f26d20ea8",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_275/reference.png",
+     "sha256": "49df3b48c42ba22c8ddd5decf64b37046c8d86c682b01752e9791f40fd52628e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/275.JPG",
+     "source_sha256": "471bf36b4a6523ba7b871ea78ba5ca498840bcfa33bc89c94575f5a3f5c6a7e1"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.17978,
+      "x": 0.08955,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.76404,
+      "x": 0.65672,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.0,
+      "x": 0.0,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_293",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_293/0.png",
+     "sha256": "e290359bf7cd7dfa4b5ae2039550ad6609fb689b9481272a954ecb2d261ad06f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/2.JPG",
+     "source_sha256": "60b83cfd16619dc0e7ff27b878eb6177752ac001d37d9f42450e4621d7bdf26e",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_293/2.png",
+     "sha256": "01209b6bc48618e06ec365e0ce207690a305a4e05b316c99a54ab5961dd6a8bd",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/1.JPG",
+     "source_sha256": "182b84e9c03b779a8ca3df705e20ae9334ca0de7353331e92b246c7eb2f658b4",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_293/3.png",
+     "sha256": "15596397f421d933609e823c649c490e2dc533a5d25d5aa5f68a39d6846a668e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/4.JPG",
+     "source_sha256": "5c2ae84129722e85c4523cecced9e5f87344d9e910464e35034fa21f89675b4e",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_293/4.png",
+     "sha256": "35efc2bf0ff6c891ec58d61dfb1016a3450ff56272a56a12fb117e9f4fa4f0d1",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/5.JPG",
+     "source_sha256": "14f86aa0d6b41dd4f8904daae344655e3ee3b34cabc87b859c042c839b2eb0bb",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_293/5.png",
+     "sha256": "1be7a613b1c99e6fa4186914ff68b2deac8d0e5147d20db970c89a2880aae865",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/6.JPG",
+     "source_sha256": "293d3bf2ad37121717e7011495b73cae4794db290b52914e5eb276673da57323",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_293/6.png",
+     "sha256": "30cc813c43d445412c8b911f5fc2884b79d5705b877ae5f190ee7d0f93b76bd7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/7.JPG",
+     "source_sha256": "4fd25a6000c3e2d1cca488d419c0c257a38ebab7ba0b45fbf67de926b86cb956",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_293/8.png",
+     "sha256": "12c18e40428704a1a1dee284deb32e1003415ff984d6a2979f039169e27eb0f7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/293/9.JPG",
+     "source_sha256": "04f7eb885625163ba6adcad73d17404016854c548f9bf727248755de139b9b3f",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_293/reference.png",
+     "sha256": "6499d4752181a579e7b9246d5592d87ca8b4ccf9f8e0cc0ce2311defe94eb73b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/293.JPG",
+     "source_sha256": "8956868ff1e83dd357dd360713467fc4c88fd0ccaccf65e7e12716118d6b5766"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.35955,
+      "x": 0.68657,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.62921,
+      "x": 0.35821,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.26966,
+      "x": 0.56716,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_294",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_294/0.png",
+     "sha256": "b2671105408961cd7e459c92e12f6ca7ece8aebf06637bcfb967c1c77f59dd5f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/1.JPG",
+     "source_sha256": "421bf0f214eb97c441a9c17a0eb2028f8456efeaf37db3287b4e594991951f08",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_294/2.png",
+     "sha256": "0ef29d67a8dc61a00cffa212d14fcc3828790302df263975cad1c99ca12a538b",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/3.JPG",
+     "source_sha256": "96727b28841a44719d6642f067e3b82f6a0535652d265f5e1fa7e1920576cf86",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_294/3.png",
+     "sha256": "899e30234ab13a3ee59a305f6cdd943a10e346050de6b3b79a0ad61d4b61e3fd",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/4.JPG",
+     "source_sha256": "e7b7d928495faf881c78519c1710674662f393567140e0c58d96cd97a751beca",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_294/4.png",
+     "sha256": "41bc9918849078418d3b6f312f734fac5c71819ece15f80791729fd534863c84",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/5.JPG",
+     "source_sha256": "5905ed7667a310779209dbe9913da9085a41aab2425f3049c17601851e5d808a",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_294/5.png",
+     "sha256": "92ebdbed21a95270f3c28d3736a6f6fe29a9f2006b5ff6edd27107aa5c6fe814",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/6.JPG",
+     "source_sha256": "104ea6fb2921c2a87454b79c0c4b6af0115cf5a84da74e688bd59810edd85b36",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_294/6.png",
+     "sha256": "b6f0130bad1683321f4e9dc5fbecb12eda5494c6f47d7f557c00435bb1fe622c",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/7.JPG",
+     "source_sha256": "f4e0b8ebcedad52f30879d2186c00db7a08e7173deca94969700ff5f8557c072",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_294/8.png",
+     "sha256": "159da569701c0e628eb46eb75ccb87752628f6dae7d7095269985512b03b9583",
+     "source_path": "data/SICE_Part1/Dataset_Part1/294/9.JPG",
+     "source_sha256": "ea67690b1cabe3ad3152dcf33e4e8adcdf0cbec0770bd2519cfad54292d86c23",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_294/reference.png",
+     "sha256": "f4568b055069b0c81f46fc3cc63107f80cf338e64e6262cb7d6cf6558d3cbd3a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/294.JPG",
+     "source_sha256": "96e75c0a7b30283d03f9636aef399f24600acff1b3b6256de39de3f5662fbc67"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.76404,
+      "x": 0.0,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.44944,
+      "x": 0.86567,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.26966,
+      "x": 0.71642,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_309",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_309/0.png",
+     "sha256": "967d905cea82d6f87ee58cba1793074af9ce76ac93490bd342e1b548fc59627c",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/1.JPG",
+     "source_sha256": "e3028f15353154e97df5d6486d473ca548d0138f275ab59405f42ecf228d87f1",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_309/4.png",
+     "sha256": "03163944480026897a368dc302d019f9cda8b4621f2f01923cba5e66ea9225cf",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/14.JPG",
+     "source_sha256": "f75ed84398c5ede686a94c1ca3259bf56b19386aad95735cdd5c494f28084c31",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_309/7.png",
+     "sha256": "f8a3ae680ea9acae462a81d334d3ccec7064d942d192701a8a7cba92ecb7af3d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/17.JPG",
+     "source_sha256": "3a941d0b40012e5df01ec02574e443b9bb8e273b18f1b134daa75a78a5f121af",
+     "bracket_index": 7
+    },
+    {
+     "path": "data/study/sice/P1_309/8.png",
+     "sha256": "b9dc34895bbfc4c3fe2718919a8bee50683a907ba8a2af7c4785813c76c8d053",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/18.JPG",
+     "source_sha256": "e3d0927c8931b0e1d6a6ef307ac42537393ad3299d84a2d0e2669ac905553a74",
+     "bracket_index": 8
+    },
+    {
+     "path": "data/study/sice/P1_309/9.png",
+     "sha256": "6fc9e9d37f9c2dfda2a77cab0f01ffa95bbe8905057e828928c1f66023790f49",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/2.JPG",
+     "source_sha256": "f497a83f504393f6ba5158fca90a966d8acd3d4594861935cdcd75576e0654d5",
+     "bracket_index": 9
+    },
+    {
+     "path": "data/study/sice/P1_309/13.png",
+     "sha256": "ac9964784764c3139b575a50ccc7314ad7d7091acff85ef30f8bd82eaaa8adb3",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/6.JPG",
+     "source_sha256": "3d03a1b253c271e6ff9eea7764967ae1a4b67ac34b31aa6924c24f0228271eae",
+     "bracket_index": 13
+    },
+    {
+     "path": "data/study/sice/P1_309/17.png",
+     "sha256": "159afbd6036084bdcab6856a8288c99e2f096264e5085c5d08dce56597b4a728",
+     "source_path": "data/SICE_Part1/Dataset_Part1/309/10.JPG",
+     "source_sha256": "215a618b65a91f8b1cd80056799a2027372c87ffef651be6a401c821541f4ad4",
+     "bracket_index": 17
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 18,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_309/reference.png",
+     "sha256": "9a2ccaad7bc9285525fcfc9cfb52bbcd4ec63adcd984a6700f920754e821fde7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/309.JPG",
+     "source_sha256": "63d2802af5369d776c6128cd4c2166042082125f632838ad09e6d34e27c45816"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.44944,
+      "x": 0.47761,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.53933,
+      "x": 0.02985,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.53933,
+      "x": 0.53731,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_332",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_332/0.png",
+     "sha256": "2a6c52699b669aec8a29e6e3250696426d376fa3f14024d2354d8a229a53aa25",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/1.JPG",
+     "source_sha256": "22f4bd22561b52a55aadde41f5cb9aa229e6a6559bd1682361d8dce352ba0f7b",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_332/2.png",
+     "sha256": "83b0b267be7abbe3562d4d3d84741348c177ad9da371e02a618cba70ee3df98a",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/3.JPG",
+     "source_sha256": "631602eccb503dd8c42f8a64fd4c4509d52c8f84c4f4c2057a8e7bb5e31e441b",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_332/3.png",
+     "sha256": "b36400c48535f95ed133e4804d8f9c603d3d59542a39f6bb99c3c76e35fc9cb0",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/4.JPG",
+     "source_sha256": "461757757083c2c751393adaa9f578d82cc50a868608f85aa4b577d53bf9df33",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_332/4.png",
+     "sha256": "e414242bcaad4746ad1f29a4a1973ab918610afd3e5c2c2f33ac1554f3fa8a6e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/5.JPG",
+     "source_sha256": "a412c5bc97fa4351c027b04f6b80db084d8129132bf242bd2ea840c4b68f5a53",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_332/5.png",
+     "sha256": "55e985b9bb5230d091fbb332816663dd8560fbc33b93c8d07bf5982563c57690",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/6.JPG",
+     "source_sha256": "0d22469dd55887b8f84117b7d7a019caf2b81fce909a60c7ed4b9e8bfee7ac41",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_332/6.png",
+     "sha256": "588a3ecaa63825f7f113b64b839eb8e93fd8a07b05a7c45be5fd6b1e45d37103",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/7.JPG",
+     "source_sha256": "9e3fb90dad0a88887ac288faea0c8e41b21c4a2bdc98983767263b021d71ac6d",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_332/8.png",
+     "sha256": "32a871f14666ebc08a7f6a0235b9be7c12fb99237500fb4af5d44d15625f698c",
+     "source_path": "data/SICE_Part1/Dataset_Part1/332/9.JPG",
+     "source_sha256": "20a69a79f34d81ab74a8ea7d3d48cff2052cb809f8878452d9075d30b82ec334",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_332/reference.png",
+     "sha256": "949fc7aaf6f3a114638f2e83fd009a80f79d1bafe865f5e8fb1a7afa166f6073",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/332.JPG",
+     "source_sha256": "7883563632044b9b752eeb8a4b4abbc8f5101b359889a1e3a4fbdfc8ffac5a3c"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.62921,
+      "x": 0.38806,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.80899,
+      "x": 0.41791,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.7191,
+      "x": 0.38806,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_337",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_337/0.png",
+     "sha256": "2f8b1c46f045959189923e6c9f6613444f586825f699c5fb2fcfa65ff8937138",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/1.JPG",
+     "source_sha256": "82b0dd62ef3d04a553a70006ad349b898b9accaba588aebb93f875a3a3c37c96",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_337/2.png",
+     "sha256": "c8a1954fb121574c9cebc12e2ff30e6a86e655b08050c2841a2659242bdbb04d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/3.JPG",
+     "source_sha256": "f8a81afac05eaddf0696549baa6c52d2ee19878965c03eb52939417441d87254",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_337/3.png",
+     "sha256": "7d697f756a402fe22afecf9b74f97e42631b2645a418979903a36ae9f338ebab",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/4.JPG",
+     "source_sha256": "afd3afbc0db8d71da3f1a94e0cd9b90f14f742b6a313df655b4cfdc12ce3f98d",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_337/4.png",
+     "sha256": "1e895af155de1eda48cd7c1efcc925d0b53c4597876fd095efa8199917014b5f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/5.JPG",
+     "source_sha256": "d17e7d03b48dffb251c6144cbc95d704e55bc25fd63661da910e8825c0fd1e3a",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_337/5.png",
+     "sha256": "351f5ee83113a1640e28ef59da15c8cc5ba76ef6d5653395090c82070a3bdacc",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/6.JPG",
+     "source_sha256": "7b7b51d6bfe4fefbf1d7cb5fb3e3fea866139033457c3f19715711d5593a3cfe",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_337/6.png",
+     "sha256": "d1ec5135b387926f6a0fb849d3e685b11c39f84b31eac22b1743ed920852d2b8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/7.JPG",
+     "source_sha256": "979a3881e74c555e782a6a383df606c029a3c69dc8fc211e464d551c1718b22e",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_337/8.png",
+     "sha256": "fecc9589f914678d634ee0d27d2ca1bedb473045171c16933d0af5ab1f96905f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/337/9.JPG",
+     "source_sha256": "2a985df2c68813eb7b890302798970db63b841abe608f40de88884e1b693ea26",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2848,
+     4288
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_337/reference.png",
+     "sha256": "76c9b8209cbe523bb2cc01376c34106e1c86d0dfe920008cfd827f1d40287b21",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/337.JPG",
+     "source_sha256": "9541fa28acbc20adbbd06fc4023e80113e2ae1d66f6d3c2460c280af0e3176c8"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.62921,
+      "x": 0.41791,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.44944,
+      "x": 0.14925,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.22472,
+      "x": 0.32836,
+      "h": 0.1882,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_339",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_339/0.png",
+     "sha256": "8680ba3a5a4549efdb64ac9fb810f4f53ad551afeeaea717531b4c2d98f69d0f",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/1.JPG",
+     "source_sha256": "3a96b43fba1f8c1a49d66b5e14021155515b4f92944da1cfc498f770f34b2c38",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_339/2.png",
+     "sha256": "515bae8c1fa804ae1e2329699f3e158bf3e5d2d0d77e67b3a02ab1d23a8d967e",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/3.JPG",
+     "source_sha256": "665bd3cdaaf3d62784a44ea12bd4cc01d2ca5b55988dbecd89d68787ad966863",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_339/3.png",
+     "sha256": "ca793dd8f72f4da15c92c62cc324fb4462ed8a8feaa6b10e83390e7d4bfea811",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/4.JPG",
+     "source_sha256": "0c2ed98214620385cb9d876a6b7386de99a556c2a20ad93f10d26fb2143aeaa3",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_339/4.png",
+     "sha256": "974b850cf3c610081d903d0d4f36b236f847812093a7489004f9a884212f5ba1",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/5.JPG",
+     "source_sha256": "d99f3511252dd88837c4453095c6eab9a692d7c170c6e1e2683d6c42c4576e48",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_339/5.png",
+     "sha256": "4728efd96bd09a58ce5772eaa56de6675e47c92db01215014268b177b93c6e46",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/6.JPG",
+     "source_sha256": "f25df0bd3baee644c57739f74d2b256dcae7641f221f0509de01d495b18569ec",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_339/6.png",
+     "sha256": "3219472db80df84add7e0e96572dfc2c7680f741cab3d8ee95f44f749c67ab98",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/7.JPG",
+     "source_sha256": "5b1929c4a7dc8b21ca6b767d606b7c22cfbd08e729cfe3eea8c65724ef1ea166",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_339/8.png",
+     "sha256": "ff7006838ce311528b6fb1eda7af735ff0581a13eb42cbf54fb9a6d8cb3fcec8",
+     "source_path": "data/SICE_Part1/Dataset_Part1/339/9.JPG",
+     "source_sha256": "eff77373f820d6e49a8efe90434064961590067cbf514c85900982762bb10aa7",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2817,
+     4241
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_339/reference.png",
+     "sha256": "f8e48c256e38bb287c19a003de2545c08266a6191f4844d480be3ea2a6272198",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/339.JPG",
+     "source_sha256": "a185e3b7ad2ab000e997e037f128ab42a24d506cb21499684ddcafeca384b38a"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.27195,
+      "x": 0.87382,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.67989,
+      "x": 0.30132,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.36261,
+      "x": 0.24105,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P1_344",
+   "width": 1024,
+   "height": 680,
+   "exposures": [
+    {
+     "path": "data/study/sice/P1_344/0.png",
+     "sha256": "ec4a7313fb57fbbaa87c6b84d10f2ccf32ebc2efbcb53ed0efc3339fc7b8185d",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/1.JPG",
+     "source_sha256": "9cbe8f7b7a4979263c9058908322ec31a3944878bfabf2f747f2949783b1d575",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P1_344/2.png",
+     "sha256": "439171ec6b485ccb4860f1dd8f799892637da63c82e268d02887dfb41edd7b07",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/3.JPG",
+     "source_sha256": "c47abe377fc4996c8b4e8f809bd7053ab23fca5689bd5864d3883e693a709a8f",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P1_344/3.png",
+     "sha256": "f25973867da8707646a1bed520dc9e4bbdcdf60ea5d7fa51f117f8fe4fe4a4ae",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/4.JPG",
+     "source_sha256": "54dbedf42c0fef053f679f51eb785207254cbc4ed6050c10a32981227c85a6bf",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P1_344/4.png",
+     "sha256": "39c3f385f50017f164cac40f1d7bece80dcb4005967947e5dbd35ba4629a5c94",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/5.JPG",
+     "source_sha256": "a9672b2089599a3d1b6d5abb0cc6e4d463d940f6a494a395aa53522b6d372b65",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P1_344/5.png",
+     "sha256": "aeb41948bc876d9c5de77e85e259ffd33a0e1fb7a7bbbcace9547d6984d57e16",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/6.JPG",
+     "source_sha256": "b7ef3de1283c9ed475992b853f3852233040ca208d8297034b6e6f430ab9be5b",
+     "bracket_index": 5
+    },
+    {
+     "path": "data/study/sice/P1_344/6.png",
+     "sha256": "952dd95d3270576871e4f71b5b1a44f0e750cc7cb0412517606ba7acb4b838d6",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/7.JPG",
+     "source_sha256": "dec8757860338a587843834c39ce72c239f71f8903c390bd237993b16fa96b29",
+     "bracket_index": 6
+    },
+    {
+     "path": "data/study/sice/P1_344/8.png",
+     "sha256": "d5ea110ec905f75cca34b6178661b1442cd9920a0f734f8cc671f8fbc06967c7",
+     "source_path": "data/SICE_Part1/Dataset_Part1/344/9.JPG",
+     "source_sha256": "67a5ba9a53195e4f072ad3bf1fe06cddc47d1ab6bbac025b0adeacd277d986e7",
+     "bracket_index": 8
+    }
+   ],
+   "extras": {
+    "part": "P1",
+    "bracket_k": 9,
+    "native_size": [
+     2817,
+     4241
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      3,
+      5,
+      6
+     ],
+     "three": [
+      0,
+      3,
+      6
+     ],
+     "two": [
+      0,
+      6
+     ],
+     "close": [
+      2,
+      3,
+      4
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P1_344/reference.png",
+     "sha256": "1592684e935fd7a9cb0d283ab3df49237f315061d776aaa36335fe1524617fec",
+     "source_path": "data/SICE_Part1/Dataset_Part1/Label/344.JPG",
+     "source_sha256": "6c068819f6430f131118566f741087cbf9e8607041ff57590cedad1aca3cdd1c"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.77054,
+      "x": 0.51224,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.31728,
+      "x": 0.78343,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.77054,
+      "x": 0.87382,
+      "h": 0.18697,
+      "w": 0.12429,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_27",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P2_27/0.png",
+     "sha256": "57df3a08283dabc553484dfbb6e3bbd6ce2cc39df1cd133813731cc61b073990",
+     "source_path": "data/SICE_Part2/Dataset_Part2/27/1.JPG",
+     "source_sha256": "223c8b39656d8c27e64128c83f8165a6d4480ac352b517c8fba74e786e81efc5",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P2_27/2.png",
+     "sha256": "237e918763982cecd5a608551a983cbf5d1f9207aa7017839b13eb098bec49fc",
+     "source_path": "data/SICE_Part2/Dataset_Part2/27/3.JPG",
+     "source_sha256": "2f14e26c0c68a6c6bbbe7afc12e3b6f860afa3112fab6d1e09515ada1b5906e5",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P2_27/3.png",
+     "sha256": "ab5cab0ed3502268192f50eb973fe5ca5813d9219cdaca55bb4da9eee7ccf97a",
+     "source_path": "data/SICE_Part2/Dataset_Part2/27/4.JPG",
+     "source_sha256": "c9f75ec4f592ececb4d21e32ad5c5b920a77b867aa1e6a0cf459a996730721ff",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P2_27/4.png",
+     "sha256": "1b639802c313263b81c7ad9f4a254da4f8f11fff8ca0025031f8a0ae1f383f9b",
+     "source_path": "data/SICE_Part2/Dataset_Part2/27/5.JPG",
+     "source_sha256": "4f71e4c5277d36c72e816c3adae20ceca630c36dace4a89ee823239b97d37326",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P2_27/6.png",
+     "sha256": "1bdc187cd5b1156f73071275c7d6c0fb010ed95a4395037a3fef378a5307d837",
+     "source_path": "data/SICE_Part2/Dataset_Part2/27/7.JPG",
+     "source_sha256": "c1da46f2afd424e8645a3113ace41691fd029ef03a362d5933740ffb9635aa92",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "bracket_k": 7,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P2_27/reference.png",
+     "sha256": "3a176c01717d481b9572a63b91f5c8e55873681c17c16c8b23a00b6ae6eeb007",
+     "source_path": "data/SICE_Part2/Dataset_Part2/Label/27.JPG",
+     "source_sha256": "83ba8cdbab3eef3e3e6d516780397f3028800106305b526ebd91a1e101c04891"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.18421,
+      "x": 0.64474,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.85965,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.18421,
+      "x": 0.61404,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_54",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P2_54/0.png",
+     "sha256": "708a4ff0326dc381df5f3b49f88ebefa2da776c521509446dd6aa176a8121bc0",
+     "source_path": "data/SICE_Part2/Dataset_Part2/54/1.JPG",
+     "source_sha256": "e4cfcf271849cf31a492d46148f222cc372cc8f34f3623cfd9e70f0d33c2b000",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P2_54/2.png",
+     "sha256": "d61c57ee293af7423f0bd241887111cfc91b48b95fe07532099809c45c2fa649",
+     "source_path": "data/SICE_Part2/Dataset_Part2/54/3.JPG",
+     "source_sha256": "402527d5efa7426526b9114719897a8c29c69252334798d7605d43795a81048f",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P2_54/3.png",
+     "sha256": "a82d4a617b1c7915c40bbcec3cf815acf65b0eb8d4e4db973d69742061e931a8",
+     "source_path": "data/SICE_Part2/Dataset_Part2/54/4.JPG",
+     "source_sha256": "bddcce792a7d8c4e40ca23eda582088230c1b0f2d61d6e9b65275397140ca2b1",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P2_54/4.png",
+     "sha256": "c47901b621a7fc864a4772d06f2abfa28885f2b467e123c4e34ab821b78e6f1a",
+     "source_path": "data/SICE_Part2/Dataset_Part2/54/5.JPG",
+     "source_sha256": "26468b11b8b6993684298d045bc695363d91111d08542b1f6a95d8ac1d82742f",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P2_54/6.png",
+     "sha256": "dc6b7873fd7c68fe03deba0a06548ca7917ab673808c49931efaf0c2ecfba240",
+     "source_path": "data/SICE_Part2/Dataset_Part2/54/7.JPG",
+     "source_sha256": "f4b68f25cd4cabbfc3f844be56e205f34dbd8bc5716ec8ba101b8356e06d6364",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "bracket_k": 7,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P2_54/reference.png",
+     "sha256": "ab4ff0db27ee28f18d252b7b6ad57feb331c34082be516cc42b1a0126cd3a66e",
+     "source_path": "data/SICE_Part2/Dataset_Part2/Label/54.JPG",
+     "source_sha256": "9ddf8a9ee683f4979f574bfd42d34dc51f0f089b0541fbe6d7bfba1d47f8590a"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.59868,
+      "x": 0.27632,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.18421,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.59868,
+      "x": 0.27632,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_57",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/sice/P2_57/0.png",
+     "sha256": "d20778ae4a1c30c6f15611b37d84d10f0057deeb9dfe3a3da6ce3e9ca9d2aa30",
+     "source_path": "data/SICE_Part2/Dataset_Part2/57/1.JPG",
+     "source_sha256": "f3a525abce0b44e54fb870d6149f529340f57114c8a89a261a8eae4c0c40cbf1",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P2_57/2.png",
+     "sha256": "b2815bcf5e87e4b7117860b4916fc5a6080f33057bce7bfb786b7738ac028ca7",
+     "source_path": "data/SICE_Part2/Dataset_Part2/57/3.JPG",
+     "source_sha256": "64fc1cbbbad57cc87738761f72881172f5b5d9cfc4de1b4de05459ffaf95d555",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P2_57/3.png",
+     "sha256": "9314b1d4373dc7847e95ee8db6a3c502f31c03c13dd631909c2f64bb17a3420a",
+     "source_path": "data/SICE_Part2/Dataset_Part2/57/4.JPG",
+     "source_sha256": "78809f7d2f26fd5dee1b3871a5257a4c846cfdb5552c4cb8653eb85b01277b38",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P2_57/4.png",
+     "sha256": "fbaee9c285596a186eea5a06dbb7f42df1b7e5c3dd5d910eba4d910c3dde498e",
+     "source_path": "data/SICE_Part2/Dataset_Part2/57/5.JPG",
+     "source_sha256": "a87e65220f4aadda9eb11b5c40d1d4dd16a738a9828f6a38efdc9ba3b15a34d4",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P2_57/6.png",
+     "sha256": "1b7f632a9f5aaca7a45b412bb7ae8e10cacf3c0888c8599b7ed5aea710cc8e66",
+     "source_path": "data/SICE_Part2/Dataset_Part2/57/7.JPG",
+     "source_sha256": "a06048fde1937b7dae7f5ef17fec88ec3dea0b89fafbfe7b3540733cb29e1225",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "bracket_k": 7,
+    "native_size": [
+     3648,
+     5472
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P2_57/reference.png",
+     "sha256": "cb02f46d0e08f33f59844af2d796f493110dc686e979431c67499c0f932aaf86",
+     "source_path": "data/SICE_Part2/Dataset_Part2/Label/57.JPG",
+     "source_sha256": "23feb0a61da2baf117bb60af320a9d9e9bb7c6cd340ec599b7b329d602c6c11e"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.27632,
+      "x": 0.55263,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.73684,
+      "x": 0.64474,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.73684,
+      "x": 0.67544,
+      "h": 0.1886,
+      "w": 0.12573,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_120",
+   "width": 1024,
+   "height": 576,
+   "exposures": [
+    {
+     "path": "data/study/sice/P2_120/0.png",
+     "sha256": "2fcb8f95892dcf101a3cdb87deb3e15c88391777999bd7c3380fc9545ae8843b",
+     "source_path": "data/SICE_Part2/Dataset_Part2/120/1.JPG",
+     "source_sha256": "4a742cfd4b34a4533ac198ebc6530e9837ac4fbd25320e9cec86e63150d02560",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P2_120/2.png",
+     "sha256": "b723851436d225e5bc8f2d3d6a985d3eb230fff2fa7c01d3c95cec552f93e15b",
+     "source_path": "data/SICE_Part2/Dataset_Part2/120/3.JPG",
+     "source_sha256": "074c910e4c4c5fbfb506a8f07b64cf0b40de678a5f4cc4221b03a616ce3c0a13",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P2_120/3.png",
+     "sha256": "0bac7c47fe5605f9691761ebeec6a78d47b2b0d0b5782e0432eef64d7d47a695",
+     "source_path": "data/SICE_Part2/Dataset_Part2/120/7.JPG",
+     "source_sha256": "17001335597fc3733a7dfab316d4793e2f98d65128cdbd25a1d4dc4ddd5c4942",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P2_120/4.png",
+     "sha256": "400c1de43969e14a0d6f9d3ea72330313f5147b83d53da235ce5a8719ec0d497",
+     "source_path": "data/SICE_Part2/Dataset_Part2/120/4.JPG",
+     "source_sha256": "88b18188cd91fca90b302aeb02b4206a04716413333ba1fbec19daad8d30a803",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P2_120/6.png",
+     "sha256": "6e9d2a30934743c6faa98a1ab70fdc526d1463342c40dc9a8ac659a1294de1fb",
+     "source_path": "data/SICE_Part2/Dataset_Part2/120/6.JPG",
+     "source_sha256": "1c3b92b6447d80f669437a19de074bfa184e9ff8a10f09d62743f1ee9785e0a0",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "bracket_k": 7,
+    "native_size": [
+     2232,
+     3968
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P2_120/reference.png",
+     "sha256": "7d7dd75cd48f5be1b3f5466d1abe66e87ab69b85df8c187172ca373f996b5ba9",
+     "source_path": "data/SICE_Part2/Dataset_Part2/Label/120.JPG",
+     "source_sha256": "f9bf8a7d67b44518759c419337e818cadf0158e769906fe61635a5e0f8849fce"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.21505,
+      "x": 0.0,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.53763,
+      "x": 0.0,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.32258,
+      "x": 0.21169,
+      "h": 0.22222,
+      "w": 0.125,
+      "informative": true
+     }
+    }
+   }
+  },
+  {
+   "id": "P2_121",
+   "width": 1024,
+   "height": 783,
+   "exposures": [
+    {
+     "path": "data/study/sice/P2_121/0.png",
+     "sha256": "03b8d7b662cb10a8d2d5553ee634b34087bf3351772cefd9194cbe45eff48e50",
+     "source_path": "data/SICE_Part2/Dataset_Part2/121/1.JPG",
+     "source_sha256": "7788da9b46d96f78f03bbd3f0a05152b90ece81c46eafe53e016664c5cc7b2bd",
+     "bracket_index": 0
+    },
+    {
+     "path": "data/study/sice/P2_121/2.png",
+     "sha256": "cdc6a2b2f207634546418ff14ae2ca57838f03b9f5a628e503ddeba1c0e1fbd8",
+     "source_path": "data/SICE_Part2/Dataset_Part2/121/3.JPG",
+     "source_sha256": "fceb820291db3b174b9c24ce1b4723b405bc2279c4ceb052daf6759d04e3b92a",
+     "bracket_index": 2
+    },
+    {
+     "path": "data/study/sice/P2_121/3.png",
+     "sha256": "2e75663d21a58300dc590fc92f47621856ce69808b521853fab60115fb87b955",
+     "source_path": "data/SICE_Part2/Dataset_Part2/121/7.JPG",
+     "source_sha256": "67961ba27b1a7d6eb0c1579a057a851eb1e52b4cc5c06e8e39cda0b8df26dbde",
+     "bracket_index": 3
+    },
+    {
+     "path": "data/study/sice/P2_121/4.png",
+     "sha256": "19576e6f9e3f720594d5edcff7bb7c2a5143558d7688aac8d5fe1580b49296be",
+     "source_path": "data/SICE_Part2/Dataset_Part2/121/4.JPG",
+     "source_sha256": "7bfe13d0307189943c3a946ee1e4f5200eed0b9fe7098fa952c6594193b549bc",
+     "bracket_index": 4
+    },
+    {
+     "path": "data/study/sice/P2_121/6.png",
+     "sha256": "038690cd63bf3575123664a386e08a043526a5203f41b4bbf3485b13c8f4c4c4",
+     "source_path": "data/SICE_Part2/Dataset_Part2/121/6.JPG",
+     "source_sha256": "2eb365ac8392471eb94527c18ab6b934c6f4e343f29df1dd14c7aa7b715a4109",
+     "bracket_index": 6
+    }
+   ],
+   "extras": {
+    "part": "P2",
+    "bracket_k": 7,
+    "native_size": [
+     2183,
+     2854
+    ],
+    "exposure_sets": {
+     "five": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "three": [
+      0,
+      2,
+      4
+     ],
+     "two": [
+      0,
+      4
+     ],
+     "close": [
+      1,
+      2,
+      3
+     ]
+    },
+    "reference": {
+     "path": "data/study/sice/P2_121/reference.png",
+     "sha256": "a5be1375436a9b5dc19e679e337d1a5ead39f888740c8fd6054c754c068b81e6",
+     "source_path": "data/SICE_Part2/Dataset_Part2/Label/121.JPG",
+     "source_sha256": "b8480682341fb2518a62cf38ac76c1040f16086f163cac0be9a3cfa47fb91ad3"
+    },
+    "crops_fractional": {
+     "highlights": {
+      "y": 0.20147,
+      "x": 0.70868,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     },
+     "shadows": {
+      "y": 0.0,
+      "x": 0.40056,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     },
+     "texture": {
+      "y": 0.16117,
+      "x": 0.80112,
+      "h": 0.16484,
+      "w": 0.12605,
+      "informative": true
+     }
+    }
+   }
+  }
+ ]
+}

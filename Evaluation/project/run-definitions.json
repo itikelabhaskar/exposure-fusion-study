@@ -1,0 +1,24 @@
+{
+  "28a0cc7da192939e56c58c9a35c1ffddd73a59d2": {
+    "Evaluation/manifests/mefb.json": "80b7f0a46b9d5cf2662f935b1c53676eaa7db3bf",
+    "Evaluation/manifests/sice_study.json": "fae8a4c68d6724694748f0ea4513f346ad9b5165",
+    "configs/ablation.toml": "95e804c44f537165629bb7cacad7e8e27db40a28",
+    "configs/exposure.toml": "98e16d3738eace737897a51e876edf73c6bb01e7"
+  },
+  "86038c27f9f2333f1389ef507f8e8a42512397b1": {
+    "Evaluation/manifests/deghostingiqa_study.json": "7ae9eafdebeb011c4a61d19b018edd5654a22231",
+    "configs/shake.toml": "6337cb6933dc56fb84c52885d1a9dfadf8152fa2"
+  },
+  "927b48e2b60f7c99e500ddfcff3a0e66e269380e": {
+    "Evaluation/manifests/mefb.json": "80b7f0a46b9d5cf2662f935b1c53676eaa7db3bf",
+    "configs/misalignment.toml": "add375dd5f205689d2c03889f251a33a76f623ae"
+  },
+  "976e0283347cc697e1cf518d1f3ecc05b6c316dd": {
+    "Evaluation/manifests/mefb.json": "80b7f0a46b9d5cf2662f935b1c53676eaa7db3bf",
+    "configs/static.toml": "8aaf8b9adcbfac012e369a3c7aa6897a255743f7"
+  },
+  "f92cbf3a361217d468682d942312bf0f347d1b77": {
+    "Evaluation/manifests/deghostingiqa_study.json": "3fa4f9bee086b7ef22ffb66561152a18b6f5a364",
+    "configs/dynamic.toml": "dc524311ab69e8b76cd6acb75518872433a04d37"
+  }
+}

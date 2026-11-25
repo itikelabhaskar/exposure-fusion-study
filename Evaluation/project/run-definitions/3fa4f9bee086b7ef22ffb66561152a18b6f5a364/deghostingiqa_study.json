@@ -1,0 +1,1978 @@
+{
+ "schema": 1,
+ "dataset": "DeghostingIQA (study inputs)",
+ "source": {
+  "derived_from": "manifests/deghostingiqa.json",
+  "decoder": "MATLAB imread",
+  "resize": "MATLAB imresize default (bicubic, antialiased) to the published fused size, only where it differs from the input size"
+ },
+ "notes": [
+  "Pixels here are exactly what fusion reads and the official metric scores."
+ ],
+ "scenes": [
+  {
+   "id": "Arch",
+   "width": 669,
+   "height": 1024,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Arch/0.png",
+     "sha256": "018779342fa0e0dfcd38d60d749769caf6b65888e970312b63bbba3bcf498cd4",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Arch/A_1.jpg",
+     "source_sha256": "aec66ed099b5e099c05669f3a9d6daa73c7ed610271d49c7f4b761a268f44490",
+     "label": "A_1.jpg",
+     "mean_luma": 0.176784
+    },
+    {
+     "path": "data/study/deghostingiqa/Arch/1.png",
+     "sha256": "2b72032647590bad224cc80c90aba1507c1ec83512362beb480540cfc9e9dc92",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Arch/A_2_03.jpg",
+     "source_sha256": "7dfad8f1196d6dfe72e4933946bb2a192f67ee2ac36129293215ccabfbb0edf0",
+     "label": "A_2_03.jpg",
+     "mean_luma": 0.231047
+    },
+    {
+     "path": "data/study/deghostingiqa/Arch/2.png",
+     "sha256": "30b48cf07e581e13a3cf5120c6a437ab9b0c0d31943414d9eb566dc7da66c10a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Arch/A_3_02.jpg",
+     "source_sha256": "cc3d08a885ba6d1eac37e4294c11a4c40f35b750648c5c518cfd4b700242620e",
+     "label": "A_3_02.jpg",
+     "mean_luma": 0.337076
+    },
+    {
+     "path": "data/study/deghostingiqa/Arch/3.png",
+     "sha256": "52e27d9cd9d06a682bd1d598c8db3191b4cdcc880a7107c3abf613db70e1ebd2",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Arch/A_4_06.jpg",
+     "source_sha256": "a366d88d9fdeb4310b43c10cc90555369f298d8ca00218b2b49bc38b6c65acae",
+     "label": "A_4_06.jpg",
+     "mean_luma": 0.421134
+    },
+    {
+     "path": "data/study/deghostingiqa/Arch/4.png",
+     "sha256": "457af5fb1437ddfdc4dbbd3310b215d92acf050f25ba1304c76a320d097de386",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Arch/A_5_01.jpg",
+     "source_sha256": "b4c5ca99014dbaa7ba6215e80d18766c6ab63550ccaf9c4f9fead26afe4e3194",
+     "label": "A_5_01.jpg",
+     "mean_luma": 0.577134
+    }
+   ],
+   "extras": {
+    "row": 0,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 669,
+     "height": 1024
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Hu13.jpg",
+      "sha256": "a6a37f19b102d4e144d5d2b9821b8dce4cc23f72a1e1e0bcb4ce10e56e2756bb",
+      "mos": -0.011133084625794518
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Lee14.jpg",
+      "sha256": "269481137eccd7453ec1cb3c1edf242b285bb6d57a20cbded706177fbbce8a1e",
+      "mos": 0.02562873890230144
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Li14.jpg",
+      "sha256": "67df9431f32edeae6bcbc64d9d0ec031949b2066241c3bbaa55f0faf02c1fcba",
+      "mos": -0.17252084468997508
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Pece10.jpg",
+      "sha256": "a335682117afc79e17eca14e2117270068d48da06a5559f6ed64f70d52dbfe93",
+      "mos": 0.17742416220199952
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Photomatix.jpg",
+      "sha256": "7c9c2a1cd7b993610490542eb6a268d228108c05880f0e0fd4f9b3b7ffebc358",
+      "mos": -0.24616118584229463
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Qin15.jpg",
+      "sha256": "8e89646535d42fccbc17e31f20b1a0a3476e57ec56dbcd7238cfc34bc39cb1c9",
+      "mos": -0.16180889880086977
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Sen12.jpg",
+      "sha256": "3c1034b40bbffbde20a0e31655d93f3c3579aec26196ddba4226f563baf324e5",
+      "mos": -0.14404234702823027
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_Shutao12.jpg",
+      "sha256": "20f6c62fbc35070ba7254d877790d4a40fe665803db84a4ef7b159dd2582220c",
+      "mos": 0.09292837219210098
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Arch_SPDMEF.jpg",
+      "sha256": "56f55feb92f47963cebb8b8e5147ee27ae57818a351358d7c322016cb90781b4",
+      "mos": 0.43968508769076226
+     }
+    },
+    "ev_txt": [
+     "500,250,125,60,30",
+     "-2,-1,0,1,2"
+    ],
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Brunswick",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Brunswick/0.png",
+     "sha256": "83371aa42bd295c90675580bc84b9807f2c08b480430413dcf993f4d7c035da8",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Brunswick/1.png",
+     "source_sha256": "e3031a2a582eadf5dd77b205ab8b560dd4e4378e627ede6c9022595cc662260f",
+     "label": "1.png",
+     "mean_luma": 0.221972
+    },
+    {
+     "path": "data/study/deghostingiqa/Brunswick/1.png",
+     "sha256": "fee248ccd85525197304d946c34b5f9a2008074324268fcb59cbfdd28ca9abd7",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Brunswick/2.png",
+     "source_sha256": "9205d53639cb4bfa72297f2d2a7835b7d383d0d27b6898d40009882d3ba39da1",
+     "label": "2.png",
+     "mean_luma": 0.504395
+    },
+    {
+     "path": "data/study/deghostingiqa/Brunswick/2.png",
+     "sha256": "5df5f1f5dfa1cf8dd1f3e9d97d18f810394825df29c87b970af48bb954b0942e",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Brunswick/3.png",
+     "source_sha256": "24071cb6b03e04d40b8fe9c7336a7d76371997c1c32dfde6b4f4c4f170876255",
+     "label": "3.png",
+     "mean_luma": 0.782529
+    }
+   ],
+   "extras": {
+    "row": 1,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Hu13.jpg",
+      "sha256": "c8f0a13887c63fd54195b1dd8365de6ba97e0ef53c05ac1b2fe6a6059c1284cb",
+      "mos": 0.34525140805844634
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Lee14.jpg",
+      "sha256": "c8fffc74aac8f96f9d55ff5584d0773d20a56174b8c7e889a60a66db22c9518c",
+      "mos": -0.2586606936516341
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Li14.jpg",
+      "sha256": "f0c6b11b3d16ad343fbf2b9a570a863c158231da31ce2feaa3e8166cc3694af6",
+      "mos": 0.25736802645628765
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Pece10.jpg",
+      "sha256": "d2f8fd1d93e6815c5eba1100cedc82dcf38b4691dcf9aea20797f9f70345a5ce",
+      "mos": 0.15080994697481712
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Photomatix.jpg",
+      "sha256": "2b6d08e6b50bd632f442b35792baa6d469e98bbcc335b0646a2af4238d50a406",
+      "mos": -0.2949910455145931
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Qin15.jpg",
+      "sha256": "9d64646c02a17d7acb85e3b10085668744d283d985dfe1e47e009debf0924868",
+      "mos": 0.018707303058793076
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Sen12.jpg",
+      "sha256": "74a73fb478943371a62ee5484dcca1dc618a85f90bef197535d1041af5002a0e",
+      "mos": 0.29197276184512827
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_Shutao12.jpg",
+      "sha256": "a4f79d8989977afb16fa6391ddef4ce4595eabfbbdd6d9f672ae2fa4eb39b7aa",
+      "mos": -1.3213741153389433
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Brunswick_SPDMEF.jpg",
+      "sha256": "7f61009552dc127bf613436c1691f42a6131812deac5e52a9e222cc43b8d8d32",
+      "mos": 0.8109164081116983
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Campus",
+   "width": 1011,
+   "height": 648,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Campus/0.png",
+     "sha256": "1e02321f0f0ddc3cbd788ef1642c6ab974dc55b93781815381518d3238dd3689",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O1.jpg",
+     "source_sha256": "cc97b04a067bc5583fc65d77140ef91ae4c021a735d05b5e6e08f383049eabd4",
+     "label": "O1.jpg",
+     "mean_luma": 0.202377
+    },
+    {
+     "path": "data/study/deghostingiqa/Campus/1.png",
+     "sha256": "f67c2ec8a00149627f24b169742e946caa8f2288df77aaad2737faa49f3ae499",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O2.jpg",
+     "source_sha256": "db2f8e9ec3cf69e0fe9687769bbe0bb2c41463950539c03d8b96bbe4209fc7a6",
+     "label": "O2.jpg",
+     "mean_luma": 0.362249
+    },
+    {
+     "path": "data/study/deghostingiqa/Campus/2.png",
+     "sha256": "ede8cc0ef4e4b3f8800c14aecc9ab1d1afada1cbdb4d5142bb36521386cc3384",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O3.jpg",
+     "source_sha256": "eae6c14296177845182431e579bac23866f4e3c4475758ec70fcc8c2e3a7d990",
+     "label": "O3.jpg",
+     "mean_luma": 0.601794
+    },
+    {
+     "path": "data/study/deghostingiqa/Campus/3.png",
+     "sha256": "06d473567ea9681d823fac40fc322a323f9413953a3f3beffb1e13f4622d088e",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O4.jpg",
+     "source_sha256": "91a97d408e4007e789db1a61169b8f948b7f41b1954318e0707484fcc29b717a",
+     "label": "O4.jpg",
+     "mean_luma": 0.720914
+    },
+    {
+     "path": "data/study/deghostingiqa/Campus/4.png",
+     "sha256": "1e5251191b861a851b4f2c1e639124d3e5b2ed997cd8ce0ea6138ffa86d0203a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O5.jpg",
+     "source_sha256": "0a5a2489814be13470bc971c980af305916401ae05a64d3a87bc53df9cb79960",
+     "label": "O5.jpg",
+     "mean_luma": 0.86578
+    },
+    {
+     "path": "data/study/deghostingiqa/Campus/5.png",
+     "sha256": "7713553330a8ece94c65497676300ef177913345bd685751006a83e59ac48d8e",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Campus/O6.jpg",
+     "source_sha256": "004aaed2b0ae8115c9765b6a2579cf3a4139172619bce21a9da5536c2aa67cbf",
+     "label": "O6.jpg",
+     "mean_luma": 0.914087
+    }
+   ],
+   "extras": {
+    "row": 2,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1011,
+     "height": 648
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Hu13.jpg",
+      "sha256": "ed6d946b521a0ac0208766a442ccb94328d4acbd05e8c580abc0dc51f49da08d",
+      "mos": 0.5100573201681972
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Lee14.jpg",
+      "sha256": "535d4a3b9c952d7ad16adc4ce2f44a7a87f6c08df7ea6bd0393959e34d6731cb",
+      "mos": -0.8508677432197829
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Li14.jpg",
+      "sha256": "5d3bc82fd9df379a24fd65e0fba1f26578ce0a188e8a398316392f1bfebf9ccb",
+      "mos": 0.7655433628591565
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_pece10.jpg",
+      "sha256": "dcc02c86cb4ce03672f39e6bb84d5412dc6d8e38c0de6c5d2c4583c67ef2a987",
+      "mos": -0.37210781863274706
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Photomatix.jpg",
+      "sha256": "044ddafbb0b13593f4fba7478112edc0cfe5122f15179c4b70539332505921f9",
+      "mos": -0.6912914328858215
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Qin15.jpg",
+      "sha256": "08fc92e84769415cfe84d3f451aaabf77de68970fde69c82171dbb778394b209",
+      "mos": 0.2136157625534128
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Sen12.jpg",
+      "sha256": "fd9194ba097b24effbf040a37f62e50ce8087947a08588593dda316db9072d06",
+      "mos": 0.5519276003057436
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_Shutao12.jpg",
+      "sha256": "86f327b143a363cd0f0e48ebfe766b97702cb4e7480d96c64fe5519f7caff024",
+      "mos": -0.9747503124533488
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Campus_SPDMEF.jpg",
+      "sha256": "0a2cc2aabe4bc7d4f4ef6f8dd087f547f9342c94b2a1de2cf72c636f63424f81",
+      "mos": 0.8478732613051907
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Cliff",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Cliff/0.png",
+     "sha256": "59682a03e6aab098f7e0e0d88fbc51d776795f7944cc6670781e4d0493d12b34",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Cliff/1.png",
+     "source_sha256": "f6f6bb7749a8b7f2cc6a08a3d4c60ddbaf90bc61b9dd0e3442cb488245eb1287",
+     "label": "1.png",
+     "mean_luma": 0.310744
+    },
+    {
+     "path": "data/study/deghostingiqa/Cliff/1.png",
+     "sha256": "9363438dfcca6a7293175ad12e55c8c94da98e5a43680a2a924e468a4ba301f1",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Cliff/2.png",
+     "source_sha256": "417ab854ed04ce2a82a0ff7856126d6f7fff0eb65745e0ac7fc86577ca2a7902",
+     "label": "2.png",
+     "mean_luma": 0.623252
+    },
+    {
+     "path": "data/study/deghostingiqa/Cliff/2.png",
+     "sha256": "a92c16d34784ad874a17ef2692bf6b3796d14dacd23687ebe04f273836bcd442",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Cliff/3.png",
+     "source_sha256": "4eb9c8780a031472162bb51ec7ceec048fa1581475eecc9c2ba66a24002540de",
+     "label": "3.png",
+     "mean_luma": 0.888616
+    }
+   ],
+   "extras": {
+    "row": 3,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Hu13.jpg",
+      "sha256": "2e26a8071a90eaad1672c054fcf00d494975beb867ec69e240eb59c32402e904",
+      "mos": 0.514922493988978
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Lee14.png",
+      "sha256": "bc2693de70e0bca67525ae59259354608d1c037847705f687f6aa83457ff0b74",
+      "mos": -0.0875981625960097
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Li14.png",
+      "sha256": "7abf33e192ac2e3851d14a4303cee0955dac4402ad855de6aa34dd95d36e81ff",
+      "mos": 0.619989869492232
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Pece10.png",
+      "sha256": "01fc4830da86c46d3cbe6285ce04f5001a99cecddf86793fb9b120d51183a855",
+      "mos": 0.04581157600283369
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Photomatix.jpg",
+      "sha256": "0e2e292ceff4bfaea86fa70ad100794ab8bd66e4846de3fbbddacd7fd8e7c024",
+      "mos": -1.0588135433565589
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Qin15.jpg",
+      "sha256": "f630e38d7406cd4dee5c9ad7709bbfbcf36e95549da55d2ba026a8cf9fcc17e0",
+      "mos": -0.5724154922547287
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Sen12.jpg",
+      "sha256": "57e819bb384b6ba6e07f12adc65074608c52f374fb048e1768da121e442e0f90",
+      "mos": 0.3467316935571135
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_Shutao12.png",
+      "sha256": "65ac5b1cc5076c8545f4e38177d970422d65d0c893d4bca112d44c7a996e2a06",
+      "mos": -0.7246732480595907
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Cilff_SPDMEF.png",
+      "sha256": "f9e938d82fa0739a3b2742682a4d1e4f1a482e835cb34a1999ccc6b897437343",
+      "mos": 0.9160448132257311
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Forest",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Forest/0.png",
+     "sha256": "69e23e0111ecc12005ba3e96b4f916e0af2434b95ca63a6120492eedd2bc4f6d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Forest/1.png",
+     "source_sha256": "1cf233f3cf73c3df0f9f7307f01204efaa55c566bfe6a3e410d3c1e6baf99237",
+     "label": "1.png",
+     "mean_luma": 0.1921
+    },
+    {
+     "path": "data/study/deghostingiqa/Forest/1.png",
+     "sha256": "4e95dd5eef7f2c104c661995de0bcfa3b4804804a5326d4d931fd0e51796ebf5",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Forest/2.png",
+     "source_sha256": "c0f46f69ce7fc65a3cfb89d3f63e0bc67216e875823adf0cf2ddf776de5d6838",
+     "label": "2.png",
+     "mean_luma": 0.261992
+    },
+    {
+     "path": "data/study/deghostingiqa/Forest/2.png",
+     "sha256": "e253914802f07580034cdbbfe91863b75824bedc50e97166f4c59caad2202139",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Forest/3.png",
+     "source_sha256": "6b37bbc77539900035387876bcd3f53d3288a29c2c68d03275c1a3bec4a6a76f",
+     "label": "3.png",
+     "mean_luma": 0.407056
+    },
+    {
+     "path": "data/study/deghostingiqa/Forest/3.png",
+     "sha256": "48cc032cdfae271592b69fc803e00156ad288063f75a1b0d3f657ce25154cd4a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Forest/4.png",
+     "source_sha256": "4c6a0a7e839dd092eedfad9f02fcbf41df5a2bafcbb8717b3dc413e84eb51c54",
+     "label": "4.png",
+     "mean_luma": 0.571033
+    }
+   ],
+   "extras": {
+    "row": 4,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Hu13.jpg",
+      "sha256": "7bd672a13565d4f1c7c8894df087c398cb2225aba7d76be92434df91c5a1c05d",
+      "mos": -0.45788995191746756
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Lee14.jpg",
+      "sha256": "7a1c77286c7f1c5488f14fccaa6b55767594be1c911cc5b00988392de52a7bc1",
+      "mos": -0.9119904421001558
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Li14.jpg",
+      "sha256": "259b133f9f93bf0ea5bab07a2c210c81bdabc50b02ab4c4bc20ea84660048a37",
+      "mos": 0.3023450404647897
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Pece10.jpg",
+      "sha256": "db942ed2e8678dbc76ebff65decd4e08707592d1c21111ad6b0d6e8167fe6d67",
+      "mos": 0.12911997254351426
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Photomatix.jpg",
+      "sha256": "8ebe4d4951263461ddaf49390412e6fb71bb72d195bfff6254c6c9f690267785",
+      "mos": -0.5549713012890322
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Qin15.jpg",
+      "sha256": "b6f6f7050218ce4e75cedc62aa26b375b625ba3c008e867c95deddd12c6503f8",
+      "mos": -0.051505340174342704
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Sen12.jpg",
+      "sha256": "651dc2b930d49637f5229a41b2560ca4675269888608daf4e4bfa3d12330b205",
+      "mos": 0.40829941898416033
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_Shutao12.jpg",
+      "sha256": "d28c8b41ddde6d176fbaf524d96d2a24ca464b580944a9a2b99888cfa1b1287a",
+      "mos": 0.23714499747773024
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Forest_SPDMEF.jpg",
+      "sha256": "bd72620e088a574e9a4b7b69e18c45cdb1e62ec7705c365973c92abf3ba517b4",
+      "mos": 0.899447606010804
+     }
+    },
+    "ev_txt": [
+     "500,320,125,60",
+     "-1.86,-1,0.32,1"
+    ],
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Horse",
+   "width": 1024,
+   "height": 690,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Horse/0.png",
+     "sha256": "a6be57cc46e85a1c126595bbb629d7c140f42517fb059aab8520d2f2eb6ac12f",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Horse/1.png",
+     "source_sha256": "45f35131bd8c2fb16a2618f6343973036bb9dd66b9dee262e124c159f1a027f9",
+     "label": "1.png",
+     "mean_luma": 0.1588
+    },
+    {
+     "path": "data/study/deghostingiqa/Horse/1.png",
+     "sha256": "c7084a11b022a2d84598bc7a5e684f35d1708ad93f1c3a567c23e89b90cf5dfb",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Horse/2.png",
+     "source_sha256": "55debd7cd20c8a68cf1ccc653d16e4558c8a28efbf5108d91159bfc83c151cd7",
+     "label": "2.png",
+     "mean_luma": 0.383365
+    },
+    {
+     "path": "data/study/deghostingiqa/Horse/2.png",
+     "sha256": "c6b34f59f1a1a695c574fd5f4c1214a953cec061ed0c5c15a573ddf8f4f58b9d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Horse/3.png",
+     "source_sha256": "81c398c907255911f71204f93340bd9c8bd80fb1971f4bfa62dccc2a0cd61c06",
+     "label": "3.png",
+     "mean_luma": 0.651949
+    }
+   ],
+   "extras": {
+    "row": 5,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 690
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Hu13.jpg",
+      "sha256": "4e5aacb58cdb612935d8a9a6be6700df276cbfc4c0dc0517516d0792e0236241",
+      "mos": 0.47501710410629605
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Lee14.jpg",
+      "sha256": "612c4fbe27729f6ad429dd3eb899c996789cf5648da450c008d745d56f669d21",
+      "mos": -0.5879770944473979
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Li14.jpg",
+      "sha256": "b6c0bf46951b2f2344c1ba506e2fe3c890463d40f3bfbecfae3239d0f90f62b7",
+      "mos": 0.13380881992011448
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Pece10.jpg",
+      "sha256": "28f4e2eec00369afa7e7d379117812e3b1a2b6986028cbf541769c025398bbc2",
+      "mos": 0.046826825726190346
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Photomatix.jpg",
+      "sha256": "9328128773fdb2c444f52fc3a5122cc36750a547f9d781712f7e5d665dbec84f",
+      "mos": 0.2726094023535518
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Qin15.jpg",
+      "sha256": "25bba5ddb374260f93a848dd1072945792543071ff18f762ca4ef11968e9aa33",
+      "mos": 0.21764258185362617
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Sen12.jpg",
+      "sha256": "46af948a540e724f52b306af2fc14e15f4629eb1a91f5984e102fcc9a9595c10",
+      "mos": 0.29626466241199517
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_Shutao.jpg",
+      "sha256": "2a0f55cc9ed2841eff4dd50ebec4d97c1e3df9d2254d079dc4f31e29a2906d14",
+      "mos": -1.5734184279955217
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Horse_SPDMEF.jpg",
+      "sha256": "56bc0aecd67320356989d4b1183afbb1014583d741f864492891d169c700c51a",
+      "mos": 0.7192261260711461
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Lady",
+   "width": 686,
+   "height": 1024,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Lady/0.png",
+     "sha256": "4b53e125fca134d69bd002ec78f76f6484526719f8dcd5a661cc6b6527a8c1c4",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Lady/1.png",
+     "source_sha256": "a83c9cb6c9c0380d2296ddcf37307b51e1ed9e2f09da7d87e52073e1c340d429",
+     "label": "1.png",
+     "mean_luma": 0.201389
+    },
+    {
+     "path": "data/study/deghostingiqa/Lady/1.png",
+     "sha256": "e353a54e8a6ef1d0c146cab5cf006dc2f9da041c231090010beacd29073ba5c4",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Lady/2.png",
+     "source_sha256": "102d2f756dc5a8e477609b325270bef43ad0566d77d61d6f182050569e42a68b",
+     "label": "2.png",
+     "mean_luma": 0.400222
+    },
+    {
+     "path": "data/study/deghostingiqa/Lady/2.png",
+     "sha256": "98d5e195d70ba4ee34380d5e40eb224c93c523f9e79187cba8d8f527d38ba9c4",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Lady/3.png",
+     "source_sha256": "450764976d9d7842641ef1538f703fab5738d9bf9a33159ba25d1f61ce202cd2",
+     "label": "3.png",
+     "mean_luma": 0.605786
+    }
+   ],
+   "extras": {
+    "row": 6,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 686,
+     "height": 1024
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Hu13.jpg",
+      "sha256": "c208fef04895b364dc4bff64fecbca8fa55d3d6eb4a30a1b361049200285b358",
+      "mos": 0.7697893182006205
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Lee14.jpg",
+      "sha256": "3626325c6ce81753caf268fc9396b7062d67050d41816af9d03e2e709ed4872f",
+      "mos": -1.1673927912467446
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Li14.jpg",
+      "sha256": "360ae62ee3d839f9e95efbd7e2be4e107379aec9f85c08a210305456c0af9056",
+      "mos": 0.8173030611996212
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Pece10.jpg",
+      "sha256": "0631a68d56a6923e24073275c7736d5ed43ae72bbe7bd7a9e4c5f4abeda0f029",
+      "mos": -1.0347418960183543
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Photomatix.jpg",
+      "sha256": "c6b2ab5c9fb4e27a5d149d16e33e3cfd6e381c9119ef066485b608be5325848f",
+      "mos": 0.056490129657623456
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Qin15.jpg",
+      "sha256": "ad6eadb29c31b6670c7144bfee6f8520cfde808f11b4985c8df5c7e1a5e52c1e",
+      "mos": 0.34676255439714043
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Sen12.jpg",
+      "sha256": "bd9e059e65d11db85fd72608e152500c8394118e8fb6519da7e90e1c8ac20186",
+      "mos": 0.4204179799348358
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_Shutao12.jpg",
+      "sha256": "0863e7d4cfda509ee3f41f980a69a7a345162ae03d93bf6e059c8103bce345f6",
+      "mos": -1.351220998819913
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Lady_SPDMEF.jpg",
+      "sha256": "55a0542858d6cbfef13a8c8bae6e5e369cf2e871ed6c49ab180a22ab920d0591",
+      "mos": 1.1425926426951716
+     }
+    },
+    "resized_from": [
+     3872,
+     2592
+    ]
+   }
+  },
+  {
+   "id": "Llandudno",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Llandudno/0.png",
+     "sha256": "62bcebf4bee6f4177416426854e4c38b3aa03ba8d3cd4e8a7ee024c4997e4b11",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Llandudno/1.png",
+     "source_sha256": "5c2e85554dea5de1b5625cad40d96442ac1b31d2f0d42d56cd643b4ab7540571",
+     "label": "1.png",
+     "mean_luma": 0.165701
+    },
+    {
+     "path": "data/study/deghostingiqa/Llandudno/1.png",
+     "sha256": "01abe0140ae7e2ec62b5c6d970fe2f34ba1696ed17bc2c120ba1d778509532b8",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Llandudno/3.png",
+     "source_sha256": "8d981241eba159e8708fc85aa940c945beb8eaeeef4d22e4f1c51d9c0a081284",
+     "label": "3.png",
+     "mean_luma": 0.384711
+    },
+    {
+     "path": "data/study/deghostingiqa/Llandudno/2.png",
+     "sha256": "c23d83122a76341dbc14d9f2f07a6888afc8ec8378a59222a5908402a357a0f0",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Llandudno/2.png",
+     "source_sha256": "493eaed10246cd455024251de3ab861fa72430555d26bca65c2670a8f9a35008",
+     "label": "2.png",
+     "mean_luma": 0.385594
+    }
+   ],
+   "extras": {
+    "row": 7,
+    "file_order_is_luma_order": false,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Hu13.jpg",
+      "sha256": "75336ab6f88ca903487debeb983f837f949c86ed14923c1aa1056481794702ea",
+      "mos": 0.06300773272293264
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Lee14.jpg",
+      "sha256": "2d70f63a3207e9922d1be8c589d16b7762e69bed2c652fe3c1bc96c3c70bd095",
+      "mos": -0.8308743558236024
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Li14.jpg",
+      "sha256": "e58afcceeaf735fc2f69c7d2b3dd47b6c0c95d6c287b247c1be5c207beec2bcd",
+      "mos": 0.04023350403700253
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Pece10.jpg",
+      "sha256": "27543941fcb0eb32cb9044559d22d4c8dff983b9f2c66ffc204175c5e5d173dd",
+      "mos": 0.36730327905046894
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Photomatix.jpg",
+      "sha256": "5082833c6a18e790e0aebc824a96b027a4062cfd533e6d55b56a50618ec967ef",
+      "mos": -0.38552305578669244
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Qin15.jpg",
+      "sha256": "95d9d220ce044129157cf339835525ef4ea2ac5b29d00d345f5c702d36efe0e6",
+      "mos": -0.03910635463420372
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Sen12.jpg",
+      "sha256": "d329dbd9948e1355981a933afbaf74001666eddd3a9a2a8ac16749ae2f013d57",
+      "mos": 0.37066567682532353
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_Shutao12.jpg",
+      "sha256": "27bcf1af8d29e580a1cec95713d5eb11484e620ada3c38e97f163b1f052ab8cf",
+      "mos": -0.12580788127890685
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Llandudno_SPDMEF.jpg",
+      "sha256": "1e94bd50a844f33d6e16daba2ab7469a43f5cb27f9192060c33596b3793d760f",
+      "mos": 0.5401014548876776
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Men",
+   "width": 1024,
+   "height": 768,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Men/0.png",
+     "sha256": "91b1fc1274c7eb0af1d1b8f2fc7927834788cfa9014312d5ae1abba77cf51ded",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Men/1.JPG",
+     "source_sha256": "2455fd53dbe1ad785add6b088b45517dae8dfecd17ca93b451e60ad3d590a6a9",
+     "label": "1.JPG",
+     "mean_luma": 0.08642
+    },
+    {
+     "path": "data/study/deghostingiqa/Men/1.png",
+     "sha256": "964094e26ec4fddf2eb41d1ae67aa4b7aad8081596856b22370bfe5057cec534",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Men/2.JPG",
+     "source_sha256": "bc8fa9a1ba8d8b9b210c449b6ed8d04e7e16a92756ece8e020a7f2fe80cc3bea",
+     "label": "2.JPG",
+     "mean_luma": 0.273932
+    },
+    {
+     "path": "data/study/deghostingiqa/Men/2.png",
+     "sha256": "8f495e9703e89614ce2d65c965c8b8063db971dfea03c317e1585855a205a8ae",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Men/4.JPG",
+     "source_sha256": "fd19b8df8128d363c176e306503a8dab3e5ab238bd2b7cfb7b6cdfde448c03e9",
+     "label": "4.JPG",
+     "mean_luma": 0.742536
+    }
+   ],
+   "extras": {
+    "row": 8,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 768
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Hu13.jpg",
+      "sha256": "dc8558d43bd675aec013ee31207e3c5f07dd4d0d49a46d2a9767b1f154dace72",
+      "mos": 0.3369913597941887
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Lee14.jpg",
+      "sha256": "a9a3fa8709e0eac9d67f06ea1c6515be1383033742592e7c9c4dc3b976686d55",
+      "mos": -1.6632444276015115
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Li14.jpg",
+      "sha256": "69479f68f30e58aec568163b54e8fadefd18957930828077362110087d40c3d8",
+      "mos": 0.20412673687937877
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Pece10.jpg",
+      "sha256": "c10853ca8f6d368fe082a67bd995a25c8b4ae0ee7f040a976daa5fe9e2507513",
+      "mos": 0.81572691933758
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Photomatix.jpg",
+      "sha256": "b0e5bb7901693827b47502a5d41ab8e6742a1553049d124c9d000a055c171f4b",
+      "mos": 0.5656019470827389
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Qin15.jpg",
+      "sha256": "b9014f90ef24a24e2ab753527cc89bd0f1cd1705c1f5babe93cfc777c83a6e96",
+      "mos": -0.8577891790632912
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Sen12.jpg",
+      "sha256": "42d43afe2262f677646d45d7dc18e33d43c6b127ac0e8a03b8d7b7fc926f4bfd",
+      "mos": 0.16478812445422858
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_Shutao12.jpg",
+      "sha256": "fc03525e6be47d2c1c78999febf33e1474c05980d2c57e4ed452fa86c9581b32",
+      "mos": -0.6089937064874273
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Men_SPDMEF.jpg",
+      "sha256": "fee29a57c2a0538735614bc502aa3a7077f26e1ba8c2175900b3c12cb0fd6ab6",
+      "mos": 1.042792225604116
+     }
+    },
+    "resized_from": [
+     2448,
+     3264
+    ]
+   }
+  },
+  {
+   "id": "NoiseCam",
+   "width": 640,
+   "height": 480,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/0.png",
+     "sha256": "92a56c24cade1560df7d4e9b9bb215f9a7e8c395190639bf2f3046da23d9780a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2753.JPG",
+     "source_sha256": "7d97b9243c514932fccc2619726a15e901fcdf1ce45c9374b6130509bd4ce7a7",
+     "label": "CIMG2753.JPG",
+     "mean_luma": 0.140779
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/1.png",
+     "sha256": "4e7557d9a852d12993cb01ecd1fbe50d351727240e7c69f243935da03704d8ee",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2750.JPG",
+     "source_sha256": "f44290fb86462ce9b1d3023a8a993aa82a16ebe658fc067bbb1f2d23a13dd474",
+     "label": "CIMG2750.JPG",
+     "mean_luma": 0.141571
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/2.png",
+     "sha256": "2b2b1981e13eaa1691364b22e76b057d7b212fe097bbe97f716c2072e3905d8f",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2752.JPG",
+     "source_sha256": "d42418914d68f5de4a86f635c2afd8657559e4a0bfe8ab5cf638e79f023f2fbc",
+     "label": "CIMG2752.JPG",
+     "mean_luma": 0.142041
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/3.png",
+     "sha256": "08c69e88bc0ee19b864c493d2fe6df90ec55dd0c93acd2b6d1ed8b1eabdaca61",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2756.JPG",
+     "source_sha256": "b90e46c6b174cce9553314adde05f864cfc7b49a86a71742632f45dc6b3ff723",
+     "label": "CIMG2756.JPG",
+     "mean_luma": 0.142044
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/4.png",
+     "sha256": "b3c4f61f02434fe893dccaa4666b7689c207028d258c89df44099992c50964d0",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2754.JPG",
+     "source_sha256": "de38c6cb169a90019e49ecd2d80c2b78af6ac0c8fed5c0156e9d4284cae83077",
+     "label": "CIMG2754.JPG",
+     "mean_luma": 0.142554
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/5.png",
+     "sha256": "8cb2b5139588ef434dfb28938cb4cbbecae53bf92676c198497e1f4fb6bfcb9a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2758.JPG",
+     "source_sha256": "a0cb14bb9e9aa29ed46351124bd21aa8700abceb13b205cc7df8b625963e732c",
+     "label": "CIMG2758.JPG",
+     "mean_luma": 0.143575
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/6.png",
+     "sha256": "5c63433d43a2d3dbadbf1454730d742dd754577575a442afedc7a0a24d15d74c",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2757.JPG",
+     "source_sha256": "42dc883c84c8df6d99bc916835cf972dfcc873070f1f1268c1ab8049f6fdf5bc",
+     "label": "CIMG2757.JPG",
+     "mean_luma": 0.144378
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/7.png",
+     "sha256": "4998ebc5e464db042fb3055e2907257fe1f2e83ed32baf1874513a812e45e99d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2755.JPG",
+     "source_sha256": "0027c032f9a5abd2c0fc4184d8aa3ba539ce9d76f50d08fe063d915a84876440",
+     "label": "CIMG2755.JPG",
+     "mean_luma": 0.144752
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/8.png",
+     "sha256": "02864b479208ef5f89c643c4f25eedc271f1a15ed361cfe2522ae5f9d4ec6377",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2751.JPG",
+     "source_sha256": "ab632104d607be06a5a8d8f90369921d3906f6ab15ea404c8f3fda1002b0de5c",
+     "label": "CIMG2751.JPG",
+     "mean_luma": 0.145611
+    },
+    {
+     "path": "data/study/deghostingiqa/NoiseCam/9.png",
+     "sha256": "88a3e43caf9c59685222af95195bc6f3003c50d31f4ab3c40d319a24ba89e3d5",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/NoiseCam/CIMG2749.JPG",
+     "source_sha256": "e5e699f6329c98b8d9fb3a58cc53d4ef7045ee49feabe81180c0fec77133b23a",
+     "label": "CIMG2749.JPG",
+     "mean_luma": 0.147161
+    }
+   ],
+   "extras": {
+    "row": 9,
+    "file_order_is_luma_order": false,
+    "fused_size": {
+     "width": 640,
+     "height": 480
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Hu13.jpg",
+      "sha256": "2faa3eba1f890fcae382b397d52484db5db82f3942bd3d6e9f9afe11e9b06e44",
+      "mos": 0.46899522578046654
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Lee14.jpg",
+      "sha256": "72eca117851982db2b70e951e67d58406db0eab119c47a7eba840efc22d3f8fc",
+      "mos": -1.751349562190311
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Li14.jpg",
+      "sha256": "3b2aca38fb96221fad26071e8a58a01bf0cc018e4301fcd7b2d6faeaab087fec",
+      "mos": 0.5059166385528617
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Pece10.jpg",
+      "sha256": "7bf6c94cde5e5b09fe49a405eb3c3a2e0b8ec6c3a0bec3cf219f11c66c9620a4",
+      "mos": 0.28872605627595155
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Photomatix.jpg",
+      "sha256": "ec873108a920eb7ce0fd423dac41bbe3db452052a60ccf676b5bd8a4295fd341",
+      "mos": -0.3233307916647921
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Qin15.jpg",
+      "sha256": "b768f1f77312a7a128bcfcdd7218427f9366ef4f94c5825333e8260552dd19c9",
+      "mos": 0.2772042232573338
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Sen12.jpg",
+      "sha256": "20639bd19be627b864de60e0c7e9d1a48d44bf7bf311d48cb374574e0919e48f",
+      "mos": 0.2781996371383867
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_Shutao12.jpg",
+      "sha256": "30b85fb34a2a9a36dd448ca6926708d129a4adca7a9bcf5f7feb845b23496858",
+      "mos": -0.8035030846607758
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/NoiseCam_SPDMEF.jpg",
+      "sha256": "6810a680e877dfc2921863d05e7f275df9fa1908ac8b06e78d8dcc17f295a127",
+      "mos": 1.0591416575108796
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Office",
+   "width": 1024,
+   "height": 768,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Office/0.png",
+     "sha256": "b751ea53201b1cc0d7753bd3d04872e98d5247d0eca0a304ff7ff930756bdb18",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Office/2~2.png",
+     "source_sha256": "a38ce7863486e8e941956077623f1fa3c52b857612af41cb6fd10b2ed2390716",
+     "label": "2~2.png",
+     "mean_luma": 0.094439
+    },
+    {
+     "path": "data/study/deghostingiqa/Office/1.png",
+     "sha256": "08918574a8e819b2c2ff306ffab26d65abf10205cdad3020be5f111fd47539ee",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Office/5~1.png",
+     "source_sha256": "7dc6607713d7d766461bcb83300b7aeb7e0cbba82e15173f20ad81b0d512be99",
+     "label": "5~1.png",
+     "mean_luma": 0.335407
+    },
+    {
+     "path": "data/study/deghostingiqa/Office/2.png",
+     "sha256": "4bfa22c0832217eff57b4de406bf85f1851685e3151809b69eeee4cefb199093",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Office/8.png",
+     "source_sha256": "ece2deb0bc0d0fdc1252714025a2b7fc18f5508d1e758e5a52618a0728f3832e",
+     "label": "8.png",
+     "mean_luma": 0.570357
+    }
+   ],
+   "extras": {
+    "row": 10,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 768
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Hu13.jpg",
+      "sha256": "60f204edf04315ab070124fbf98ec9fa6827f3beb717b9cad83dcda3cc66715a",
+      "mos": 0.14300403799900588
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Lee14.jpg",
+      "sha256": "63144babe4662606a9b255b1af8ac6b32a3fdc4db6fb61450486a4d24d5eb56e",
+      "mos": -0.9312506623771417
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Li14.jpg",
+      "sha256": "f48e64c76cf398d34dfc0d0fabae6500bb5c38f962ebf48b0b3f52c710415c70",
+      "mos": 0.6363583947922952
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Pece10.jpg",
+      "sha256": "4067bfcaea45977b53f2fa20a61cea8e7a88e057a798d4ac0b31c0ac767d0703",
+      "mos": 0.636930362308432
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Photomatix.jpg",
+      "sha256": "1a3d940930605afea42b17f474e2ef820c89c3e72ce6d617a19f167dc8e3a14f",
+      "mos": -0.3221412636840364
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Qin15.jpg",
+      "sha256": "3d15ec85a42702a58b77f7cf328505d7461f399e486ed6fa49b6a721f7c6ed65",
+      "mos": -0.19331723324720254
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Sen12.jpg",
+      "sha256": "e15f2474cc2e8c58e77a7341693295d76c0ec5658776ac5756d575074cb5c145",
+      "mos": 0.5664633609091742
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_Shutao12.jpg",
+      "sha256": "e0e5a3e9726bd740a69319d7b2e8d3be113a5ecfe3d692ec753911954e929c03",
+      "mos": -1.4388191614159227
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Office_SPDMEF.jpg",
+      "sha256": "9a342cde70a461566a9a4c0041ca7115cef3f4a50dde04f502fee1968695c052",
+      "mos": 0.902772164715397
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "ProfJeonEigth",
+   "width": 1024,
+   "height": 681,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/0.png",
+     "sha256": "004261fbf7afea18157834041df437c6fb5dfe72af480646e945025115652d4e",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_8000.JPG",
+     "source_sha256": "44b3e28d84a3b85f8b50a23691488022ff7477dda6a1c035ff9ccbb28e0641d1",
+     "label": "ProfJoen_1_8000.JPG",
+     "mean_luma": 0.245072
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/1.png",
+     "sha256": "e991db17def6f8efc44ddf59db4104bd3a8b8f84ee1f8a0c673019dfeeecf6d9",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_4000.JPG",
+     "source_sha256": "d920571caaa0bcbbde0117a8d7d19c37697887596e35438808e41351729a1554",
+     "label": "ProfJoen_1_4000.JPG",
+     "mean_luma": 0.369593
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/2.png",
+     "sha256": "0b1128f8e906cd5104d5f85bcb0f02ca403547af40b55302220e3f194cd1e184",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_2000.JPG",
+     "source_sha256": "e5180417e098c436a4bf7050b6bee0080bdc43c5bfe4ab876159496fecb9a7dc",
+     "label": "ProfJoen_1_2000.JPG",
+     "mean_luma": 0.521908
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/3.png",
+     "sha256": "b869301cefa14334d10442075545de988864187475a5c302ef768d7ab8aa8545",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_1000.JPG",
+     "source_sha256": "10ee785c29729f4aa8ea63251289c013ae86d0a02af21121eb61815f9d1dacff",
+     "label": "ProfJoen_1_1000.JPG",
+     "mean_luma": 0.649703
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/4.png",
+     "sha256": "6fe02d375298941e67d7584393cf345aa7d7b9f9747533c6bf85418e10c8d148",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_0500.JPG",
+     "source_sha256": "5547d9b19417cf3b1e90c7225c6ace9334d90933d95de3a788ec56d8575b8d89",
+     "label": "ProfJoen_1_0500.JPG",
+     "mean_luma": 0.76485
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/5.png",
+     "sha256": "559ca273491986fcb47c5865287faf37966b081fb8ee16be4ee0519988249fbd",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_0250.JPG",
+     "source_sha256": "2acb2d62e3c69b0db62b9cee94f7b93688138654325194c995733d87b376b5cc",
+     "label": "ProfJoen_1_0250.JPG",
+     "mean_luma": 0.851881
+    },
+    {
+     "path": "data/study/deghostingiqa/ProfJeonEigth/6.png",
+     "sha256": "1a09453bc1d2281473c7c4d1100f3b646bbe41f52a2d662437f4144baa048867",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/ProfJeonEigth/ProfJoen_1_0125.JPG",
+     "source_sha256": "b008965d7b3d2dc58eae8e306196936c156a7f916b7360610e1cdc8c0cbcc0fc",
+     "label": "ProfJoen_1_0125.JPG",
+     "mean_luma": 0.917185
+    }
+   ],
+   "extras": {
+    "row": 11,
+    "file_order_is_luma_order": false,
+    "fused_size": {
+     "width": 1024,
+     "height": 681
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Hu13.jpg",
+      "sha256": "a02eee1967a7854a02b0ef685a36031ffdf320fb39936e2865135625c492fa26",
+      "mos": 0.5218669891383543
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Lee14.jpg",
+      "sha256": "fa2d97a9cc120e98f50aea05be4105fb633ab5dd26807cef1e3a3ab5cc4959c0",
+      "mos": -0.7494655950770047
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Li14.jpg",
+      "sha256": "7e9f58e1764f3fca7d600f317dcca84f08739604c5b4510fded81e8b48d9f16c",
+      "mos": 1.1110920242318965
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Pece10.jpg",
+      "sha256": "3ee693db5c9f78173086f2b474834a1ea7a4a7c8448239fa9dfb9f657ca0cb37",
+      "mos": -0.09804411165276807
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Photomatix.jpg",
+      "sha256": "cbd9881e9d75684b33d84c54f44a1dfa1b70ee8140f3ac98d6feeaf49d28358e",
+      "mos": 0.12424612380898349
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Qin15.jpg",
+      "sha256": "298822ad69060093ff9b4571b4a6a87871e51a412d5e707da8a00f48a2f3f98f",
+      "mos": -0.2982781148376526
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Sen12.jpg",
+      "sha256": "df3a51ae64eccf6d94a26d314e1e4be1e6d58b18ec9acda1240af2ba92434a94",
+      "mos": -0.1187035785890057
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_Shutao12.jpg",
+      "sha256": "9d570d00c96117596b6079523878e311b9fe8a6e58ba96948950a2ff098d4781",
+      "mos": -1.5450786818453226
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/ProfJeonEigth_SPDMEF.jpg",
+      "sha256": "fb24447924fcb7012a4f3108cfbf4ec746555d0a4942587cf6fd301bdabe05dc",
+      "mos": 1.0523649448225205
+     }
+    },
+    "resized_from": [
+     1424,
+     2144
+    ]
+   }
+  },
+  {
+   "id": "Puppets",
+   "width": 812,
+   "height": 1024,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Puppets/0.png",
+     "sha256": "261b79155794b59db23a99474423a59b0e245931a444dc2976584d14eb4525ff",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Puppets/npGhost_1.tif",
+     "source_sha256": "1885cb6e01e61c74c0157e86cc3cb1636c115416553382d69f64bc160fcaacff",
+     "label": "npGhost_1.tif",
+     "mean_luma": 0.1185
+    },
+    {
+     "path": "data/study/deghostingiqa/Puppets/1.png",
+     "sha256": "0ad150922ca501dc9f5fcbecb0b52da2b1211d0856e6b92404a229f41b92c16e",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Puppets/npGhost_2.tif",
+     "source_sha256": "8afed5ea22ed618b616201abe5d326a5eb5c099401f7d846b4557bc90d0cc355",
+     "label": "npGhost_2.tif",
+     "mean_luma": 0.186859
+    },
+    {
+     "path": "data/study/deghostingiqa/Puppets/2.png",
+     "sha256": "eade8be4c75a58a3f4339b8843f7a2f61560416e904b6a3559d42a62759ccd40",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Puppets/npGhost_3.tif",
+     "source_sha256": "ec39b23d5f7870469396a7762cc0aaedf11b28b99114f2be2788144b72cb1373",
+     "label": "npGhost_3.tif",
+     "mean_luma": 0.272121
+    },
+    {
+     "path": "data/study/deghostingiqa/Puppets/3.png",
+     "sha256": "1944f65a427de84382a89fcced81268c98a476c966ae036ae49f95efcdfd2ac7",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Puppets/npGhost_4.tif",
+     "source_sha256": "d8657a1aa6b1f7218318d2da91cfa07b4feffc72158993c40625d7236678866a",
+     "label": "npGhost_4.tif",
+     "mean_luma": 0.40601
+    },
+    {
+     "path": "data/study/deghostingiqa/Puppets/4.png",
+     "sha256": "482d546a361cc2dcbf80923933e89fe18ba386edb8d7e7f8fb5abe6c4a98ff34",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Puppets/npGhost_5.tif",
+     "source_sha256": "0b4c9523b95a7ac80451d458e86642222927471a3f760f7eefa5b3acfed186ea",
+     "label": "npGhost_5.tif",
+     "mean_luma": 0.533829
+    }
+   ],
+   "extras": {
+    "row": 12,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 812,
+     "height": 1024
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Hu13.jpg",
+      "sha256": "ae73eb08684cdc26a8648cf6a9dbd9493659dfe58f26204ddfb820e570f93c4e",
+      "mos": 0.4047979650767781
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Lee14.jpg",
+      "sha256": "1bc604df20d7fd0eeba9e10a55d71706a7213649d921b1c80e586dbb7ee6c943",
+      "mos": 0.13094397677529526
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Li14.jpg",
+      "sha256": "45956964372129ccd6f30faaceb31591f82c746de8e60d979bf50beae7d207af",
+      "mos": 0.531782906896455
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Pece10.jpg",
+      "sha256": "9a74bb454ac2c0c62ed1678458611d281b8861bd83fc268369b108f0c6374517",
+      "mos": 0.09642982609948329
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Photomatix.jpg",
+      "sha256": "e3ad8656d12c19e794b47729f06fd5fd11ded4b7970474a017e004bf65c5c712",
+      "mos": -0.9900067727359888
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Qin15.jpg",
+      "sha256": "0c17e2dc6ca603d851b694666469e43e4da0b9156c32f29b7e76ac02407495c1",
+      "mos": -0.09105367127798918
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Sen12.jpg",
+      "sha256": "3108bdab6c09fa85a624cbc257e6864398603f3cd12b91f9ae9f4188b1563f60",
+      "mos": 0.5958414160885979
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_Shutao12.jpg",
+      "sha256": "de05508053030d6acc734d2be9b1e9240744e3e26a09342afd6da04d101d1744",
+      "mos": -1.3428621726259093
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Puppets_SPDMEF.jpg",
+      "sha256": "73eb9fd42c4952b80f5f8d92ff8ead51663e33ba1bd0e85ba80efbd307d9a408",
+      "mos": 0.6641265257032782
+     }
+    },
+    "ev_txt": [
+     "60,30,14,8,4",
+     "-2,-1,0,1,2"
+    ],
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Readingman",
+   "width": 1024,
+   "height": 768,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Readingman/0.png",
+     "sha256": "02260783544af59f4fc43c3bde0f525379284f98fc4f3555ccf2cf866217ff09",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Readingman/2.JPG",
+     "source_sha256": "410a6398a5b95a4cf85bca7a3582abe0a45978f07cc61f32710b5760a1f34c97",
+     "label": "2.JPG",
+     "mean_luma": 0.170326
+    },
+    {
+     "path": "data/study/deghostingiqa/Readingman/1.png",
+     "sha256": "9dce3f472999f45edfbd8d65100a8d71aaedcfa47e45234359a2d771380c80a6",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Readingman/5.JPG",
+     "source_sha256": "fc62a4e9b7454fb0004bde7d736b5fbf55541665e54b69beae8c673dae0cea8e",
+     "label": "5.JPG",
+     "mean_luma": 0.515505
+    },
+    {
+     "path": "data/study/deghostingiqa/Readingman/2.png",
+     "sha256": "1356ea958f1d1a1b497d08006e0ffa3834cca1e63663635f87e0aba6f8f0e882",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Readingman/6.JPG",
+     "source_sha256": "eac50ae45a0fb99b56f8951c4cdc1fecd1f20418bf612fde8b1dd84002d92a78",
+     "label": "6.JPG",
+     "mean_luma": 0.896683
+    }
+   ],
+   "extras": {
+    "row": 13,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 768
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Hu13.jpg",
+      "sha256": "d3be53000e7182d505a89c2c6270e6f6e64e99915ec1837857bc2ed4a02f4e1c",
+      "mos": 0.7452539462947187
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Lee14.jpg",
+      "sha256": "f2dcbb0093bc5289a2e3e7f77b60e547515bd7c884b3d13786ccc45103fe5327",
+      "mos": -0.9634094717847379
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Li14.jpg",
+      "sha256": "0dd7af050c55bf7bad8d46a7cd19c83a1764ec726e404bf41bb4ae5229edb81a",
+      "mos": 0.40602563674877745
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Pece10.jpg",
+      "sha256": "2fa903166ab0c2774c41dbd6d6591f873802fe28a9d5895effa0e6d3bf55a9a9",
+      "mos": -0.09050075405979646
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Photomatix.jpg",
+      "sha256": "ffc2533eb2be36425f26d4233dae8e85f01b9ce7e19c8f8a026c1bc8a59c7097",
+      "mos": 0.31775271969896113
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Qin15.jpg",
+      "sha256": "d1fc3e394d657e0b218991a041107a85fa000787c371e64606fe9978b083090b",
+      "mos": -0.045311099806426065
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Sen12.jpg",
+      "sha256": "c25fb42d85baf586649d426913f4e4ece6a52c6b44aac57fdbd780f607438190",
+      "mos": 0.2910856717674352
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_Shutao12.jpg",
+      "sha256": "e97c2428ec1ff3372705370d0d53a62a01103523b793f8c0185809b7ac6ee681",
+      "mos": -1.7954021294847111
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Readingman_SPDMEF.jpg",
+      "sha256": "55a38d274455652d24380c454d856f81757990837a051ba2dea01ac10922f4fd",
+      "mos": 1.13450548062578
+     }
+    },
+    "resized_from": [
+     2448,
+     3264
+    ]
+   }
+  },
+  {
+   "id": "Russ1",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Russ1/0.png",
+     "sha256": "6025377745b6983b8fb550679b1594f4858992f7875e2dfa439e7c214e96ced2",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Russ1/1.png",
+     "source_sha256": "4d9c4e6e86abc730189cff1748b371f578f8f36554f9059d6441e7949b7c62c4",
+     "label": "1.png",
+     "mean_luma": 0.175704
+    },
+    {
+     "path": "data/study/deghostingiqa/Russ1/1.png",
+     "sha256": "b56aa8a92aa431f0420c8e7e152278e247ef64f2e76e10b94e13fb87da03359d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Russ1/2.png",
+     "source_sha256": "2477842adedc6313db41ed09a10e155234dea3fe4e9570a829674ac8b71a911a",
+     "label": "2.png",
+     "mean_luma": 0.450604
+    },
+    {
+     "path": "data/study/deghostingiqa/Russ1/2.png",
+     "sha256": "34a9797c42db4397252eed167fa3887e9183ad0494a62a913405546fcc4d2620",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Russ1/3.png",
+     "source_sha256": "cf127716809c352cf0fa7de43266714d47c3afa1c333e48f6526b88668ad5376",
+     "label": "3.png",
+     "mean_luma": 0.757158
+    }
+   ],
+   "extras": {
+    "row": 14,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Hu13.jpg",
+      "sha256": "8c7cdd5decaf464fe3a164924cd47888a9ba4f4bf8f2815a01ae3ee6e1d70937",
+      "mos": 0.023898761143338727
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Lee14.jpg",
+      "sha256": "cd85b9afedb510ebcd0e7d99b1f12f26c916f7886032ea96382a8897693abc4d",
+      "mos": -0.19504721100616537
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Li14.jpg",
+      "sha256": "c489331cd7af719cd9cbf38df78ad437716245498667c20971213f959b379811",
+      "mos": 0.4347138530890184
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Pece10.jpg",
+      "sha256": "7c51c2e24eb8fe18ad95a528daf1106141c28e5017acc7edbb0509c419763eb0",
+      "mos": 0.5101579279884992
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Photomatix.jpg",
+      "sha256": "18f1c89dcb63544da030c662c573a326026a39cc03d5bcae1595a0c32feca22c",
+      "mos": -0.1868318022295335
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Qin15.jpg",
+      "sha256": "29e67a78b1c7da70b8f9b2849506da762f395d9eafc3edcf79f4c00a2af1598a",
+      "mos": -0.21724816643818146
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Sen12.jpg",
+      "sha256": "3096caac794ae47c0deb424d89223ac54ff4479ac18217f0985f6c170210dc44",
+      "mos": 0.3160102745000127
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_Shotao12.jpg",
+      "sha256": "44b79afe6fc5332eb8ed16fccdd83bb29e97616cc266c9fef581c0a5777a8a7b",
+      "mos": -1.4412607261123225
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Russ1_SPDMEF.jpg",
+      "sha256": "978adb32599e064d6a72259a7610d343954a48afedf8e4e775f3569b46f25b47",
+      "mos": 0.7556070890653342
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "SculptureGarden",
+   "width": 1024,
+   "height": 754,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/SculptureGarden/0.png",
+     "sha256": "9d07dd7a0cb2f9477a30e6864c9b3d9b8450dc33194aacef4cee4df12cc8edf6",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/SculptureGarden/1.tif",
+     "source_sha256": "ff295c1d234df48a9d574d2d467dc962566b01291a38002a5d6338e008d44e02",
+     "label": "1.tif",
+     "mean_luma": 0.175204
+    },
+    {
+     "path": "data/study/deghostingiqa/SculptureGarden/1.png",
+     "sha256": "98fc64e80326479f419512a4760da829bef8f75968815d85637bf21657125398",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/SculptureGarden/2.tif",
+     "source_sha256": "2db3e4f79244684bce7305f56e14f5db96c3f9ff8e6d1bdb0d642187ac1079db",
+     "label": "2.tif",
+     "mean_luma": 0.252106
+    },
+    {
+     "path": "data/study/deghostingiqa/SculptureGarden/2.png",
+     "sha256": "72d2f9d80f047bd94db7fcb5404ee2122f0b54d28301970070f0c925c9975e45",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/SculptureGarden/3.tif",
+     "source_sha256": "3ee5789a3e3e30fb730dc93af17f5016997b738960d48c5d0aaa3f37ba71a7d8",
+     "label": "3.tif",
+     "mean_luma": 0.331707
+    },
+    {
+     "path": "data/study/deghostingiqa/SculptureGarden/3.png",
+     "sha256": "e72647beaafb0807d88c4b7f5baebeacac3465fde1daace2dc30475af1684075",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/SculptureGarden/4.tif",
+     "source_sha256": "59b00d250cd04c516513a133cf564a89be5e0f1bdaf950c9b76b743dda24ec8d",
+     "label": "4.tif",
+     "mean_luma": 0.419588
+    },
+    {
+     "path": "data/study/deghostingiqa/SculptureGarden/4.png",
+     "sha256": "31086f0fc83377a240dc35a2ca730609720ff4bc308c4019e797c50686c38db8",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/SculptureGarden/5.tif",
+     "source_sha256": "9f6b2174025cecde1d693c15a83033bfec0b5934614109409e13efa6f61cce38",
+     "label": "5.tif",
+     "mean_luma": 0.515997
+    }
+   ],
+   "extras": {
+    "row": 15,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 754
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Hu13.jpg",
+      "sha256": "138d0fb26165361e57ab7ec9e4ecac7b827c953ea75371ebb065766a0e108e10",
+      "mos": 0.5231406060357563
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Lee14.jpg",
+      "sha256": "9da14731f77763e84ca5e3b571f273f343f94ebd4bf7987f4fbb5496fb5a1030",
+      "mos": 0.01870730305879309
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Li14.jpg",
+      "sha256": "5c2bc7f5b28b6fbce6113b106ad5f0e03ef3153c3c6fdea71cdeaadab218f0e6",
+      "mos": 0.637075085463581
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Pece10.jpg",
+      "sha256": "8d00d8a92d7baa00ca45aa689dc08dc63516b1ddc1982cdd27ece0ed12a207e4",
+      "mos": -0.40043509734296057
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Photomatix.jpg",
+      "sha256": "d695f718da91676da03ec81f571a46dc5886e9a1cdd977c9650c2110a57cb34f",
+      "mos": -0.6422059093096241
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Qin15.jpg",
+      "sha256": "7ba18e3d73ab746d2572260bb2a35bdfa1001526d0c9f79641f1a5a7a177081b",
+      "mos": 0.07411317846178922
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Sen12.jpg",
+      "sha256": "48b34ead456f7231f79384c5d03c527785c07875fca0fee1ad054c808df42435",
+      "mos": 0.42473293980757054
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_Shutao12.jpg",
+      "sha256": "24642f6e2ffb88218b63963ce1b46aa818f221b95d68c004f9a0a0faceaa6dc3",
+      "mos": -1.3458107093150986
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/SculptureGarden_SPDMEF.jpg",
+      "sha256": "0acda054339c2b6e822aee4355467de647ede65655dae930d668300d8d18739b",
+      "mos": 0.7106826031401936
+     }
+    },
+    "ev_txt": [
+     "320,160,80,40,20",
+     "-2,-1,0,1,2"
+    ],
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Square",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Square/0.png",
+     "sha256": "df1bc4f7cf4cfebadbbef6394a1dae8f545fb25a358060a056150e1ffc4e7932",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Square/1.png",
+     "source_sha256": "30cdc86415f3369e2c529dc332eb2756495ccad2474631f450c32c6483a1969d",
+     "label": "1.png",
+     "mean_luma": 0.171483
+    },
+    {
+     "path": "data/study/deghostingiqa/Square/1.png",
+     "sha256": "f07394b1d67946a5c92380f0ef348dff57b0bd53afe7c9ad947c5b6cd2e291a8",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Square/2.png",
+     "source_sha256": "3418a5ad6401faee708d37743ccb8aadcd98d516bc1dd0c50296df85c8500a5a",
+     "label": "2.png",
+     "mean_luma": 0.423918
+    },
+    {
+     "path": "data/study/deghostingiqa/Square/2.png",
+     "sha256": "b845ceee847162d5fa2241195a543d4e68e8f445ca2da69a666e5ef7af397ecd",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Square/3.png",
+     "source_sha256": "64a7a25da8c328f7396b17d3d8dd6271f54774655663168390db260bb845f609",
+     "label": "3.png",
+     "mean_luma": 0.716319
+    }
+   ],
+   "extras": {
+    "row": 16,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Hu13.jpg",
+      "sha256": "ed2157233800ddf535cc2431da271b038040e34cb3dc2134e2163c4030d40518",
+      "mos": 0.4444095473643175
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Lee14.jpg",
+      "sha256": "e64eccdab688173242f8a281429e39ad9cffd67b64f8447786a0a0e706d31db0",
+      "mos": 0.0435455953016099
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Li14.jpg",
+      "sha256": "a622ad3a5e2becbe6d5fed474e1fb5d2a10add60d544c86b1b64641dd78779ed",
+      "mos": 0.3417902323538454
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Pece10.jpg",
+      "sha256": "454c9679eaf9c21dad944122b4149ead158c491bc57a318a3d9872e63dbc114f",
+      "mos": -0.5432852994450449
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Photomatix.jpg",
+      "sha256": "77cd1be2dca534b4c0d59de179b43b6fd270cadf096a17b65827f1502a6026a4",
+      "mos": 0.09880025175307477
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Qin15.jpg",
+      "sha256": "eb684a0aeadf9c28629d77d95dab408d4a188cb8a08c902472d82a05c310cda4",
+      "mos": -0.41870984129506533
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Sen12.jpg",
+      "sha256": "efd7873431819a85fc136d157c0faa9b0d284aba08122def68f040de2fd6dab1",
+      "mos": 0.6789753160756535
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_Shutao12.jpg",
+      "sha256": "bbb4a541dbff9576a93fa2b3749d50882a2a87b08f35f677a60368ccac69c253",
+      "mos": -1.6191918603071118
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Square_SPDMEF.jpg",
+      "sha256": "edeaf5089a3e35531c66ec65a474055eb01dd21aaee61e8ae82b4f3b940403f5",
+      "mos": 0.9736660581987215
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Tate3",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Tate3/0.png",
+     "sha256": "f36855ddb9aa0cf52e36acba21ca79827b4cd35ec77c48b3f1dc5257c19d5289",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Tate3/tate3_-2.jpg",
+     "source_sha256": "7220a63ab028d82bbbce69c0fa4533916b6ed17a078b3bf4b29263788d4f4fa0",
+     "label": "tate3_-2.jpg",
+     "mean_luma": 0.200567
+    },
+    {
+     "path": "data/study/deghostingiqa/Tate3/1.png",
+     "sha256": "f3675cc75ea189b88e290bdfc5c60f087511f76918fbda7360fd3ad298b9e80a",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Tate3/tate3_0.jpg",
+     "source_sha256": "4b03627bb06afb49edaac13967762a4c62d57f26d282dabfeda56a2bfe4f0411",
+     "label": "tate3_0.jpg",
+     "mean_luma": 0.46913
+    },
+    {
+     "path": "data/study/deghostingiqa/Tate3/2.png",
+     "sha256": "8648e4128c4d65053fd7445f3a13f669ff8167b32e7d121008a528ed0663209d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Tate3/tate3_+2.jpg",
+     "source_sha256": "40c377f9a5191e6730d043517ae6fe6291a209db3f225a6888b9ae701aa8deea",
+     "label": "tate3_+2.jpg",
+     "mean_luma": 0.700421
+    }
+   ],
+   "extras": {
+    "row": 17,
+    "file_order_is_luma_order": false,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Hu13.jpg",
+      "sha256": "f4da667549ea1ad1d168b8c9360731004e429463a2c1b9f3c952ca2256c3af4e",
+      "mos": -0.26809919451919506
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Lee14.jpg",
+      "sha256": "22af7ab825cd5694bc956c75e5499d6590021f93fc7c3d0c208d7376c4b480a0",
+      "mos": -0.02746782751945831
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Li14.jpg",
+      "sha256": "0b55ca6f2769e8c4a240810d3c57466dc4310825053149542b4b9817e6648ed2",
+      "mos": 0.30524541035546227
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Pece10.jpg",
+      "sha256": "055b60b2a707437f524948f2542ae81525edb749b3378145a46464ca015eaa0d",
+      "mos": 0.015794293115456784
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Photomatix.jpg",
+      "sha256": "596cbda5149272f9979a671d2e2a9eaf7b2c7b1aa82911fc9318b0e203604e60",
+      "mos": 0.4282976448988457
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Qin15.jpg",
+      "sha256": "c883fc10a39d34925bbf86d6fc0b5730ea0183c73fa73f5917bd20d820beba4c",
+      "mos": -1.0754823720481468
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Sen12.jpg",
+      "sha256": "5a6ed0718f6534c583cd5bd31aa2b6a148ab5d43c52a872c701ff5d811d9175f",
+      "mos": 0.5235396873570275
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_Shutao12.jpg",
+      "sha256": "d9718fc003ec5fd466e07c97231bb1a53dd6d09afeeb7dd64195a37fe9951691",
+      "mos": -1.0517283340599572
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Tate3_SPDMEF.jpg",
+      "sha256": "45c65bf5c3445023b8fd3f93f0aae230f2321deda70d86f617be3c1b88d6de77",
+      "mos": 1.1499006924199655
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "Wroclav",
+   "width": 1024,
+   "height": 683,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/Wroclav/0.png",
+     "sha256": "8b07968d5dc88474588c6ea1fb79fdc17f6625f385186dd7189ec88147db90ab",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Wroclav/1.png",
+     "source_sha256": "332881c98c091c462b02c3dac5e10afaed6083bda05afeda88d66afcbf30887c",
+     "label": "1.png",
+     "mean_luma": 0.31391
+    },
+    {
+     "path": "data/study/deghostingiqa/Wroclav/1.png",
+     "sha256": "7eeb4919facefe0071b7e3037d86187e78bed4f52858cefa42b81e2fdb066388",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Wroclav/2.png",
+     "source_sha256": "09ce80c6da160e26a80691c73cec6ce2ce4c2edc3699de649b1e00d469a3c791",
+     "label": "2.png",
+     "mean_luma": 0.50333
+    },
+    {
+     "path": "data/study/deghostingiqa/Wroclav/2.png",
+     "sha256": "4532efe67f439e51fe6350eff0e2ed4d8f006356e9529e55cb197646bdd5a6c1",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/Wroclav/3.png",
+     "source_sha256": "41fa6118e63319b48de952d3f96ccd68d410f2c71cb0f42e8bd2fa7e0fa9d89a",
+     "label": "3.png",
+     "mean_luma": 0.736498
+    }
+   ],
+   "extras": {
+    "row": 18,
+    "file_order_is_luma_order": true,
+    "fused_size": {
+     "width": 1024,
+     "height": 683
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Hu13.jpg",
+      "sha256": "79bd69dce5d1c1868fb9ec76ab2f0960a69bcb55aec0a20838e2f6bf8a9cc936",
+      "mos": 0.6491582059931594
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Lee14.jpg",
+      "sha256": "6e1dc8d52df6337f225924913b70911cb84148964a368dbb3b5401e6056237d4",
+      "mos": -0.3645038268012729
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Li14.jpg",
+      "sha256": "2ee1c63fb7fa8cb311beed01eddfa0835132a6a55788af4a702121d57cb8a60f",
+      "mos": 0.7714495489793081
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Pece10.jpg",
+      "sha256": "10a85e73a08000ecf4b0693998b7551771b37df75593a0712640c20f6086fd0b",
+      "mos": -0.19745791486253822,
+      "corrupt": true
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Photomatix.jpg",
+      "sha256": "e6bee0955f4ac7d1ae93d316457cb3c13938f90a7f9ff6928c1e378f90db9c5d",
+      "mos": -0.02526518432688365
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Qin15.jpg",
+      "sha256": "0099351e3d90edefde1abbab01183c219483a4cb679d96e84f8cf60f67a69204",
+      "mos": 0.11307306560138963
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Sen12.jpg",
+      "sha256": "6a1c2e68ac80f7e2ebcf274f7225b3eafabb19dc8b1fbf1591bb372f427d4b57",
+      "mos": -0.06189583958136745
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_Shutao12.jpg",
+      "sha256": "d38989308c996559fac6d615accb9a04e05927c0b6015af765ad5903093883fe",
+      "mos": -1.501026114550923
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/Wroclav_SPDMEF.jpg",
+      "sha256": "e2fbec906ebc0b309bd52d95a1396c0a26578fe166583eb9c2de01632153a385",
+      "mos": 0.6164680595491284
+     }
+    },
+    "resized_from": null
+   }
+  },
+  {
+   "id": "YWFusionopolis",
+   "width": 1024,
+   "height": 681,
+   "exposures": [
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/0.png",
+     "sha256": "3adcd86bab2f03c1fd004442d032a12c97ea14fb04fd1a3ad0d57d4e97aea0cf",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_2500.JPG",
+     "source_sha256": "7c4b7e66ba1ca0feed2687eac7be2be6c7be2b743b56ac6d6c27cd03aeb3de24",
+     "label": "DSC_1_2500.JPG",
+     "mean_luma": 0.19244
+    },
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/1.png",
+     "sha256": "dc6ec4a22efbc4750ca62a92844783aaec3b79e0daa4b151a44a819ebe10b839",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_1250.JPG",
+     "source_sha256": "20775d1577096808ea98c8e3c9a1421d1d98d64bda7f762e7fb4da259dcf2f90",
+     "label": "DSC_1_1250.JPG",
+     "mean_luma": 0.321396
+    },
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/2.png",
+     "sha256": "c2d8064828753e4fcd52fff5ceb53a4956e627cd4a4b599180285ea047cb7b5d",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_640.JPG",
+     "source_sha256": "2d4c407f6781f38ec08279172d7cefa2ca7c07cf0f07e3c857fa2f564cd21428",
+     "label": "DSC_1_640.JPG",
+     "mean_luma": 0.460259
+    },
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/3.png",
+     "sha256": "03e69a6743f0d3e45a83b3e2657fc2314d2df8ab6ea58bf63f7cd63e5da74005",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_320.JPG",
+     "source_sha256": "a13c8658f858ca2926229b02b3c763da94b9cc54455f8c6784946daa114d9812",
+     "label": "DSC_1_320.JPG",
+     "mean_luma": 0.624558
+    },
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/4.png",
+     "sha256": "62ed7eb3736de33dd2bcecb0956d15fe3c5a736ef7b483909ccc283d775ce70c",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_160.JPG",
+     "source_sha256": "373911a24bba7c0dedf227416c9329578f7163c25fb4c01580a03930b7af266a",
+     "label": "DSC_1_160.JPG",
+     "mean_luma": 0.767285
+    },
+    {
+     "path": "data/study/deghostingiqa/YWFusionopolis/5.png",
+     "sha256": "a506e6aceacefc2b4ab501511109dab9daa09860c27dc6785e354a6453339de7",
+     "source_path": "data/DeghostingIQA/DeghositngIQASet/Multi-exposure image sequences/YWFusionopolis/DSC_1_80.JPG",
+     "source_sha256": "61c470e3e19b18304afb58356ea92dd4ebe7caff55380ba3699973306fe46f23",
+     "label": "DSC_1_80.JPG",
+     "mean_luma": 0.870465
+    }
+   ],
+   "extras": {
+    "row": 19,
+    "file_order_is_luma_order": false,
+    "fused_size": {
+     "width": 1024,
+     "height": 681
+    },
+    "fused": {
+     "Hu13": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Hu13.jpg",
+      "sha256": "fd714a904b04cbf73da13d1928cd71e13c6580968c1abbcc6d6a79863d9d8194",
+      "mos": 0.8107880750797022
+     },
+     "Lee14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Lee14.jpg",
+      "sha256": "d6c9e8cc6558a8e24bc76ad36c4ab86f7f2cff8cfee1f65d56b1095b42e67f42",
+      "mos": -0.5098895377071803
+     },
+     "Li14": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Li14.jpg",
+      "sha256": "e5e04d5335ee66ebaf3f72424340cff295ddaf083b40917ef1a9559d74399a2e",
+      "mos": 0.8506302137784911
+     },
+     "Pece10": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Pece10.jpg",
+      "sha256": "c412a2f77454ce6327e2408e6d35fffcd8aaa8fa1548d075fafc811874c52188",
+      "mos": -1.3274669608317236
+     },
+     "Photomatix": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Photomatix.jpg",
+      "sha256": "45703dbf3b5a657d43fa0ec55153209bf78bb5d4398b5bca8b20d0ec1e86f99c",
+      "mos": -0.0898641432972334
+     },
+     "Qin15": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Qin15.jpg",
+      "sha256": "353511dd59f5a215babbc2865b26cdc5d1fb436c4c7ca24a06de705e45274410",
+      "mos": 0.6853498063445725
+     },
+     "Sen12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Sen12.jpg",
+      "sha256": "b2411082f3fb59cb60623870337ae1b335398f0d12f6e92927fb56979524abcc",
+      "mos": -0.26760730691178103
+     },
+     "Shutao12": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_Shutao12.jpg",
+      "sha256": "0b287e469518ae33214a4ced562aa8d1b8f49e3dfabe829bc90727e137aa0283",
+      "mos": -1.4620662274113225
+     },
+     "SPDMEF": {
+      "path": "data/DeghostingIQA/DeghositngIQASet/Deghosting images/YWFusionopolis_SPDMEF.jpg",
+      "sha256": "929609c8ebc9803d0f9939b05aef799a8d7a235ba3f78e177defd425393226ea",
+      "mos": 1.310126080956476
+     }
+    },
+    "resized_from": [
+     712,
+     1072
+    ]
+   }
+  }
+ ]
+}

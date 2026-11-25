@@ -1,0 +1,6 @@
+# CO7: Mertens cue, exponent and pyramid-depth ablations (PLAN.md P8).
+[study]
+kind = "ablation"
+name = "ablation"
+scenes_file = "manifests/ablation_scenes.json"
+required_scenes = 30

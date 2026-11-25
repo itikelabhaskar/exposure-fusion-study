@@ -1,0 +1,21 @@
+# Extension (not a proposal outcome): camera shake on scenes with moving objects.
+# All 20 DeghostingIQA sequences; every exposure except the fixed one (the SPD-MEF
+# reference by the authors' rule) is moved by a seeded shift or rotation, as in CO5.
+# Arms: raw (fuse as is), ecc, sift (register to the fixed exposure, then fuse).
+# Scored with MEF-SSIMd against the unshaken inputs, both cropped by a 24 px margin.
+# Design fixed before any result: docs/analysis/shake.md.
+[study]
+kind = "shake"
+name = "shake"
+manifest = "deghostingiqa_study"
+required_scenes = 20
+margin_px = 24
+methods = ["mertens", "spd_robust"]
+
+[perturbation]
+translations = [1.0, 2.0, 4.0]   # px, one seeded direction per moved exposure
+rotations = [0.5]                # degrees, about the image centre
+seeds = [1701]
+
+[params.mertens]
+[params.spd_robust]

@@ -1,4 +1,4 @@
-"""Shared provenance for the M4 metric-validation scripts (PLAN.md M5 field list)."""
+"""Shared provenance for the M4 metric-validation scripts (PROTOCOL.md M5 field list)."""
 
 import datetime as dt
 import hashlib
@@ -19,7 +19,7 @@ def git(*args: str) -> str:
 
 
 def provenance(runtime, manifest_name: str, extra: dict) -> dict:
-    manifest = ROOT / "manifests" / f"{manifest_name}.json"
+    manifest = ROOT / "Evaluation/manifests" / f"{manifest_name}.json"
     packages = ["numpy", "opencv-python-headless", "scipy", "pandas", "scikit-image"]
     return {
         "created": dt.datetime.now().isoformat(timespec="seconds"),

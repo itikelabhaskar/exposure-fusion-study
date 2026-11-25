@@ -1,0 +1,13 @@
+# CO3: Mertens vs SPD-MEF on all 100 MEFB pairs (PLAN.md P4, decisions D4-D9).
+# Native resolution; each fused image is scored against its own pair's original files.
+[study]
+kind = "static"
+name = "static"
+manifest = "mefb"
+required_scenes = 100
+methods = ["mertens", "spd_baseline", "spd_robust"]
+
+# Empty tables keep the implementation defaults, which follow the authors' code.
+[params.mertens]
+[params.spd_baseline]
+[params.spd_robust]
