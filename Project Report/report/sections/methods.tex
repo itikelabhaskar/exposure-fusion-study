@@ -1,0 +1,82 @@
+\section{Introduction}
+
+A single photograph cannot hold detail in both the brightest and the darkest parts of a
+high-contrast scene. Multi-exposure image fusion (MEF) combines a bracket of differently
+exposed photographs into one display-ready image, without recovering scene radiance or
+tone mapping. Most MEF methods are designed and benchmarked on aligned, static brackets;
+real brackets are rarely perfectly aligned and often contain moving objects.
+
+This project compares two classical MEF methods that make their decisions at different
+scales: the per-pixel, multi-resolution \emph{exposure fusion} of Mertens et
+al.~\cite{mertens2007,mertens2009}, and the patch-based \emph{structural patch
+decomposition} (SPD-MEF) of Ma et al.~\cite{ma2017}. Following the proposal, robustness is
+an explicit experimental variable: performance is measured as capture conditions become
+harder, from aligned static scenes, to controlled residual misalignment, to genuine object
+motion. The project does not propose a new fusion algorithm and does not recover HDR
+radiance; its contribution is a controlled, reproducible comparison.
+
+\section{Methods}
+
+\subsection{Mertens exposure fusion}
+For exposure $k$ of a bracket, three quality measures are computed per pixel: contrast
+$C_k$ (absolute response of a $3\times3$ Laplacian on the greyscale image), saturation
+$S_k$ (standard deviation across the RGB channels) and well-exposedness $E_k$ (a Gaussian
+of width $\sigma=0.2$ around mid-grey, multiplied across channels). They combine into
+$W_k = C_k^{\alpha} S_k^{\beta} E_k^{\gamma}$ (default exponents 1), normalised so the
+weights sum to one at every pixel. Blending the images directly with these weights leaves
+seams, so the paper blends band by band: the Laplacian pyramid of each image is weighted by
+the Gaussian pyramid of its weight map, and the summed pyramid is collapsed. Our
+implementation is written from scratch; where the paper is silent (border handling,
+pyramid depth, greyscale coefficients, the $10^{-12}$ guard in the normalisation) it
+follows the authors' released code, as audited in round~1 (\texttt{Evaluation/m2/NOTES.md}).
+
+\subsection{SPD-MEF}
+SPD-MEF decomposes each $N\times N$ RGB patch ($N=21$, stride 2) into a mean intensity
+$l$, a signal strength $c$ (the norm of the mean-removed patch) and a unit-norm structure
+$s$. The fused patch takes the largest strength across exposures, a structure that is the
+strength-weighted ($p=4$) average of the exposures' structures, and a mean weighted by
+how well exposed each patch is, globally and locally ($\sigma_g=0.2$, $\sigma_l=0.5$);
+overlapping patches are averaged. The \emph{robust} variant adds a reference exposure and
+a structural consistency test: patches whose structure disagrees with the reference
+(threshold $T_s=0.8$) or whose intensity disagrees with the reference after an intensity
+mapping ($T_m=0.1$) are replaced by a latent patch made by histogram-matching the
+reference, which suppresses ghosts. The authors release only the robust function; the
+static \emph{baseline} is that same code with replacement disabled. Our port is a
+vectorised Python implementation that follows the authors' code wherever it departs from
+the paper (\texttt{Evaluation/m3/NOTES.md}).
+
+\subsection{What is compared, and how}
+\textbf{Metrics.} MEF-SSIM~\cite{ma2015} scores static fusion against its input bracket;
+MEF-SSIMd~\cite{fang2020} scores dynamic scenes, judging static and moving regions
+separately and trying every exposure as reference. Both are the official MATLAB code, run
+unchanged (we reproduce all 2{,}100 of MEFB's stored MEF-SSIM values to $5\times10^{-6}$,
+and Fang et al.'s per-scene MOS correlations on 18 of 20 scenes). PSNR and SSIM are used
+only against a genuine reference image (SICE). Laplacian variance, local contrast and the
+share of near-black and near-white pixels are reported as \emph{diagnostics}, never to rank
+methods.
+
+\textbf{Protocol.} Every production study's definition (scenes, perturbations, crops,
+grids, statistics) was committed before its results (\texttt{PROTOCOL.md}, decisions D1--D10);
+the one exception, an unscored one-scene implementation check of the misalignment harness,
+ran before its definition commit and is disclosed in Section~\ref{sec:deviations}.
+The pixels a metric scores are exactly the pixels a method fused. Resolution follows each
+dataset's convention: MEFB at native size (at most 1{,}200~px), DeghostingIQA at the
+database's own fused size, SICE capped at a 1{,}024~px long side. For each contrast we
+report per-scene paired differences: mean, a bootstrap 95\% confidence interval (10{,}000
+resamples, seed 0), a two-sided Wilcoxon signed-rank test, and win/tie/loss counts (a tie is
+$|\Delta| < 10^{-4}$), with valid and expected units. P-values are descriptive and not
+corrected for multiple comparisons; effect sizes and intervals are the main evidence.
+
+\section{Data}
+\begin{itemize}
+\item \textbf{MEFB}~\cite{zhang2021}: 100 static two-exposure pairs, the evaluation
+toolkit, and the published outputs of 21 MEF methods (13 classical, 8 learned).
+\item \textbf{SICE}~\cite{cai2018}: multi-exposure sequences with a reference image chosen
+by viewers from the outputs of 13 fusion and HDR methods, including Mertens and SPD-MEF.
+We use 30 sequences with seven or more exposures, selected by a seeded, input-only rule
+before any fusion (seven or more exposures was a candidate filter; it does not establish how
+a scene was captured, and the sample includes both indoor and outdoor scenes).
+\item \textbf{DeghostingIQA}~\cite{fang2020}: 20 dynamic sequences, 9 methods' fused
+images per scene and mean opinion scores (MOS). One of the 180 images is truncated
+upstream and unreadable.
+\end{itemize}

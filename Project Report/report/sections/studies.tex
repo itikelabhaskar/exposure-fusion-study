@@ -1,0 +1,167 @@
+\input{sections/misalignment.tex}
+
+\section{Moving objects (CO6)}
+\label{sec:dynamic}
+
+\textbf{Design.} All 20 DeghostingIQA sequences, at the database's own image size (five
+large scenes were reduced to 1{,}024~px by the database authors with MATLAB's
+\texttt{imresize}; we prepare our inputs with the same call). An input-only check flagged camera motion only if two
+independent registrations (ECC and SIFT) agreed within 1~px and both measured more than
+1.5~px; no scene met that rule. This is limited evidence, not proof of zero camera motion:
+the two estimators disagree by more than 1~px on 10 of the 64 exposure pairs (moving objects
+pull ECC), and smaller global motion would not be flagged. We treat the scenes as aligned,
+as their authors describe them. Robust SPD-MEF chooses its reference exposure by the authors' rule. The database's
+own nine published outputs per scene were scored through exactly the same path, so our
+methods can be placed among them; one of those 180 images is unreadable upstream, leaving 179.
+
+\textbf{The metric path reproduces the earlier validation (M4).} Over the database's own
+outputs, the per-scene Spearman correlation between MEF-SSIMd and the mean opinion scores
+averages \R{dynamic.srcc_mean} (20 scenes; \R{dynamic.srcc_complete} over the
+\R{dynamic.complete_scenes} scenes with all nine images readable), against 0.730 printed in
+Fang et al.'s Table II. Per scene it matches the published values within 0.001 on 18 of 20
+scenes; Wroclav differs because one of its images is unreadable, and Brunswick differs by
+0.05 (0.833 against 0.883) for a reason we could not find, which remains open. MOS exists only for the database's images, so for our outputs ``checked
+against MOS'' means this validation of the metric plus the ranking below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{dynamic/figures/scores.png}\hfill
+\includegraphics[width=0.36\linewidth]{dynamic/figures/ghosting.jpg}
+\caption{Left: MEF-SSIMd per scene for our three methods and the database's nine methods
+(grey). Right: moving-boundary crops (1:1) for Horse, Puppets, Tate3 and YWFusionopolis;
+columns are Mertens, SPD-MEF baseline, SPD-MEF robust and the readable database output
+with the highest MEF-SSIMd, whose method is named on each row.}
+\label{fig:dynamic}
+\end{figure}
+
+\textbf{Robust SPD-MEF is the clear winner on moving scenes} (Figure~\ref{fig:dynamic}):
+\R{dynamic.means.spd_robust.mean} mean MEF-SSIMd against \R{dynamic.means.mertens.mean} for
+Mertens and \R{dynamic.means.spd_baseline.mean} for the baseline, better than Mertens on
+every scene (difference \R{dynamic.contrasts.spd_robust_mertens.mean_diff}, CI
+[\R{dynamic.contrasts.spd_robust_mertens.ci_low},
+\R{dynamic.contrasts.spd_robust_mertens.ci_high}],
+\R{dynamic.contrasts.spd_robust_mertens.wins} of 20 scenes). Its median rank among the
+database's nine methods is \R{dynamic.median_rank.spd_robust} (1 = best); Mertens and the
+baseline rank \R{dynamic.median_rank.mertens} and \R{dynamic.median_rank.spd_baseline}.
+The crops show why: Mertens and the baseline average the moving object across exposures and
+leave semi-transparent copies (ghosts), while the robust variant keeps a single instance taken
+from its reference exposure. That premise was expected; the finding is its size, and that the
+baseline, which shares SPD-MEF's patch representation but not its consistency test, ghosts
+visibly too and scores only \R{dynamic.contrasts.spd_baseline_mertens.mean_diff} above
+Mertens: almost all of the protection comes from the consistency test.
+
+\section{Exposure count and selection (CO4)}
+\label{sec:exposure}
+
+\textbf{Design.} Thirty SICE sequences with seven or more exposures, indoor and outdoor, at a
+1{,}024~px long side. From each scene's five-exposure set $[a,b,c,d,e]$ (darkest to
+brightest) we fuse two $[a,e]$, three $[a,c,e]$ and all five, and at three exposures also a
+closely spaced triple around the middle of the bracket (adjacent in the scene's
+brightness order: rank adjacency is a spacing proxy, since SICE does not record exposure
+values), a dark-end triple $[a,b,c]$ and a
+bright-end triple $[c,d,e]$. The primary score is MEF-SSIM against the common five-exposure
+set, so every result is judged against the same information; PSNR and SSIM against SICE's
+reference are reported separately, remembering that SICE's references were chosen from 13
+methods' outputs that include Mertens and SPD-MEF (no output came within 35~dB of its
+reference, so none is near-identical).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{exposure/figures/selections.png}
+\caption{Mean over 30 SICE scenes. Left: MEF-SSIM against the common five-exposure set.
+Right: PSNR against the SICE reference. Lines join the exposure counts; the three
+three-exposure selections are separate categories.}
+\label{fig:exposure}
+\end{figure}
+
+\textbf{More exposures help, with sharply diminishing returns} (Figure~\ref{fig:exposure}).
+Going from two to three exposures raises MEF-SSIM by
+\R{exposure.contrasts.mertens_three_two.mean_diff} for Mertens,
+\R{exposure.contrasts.spd_mef_baseline_three_two.mean_diff} for the baseline and
+\R{exposure.contrasts.spd_mef_robust_three_two.mean_diff} for robust SPD-MEF; going from three
+to five adds only \R{exposure.contrasts.mertens_five_three.mean_diff},
+\R{exposure.contrasts.spd_mef_baseline_five_three.mean_diff} and
+\R{exposure.contrasts.spd_mef_robust_five_three.mean_diff} (every 95\% interval excludes zero). The methods
+behave alike here. With only two exposures robust SPD-MEF has the highest mean
+(\R{exposure.common.spd_robust.two} against \R{exposure.common.mertens.two} for Mertens), but
+the evidence for that ordering is weak: robust minus Mertens is $+0.018$, 95\% CI
+[$+0.004$, $+0.033$], Wilcoxon $p=0.12$, better on 18 of 30 scenes (paired, computed from the
+same run as the table).
+Which three exposures matter more than how closely they are spaced: a wide triple and a
+closely spaced triple do not differ significantly (Mertens
+\R{exposure.contrasts.mertens_wide_three_close.mean_diff}, CI
+[\R{exposure.contrasts.mertens_wide_three_close.ci_low},
+\R{exposure.contrasts.mertens_wide_three_close.ci_high}]), but the dark-end triple scores
+clearly lower than the bright-end one (Mertens \R{exposure.common.mertens.dark} against
+\R{exposure.common.mertens.bright}; paired difference $-0.057$, 95\% CI [$-0.080$, $-0.039$],
+lower on 29 of 30 scenes, and similar for both SPD-MEF variants): in this sample the brighter
+exposures carry more of the information. By eye the dark triple is much darker only in
+P1\_309 and looks close to the others elsewhere (\texttt{Evaluation/project/VISUAL\_QA.md}), so the
+gap is larger in the score than in appearance. Against the SICE reference, both SPD-MEF
+variants agree better than Mertens at two exposures (luma SSIM $+0.019$ and $+0.042$, both
+95\% CIs above zero); at three exposures no difference is detectable (PSNR
+\R{exposure.psnr.spd_baseline.three} against \R{exposure.psnr.mertens.three}~dB, $p=0.48$; luma
+SSIM slightly lower for both variants, $p\ge 0.30$).
+
+\section{Mertens ablations and runtime (CO7)}
+\label{sec:ablation}
+
+\textbf{Design.} On 20 MEFB pairs and 10 SICE scenes (five exposures, 1{,}024~px), Mertens was
+run with every non-empty subset of its three quality measures, every exponent combination in
+$\{0.5, 1, 2\}^3$, and every pyramid depth below the default; each setting is compared with
+the default on the same scene (\R{ablation.summary.cases_expected} cases, all scored).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{ablation/figures/depth.png}
+\caption{Change in MEF-SSIM against the default depth (mean $\pm$ SD over scenes); one level
+is plain per-pixel weighted blending.}
+\label{fig:depth}
+\end{figure}
+
+\textbf{Pyramid depth is what makes Mertens work} (Figure~\ref{fig:depth}). Plain per-pixel
+blending (one level) loses \R{ablation.contrasts.mefb.depth_1.mean_diff} MEF-SSIM on MEFB and
+\R{ablation.contrasts.sice.depth_1.mean_diff} on SICE, and its outputs are visibly speckled
+where neighbouring pixels come from different exposures; on average the score recovers
+with each added level (deeper settings exist only for larger images, so the deepest points
+average fewer scenes). \textbf{The quality measures matter far less.} On two-exposure MEFB pairs,
+dropping any one measure changes MEF-SSIM by at most about 0.002, and contrast with saturation
+alone is even slightly better than all three
+(\R{ablation.contrasts.mefb.cues_cs.mean_diff}); on five-exposure SICE scenes
+well-exposedness carries the method (contrast alone \R{ablation.contrasts.sice.cues_c.mean_diff},
+saturation alone \R{ablation.contrasts.sice.cues_s.mean_diff}, well-exposedness alone
+\R{ablation.contrasts.sice.cues_e.mean_diff}).
+
+\textbf{The depth/highlight effect seen in round~1 appears on average, but not in every
+scene.} The share of almost-white pixels in the highlight crop (a diagnostic) is higher at
+the default depth than at two levels by
+\R{ablation.highlight_default_minus_depth2.mefb.mean_diff} percentage points on MEFB (CI
+[\R{ablation.highlight_default_minus_depth2.mefb.ci_low},
+\R{ablation.highlight_default_minus_depth2.mefb.ci_high}];
+\R{ablation.highlight_default_minus_depth2.mefb.increases} scenes increase,
+\R{ablation.highlight_default_minus_depth2.mefb.unchanged} unchanged,
+\R{ablation.highlight_default_minus_depth2.mefb.decreases} decrease) and by
+\R{ablation.highlight_default_minus_depth2.sice.mean_diff} on SICE
+(\R{ablation.highlight_default_minus_depth2.sice.increases} of 10 scenes increase, the rest are
+unchanged), with large differences between scenes. Where it occurs, the default depth visibly
+brightens and washes out highlights (\texttt{Evaluation/ablation/figures}); a plausible mechanism,
+not tested here, is that the coarsest levels average brightness over large areas. The
+default depth also does not maximise MEF-SSIM everywhere: a shallower depth scores higher on
+\R{ablation.shallower_beats_default.mefb.scenes} of
+\R{ablation.shallower_beats_default.mefb.of} MEFB and
+\R{ablation.shallower_beats_default.sice.scenes} of
+\R{ablation.shallower_beats_default.sice.of} SICE scenes.
+
+\textbf{Runtime.} One fusion call on a lightly loaded machine (10\,\% CPU at the start, 0\,\% at the end), one thread, five repeats after a
+warm-up, inputs in memory. At 1{,}024~px with five exposures our Mertens takes
+\R{runtime.table.sice_1024_mertens.seconds}~s, baseline SPD-MEF
+\R{runtime.table.sice_1024_spd_baseline.seconds}~s and robust SPD-MEF
+\R{runtime.table.sice_1024_spd_robust.seconds}~s; OpenCV's C++ \texttt{MergeMertens} takes
+\R{runtime.table.sice_1024_merge_mertens.seconds}~s. All scale roughly linearly with pixel
+count (\texttt{Evaluation/runtime/REPORT.md}). The timing set is three SICE scenes at long sides of
+512, 1{,}024 and 2{,}048~px; one of them (P1\_126) is only 1{,}280~px wide natively and images
+are never upscaled, so its largest cell is timed at 1{,}280~px, which is why the runtime table
+has a 1{,}280~px row with one scene and a 2{,}048~px row with two. These are costs of our Python implementations, not
+of the algorithms: our Mertens favours readable, double-precision code over speed, which is
+why the compiled library is several times faster. At this size the robust variant takes more
+than twice as long as the baseline; the extra is its consistency test and histogram matching.

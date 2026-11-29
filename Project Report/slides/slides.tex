@@ -1,0 +1,183 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\graphicspath{{../../Evaluation/}}
+\input{../report/numbers.tex}
+
+\title{Multi-Exposure Image Fusion Under Object Motion\\and Residual Misalignment}
+\subtitle{Multi-resolution (Mertens) vs patch-based (SPD-MEF) fusion}
+\author{Itikela Bhaskar \and Rachit Mehta \and Sarthak Mishra}
+\institute{IIIT Hyderabad --- Digital Image Processing}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{The question}
+\begin{itemize}
+\item Fuse a bracket of exposures into one display-ready image (no HDR radiance, no tone mapping).
+\item Two classical methods that decide at different scales:
+  \begin{itemize}
+  \item \textbf{Mertens}: per-pixel quality weights (contrast, saturation, well-exposedness),
+  blended band by band in Laplacian pyramids.
+  \item \textbf{SPD-MEF}: patches split into mean, strength and structure; the \emph{robust}
+  variant rejects patches inconsistent with a reference exposure.
+  \end{itemize}
+\item How do they compare as capture gets harder?
+\end{itemize}
+\vspace{0.5em}
+\centering aligned static $\rightarrow$ residual misalignment $\rightarrow$ moving objects
+\end{frame}
+
+\begin{frame}{How we measured}
+\begin{itemize}
+\item Mertens implemented and SPD-MEF ported in Python; validated against the authors' code.
+\item Official metrics, run unchanged in MATLAB: \textbf{MEF-SSIM} (static), \textbf{MEF-SSIMd}
+(dynamic). PSNR/SSIM only against SICE's reference images.
+\item Data: MEFB (100 pairs), SICE (30 sequences), DeghostingIQA (20 dynamic sequences).
+\item Production study definitions committed before their results (one unscored harness
+check excepted, disclosed); per-scene paired statistics with bootstrap CIs; p-values
+descriptive, uncorrected; failures counted, never dropped.
+\item One command generates every run-derived number from recorded runs
+(\texttt{scripts/reproduce\_all.py}); a fresh-clone regeneration of commit
+\texttt{418a595} reproduced every image bit for bit and every score and number exactly
+(timings aside); the fusion code is unchanged since.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Validation on all 100 MEFB pairs (CO2)}
+\begin{itemize}
+\item SPD-MEF port vs authors' code: \R{validation.spd_baseline.pass}/100 (baseline) and
+\R{validation.spd_robust.pass}/100 (robust) pairs above 40~dB; minimum
+\R{validation.spd_robust.min_db}~dB $\Rightarrow$ parity, no fallback.
+\item Mertens vs authors' MATLAB: \R{validation.mertens_author.pass}/100 (median
+\R{validation.mertens_author.median_db}~dB).
+\item Mertens vs OpenCV \texttt{MergeMertens}: \R{validation.mertens_opencv.pass}/100; the one
+gap is OpenCV's single-precision weights (reproduced at 145~dB).
+\item MEFB's published SPD-MEF images are consistent with the \emph{robust} variant
+(\R{validation.published_variant.robust_closer}/100 pairs).
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Aligned static scenes (CO3)}
+\begin{columns}
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{static/figures/scores.png}
+\column{0.5\textwidth}
+\begin{itemize}
+\item Baseline SPD-MEF \R{static.means.spd_baseline.mean} vs Mertens
+\R{static.means.mertens.mean}: a small difference our test did not detect (CI
+[\R{static.contrasts.spd_baseline_mertens_primary.ci_low},
+\R{static.contrasts.spd_baseline_mertens_primary.ci_high}]); not shown equivalent.
+\item Context only: both means exceed the stored scores of MEFB's 21 archived method outputs
+(others' settings, partly JPEG).
+\item Robust SPD-MEF lower (\R{static.means.spd_robust.mean}): its consistency test discards
+detail when two exposures differ a lot.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Controlled misalignment (CO5)}
+\centering
+\includegraphics[width=0.78\linewidth]{misalignment/figures/curves.png}
+\begin{itemize}\small
+\item Raw, 4~px: Mertens \R{misalignment.contrasts.mertens_raw_4_px_zero.mean_diff}, baseline
+\R{misalignment.contrasts.spd_mef_baseline_raw_4_px_zero.mean_diff}, robust
+\R{misalignment.contrasts.spd_mef_robust_raw_4_px_zero.mean_diff}.
+\item ECC/SIFT ($\approx$0.2~px error) recover most of the loss; a small residual remains
+(Mertens \R{misalignment.contrasts.mertens_ecc_4_px_clean.mean_diff} vs clean).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Moving objects (CO6)}
+\begin{columns}
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth]{dynamic/figures/scores.png}
+\column{0.42\textwidth}
+\centering\scriptsize Mertens \quad baseline \quad robust \quad best database output\\
+\includegraphics[width=0.8\linewidth]{dynamic/figures/ghosting.jpg}\\
+Rows: Horse, Puppets, Tate3, YWFusionopolis; best database output (highest MEF-SSIMd among
+readable ones): the published SPD-MEF in all four
+\end{columns}
+\small Robust SPD-MEF \R{dynamic.means.spd_robust.mean} vs Mertens
+\R{dynamic.means.mertens.mean} MEF-SSIMd: better on \R{dynamic.contrasts.spd_robust_mertens.wins}
+of 20 scenes; median rank \R{dynamic.median_rank.spd_robust} among the database's nine methods
+(by MEF-SSIMd). Mertens and the baseline ghost. Metric check: 18/20 scenes match the published
+SRCC; Brunswick unexplained.
+\end{frame}
+
+\begin{frame}{Exposure count and selection (CO4)}
+\centering
+\includegraphics[width=0.72\linewidth]{exposure/figures/selections.png}
+\begin{itemize}\small
+\item 30 SICE scenes, indoor and outdoor. 2 $\rightarrow$ 3 exposures:
++\R{exposure.contrasts.mertens_three_two.mean_diff} (Mertens); 3 $\rightarrow$ 5:
++\R{exposure.contrasts.mertens_five_three.mean_diff}. Diminishing returns.
+\item Wide vs closely spaced triple: no clear difference; bright-end beats dark-end.
+\item PSNR is against SICE references picked from 13 methods' outputs, including Mertens and
+SPD-MEF.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mertens ablations and runtime (CO7)}
+\begin{columns}
+\column{0.55\textwidth}
+\includegraphics[width=\linewidth]{ablation/figures/depth.png}
+\column{0.45\textwidth}
+\begin{itemize}\small
+\item Depth dominates: 1 level loses \R{ablation.contrasts.mefb.depth_1.mean_diff} (MEFB).
+\item Quality measures matter little; well-exposedness matters most on 5-exposure scenes.
+\item Full depth brightens highlights on average
+(+\R{ablation.highlight_default_minus_depth2.mefb.mean_diff} points near-white on MEFB), but
+not in every scene.
+\item 1024~px, 5 exposures: Mertens \R{runtime.table.sice_1024_mertens.seconds}~s, baseline
+\R{runtime.table.sice_1024_spd_baseline.seconds}~s, robust
+\R{runtime.table.sice_1024_spd_robust.seconds}~s (our Python).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Capture difficulty, side by side}
+\centering
+\includegraphics[width=\linewidth]{analysis/figures/difficulty.png}
+\end{frame}
+
+\begin{frame}{Failure cases}
+\begin{columns}
+\column{0.5\textwidth}
+\centering\scriptsize dark input \quad bright input \quad Mertens \quad baseline \quad robust\\
+\includegraphics[width=\linewidth]{static/figures/lowest_spd_robust.jpg}\\
+Robust SPD-MEF's five lowest MEFB pairs: road, building, Window2, Memorial, town
+\column{0.5\textwidth}
+\begin{itemize}\small
+\item Robust SPD-MEF, static: false colour, speckle, fringes from latent-patch replacement.
+\item Mertens and baseline, motion: ghosts.
+\item Raw misalignment: double edges.
+\item Only the two extreme exposures: can give flat, grey images (all methods).
+\item MEF-SSIM can prefer a flatter image.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Conclusions}
+\begin{itemize}
+\item Static and aligned: no difference detected between the two; both exceed MEFB's stored
+scores (context).
+\item Motion: robust SPD-MEF's consistency test is what prevents ghosts.
+\item Misalignment: the same test makes it the most fragile; registering first recovers most
+of the loss.
+\item For Mertens, pyramid depth matters far more than the quality measures.
+\item Deviations (all recorded): per-dataset resolution, SICE archive counts, one unreadable
+DeghostingIQA image, no registered dynamic arm, one pre-definition harness check.
+\end{itemize}
+\end{frame}
+
+\end{document}

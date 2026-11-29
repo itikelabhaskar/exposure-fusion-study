@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\graphicspath{{../../Evaluation/}}
+\input{numbers.tex}
+
+\title{Multi-Exposure Image Fusion Under Object Motion and Residual Misalignment\\[4pt]
+\large A Comparative Study of Multi-Resolution and Patch-Based Fusion Methods}
+\author{Itikela Bhaskar (2023111032) \and Rachit Mehta (2024101089) \and
+Sarthak Mishra (2024117007)\\[2pt] \small IIIT Hyderabad --- Digital Image Processing}
+\date{Final report}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We compare the per-pixel, multi-resolution exposure fusion of Mertens et al.\ with
+the patch-based SPD-MEF of Ma et al., both implemented in Python (SPD-MEF as a port of the authors' code) and validated against
+their authors' code on all 100 MEFB pairs, as capture conditions become harder: aligned
+static scenes, controlled residual misalignment, and real object motion. All quality scores
+come from the official MEF-SSIM and MEF-SSIMd code. \input{sections/abstract_results.tex}
+\end{abstract}
+
+\input{sections/methods.tex}
+\input{sections/validation_static.tex}
+\input{sections/studies.tex}
+\input{sections/closing.tex}
+
+\begin{thebibliography}{9}\small
+\bibitem{mertens2007} T.~Mertens, J.~Kautz and F.~Van Reeth. Exposure fusion. \emph{Pacific
+Graphics}, 2007.
+\bibitem{mertens2009} T.~Mertens, J.~Kautz and F.~Van Reeth. Exposure fusion: a simple and
+practical alternative to high dynamic range photography. \emph{Computer Graphics Forum},
+28(1):161--171, 2009.
+\bibitem{ma2017} K.~Ma, H.~Li, H.~Yong, Z.~Wang, D.~Meng and L.~Zhang. Robust multi-exposure
+image fusion: a structural patch decomposition approach. \emph{IEEE Trans.\ Image
+Processing}, 26(5):2519--2532, 2017.
+\bibitem{ma2015} K.~Ma, K.~Zeng and Z.~Wang. Perceptual quality assessment for
+multi-exposure image fusion. \emph{IEEE Trans.\ Image Processing}, 24(11):3345--3356, 2015.
+\bibitem{fang2020} Y.~Fang, H.~Zhu, K.~Ma, Z.~Wang and S.~Li. Perceptual evaluation for
+multi-exposure image fusion of dynamic scenes. \emph{IEEE Trans.\ Image Processing},
+29:1127--1138, 2020.
+\bibitem{zhang2021} X.~Zhang. Benchmarking and comparing multi-exposure image fusion
+algorithms. \emph{Information Fusion}, 74:111--131, 2021 (arXiv preprint 2007.15156).
+\bibitem{cai2018} J.~Cai, S.~Gu and L.~Zhang. Learning a deep single image contrast
+enhancer from multi-exposure images. \emph{IEEE Trans.\ Image Processing},
+27(4):2049--2062, 2018.
+\end{thebibliography}
+\end{document}

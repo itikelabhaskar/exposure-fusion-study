@@ -1,0 +1,138 @@
+\section{Performance as capture conditions get harder}
+\label{sec:summary}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{analysis/figures/difficulty.png}
+\caption{The proposal's capture-difficulty ramp. Each panel has its own metric and data, so
+values are compared within a panel, never across panels.}
+\label{fig:difficulty}
+\end{figure}
+
+Figure~\ref{fig:difficulty} puts the studies side by side. On aligned static scenes the
+per-pixel multi-resolution method and the static patch-based method differ by too little for
+our test to detect, and both means are above the stored scores of MEFB's archived outputs
+(context only: others' settings and JPEG files, no test). Small
+rigid misalignment hurts all methods, and hurts robust SPD-MEF the most; registration
+recovers most of the loss for all of them.
+With real moving objects the ordering flips completely: only robust SPD-MEF avoids ghosts, and
+by a wide margin. So the answer to the research question is conditional. Patch-level
+structural information by itself changes little (the baseline is statistically tied with
+Mertens on static pairs, and only slightly ahead of it under a 4\,px shift and on the dynamic
+scenes); the explicit structural \emph{consistency test} is what helps
+with motion, and that same test is what hurts with misalignment and with static two-exposure
+pairs, because it cannot tell motion from misregistration or from large exposure differences.
+
+\section{Failure cases}
+\label{sec:failures}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{static/figures/lowest_spd_robust.jpg}
+\caption{The five MEFB pairs where robust SPD-MEF scores lowest. Columns: darkest and
+brightest input, Mertens, SPD-MEF baseline, SPD-MEF robust.}
+\label{fig:failures}
+\end{figure}
+
+Selection rules for every gallery were fixed before looking (PROTOCOL.md), and every gallery is in
+the repository with the inspection notes in \texttt{Evaluation/project/VISUAL\_QA.md}. A
+retrospective sample drawn by a fixed rule after the results existed (each method's best and
+worst scene and case per study, plus three random scenes) found more instances of these
+failure types and one more, on two exposures (\texttt{Evaluation/project/VISUAL\_QA\_SAMPLE.md}).
+\begin{itemize}
+\item \textbf{Robust SPD-MEF on static scenes} (Figure~\ref{fig:failures}): false colour (a
+green--magenta shift on a church interior, blocky coloured noise on a window scene, magenta
+fringes on a window frame), colour speckle in saturated flames, posterised sunsets and fringes
+along strong edges, all where rejected patches are replaced by a histogram-matched latent
+patch.
+\item \textbf{Mertens and baseline SPD-MEF on moving scenes} (Figure~\ref{fig:dynamic}):
+semi-transparent ghosts of moving objects in every inspected crop (robust SPD-MEF's own
+lowest-scoring scenes are ghost-free but can drop a moving person that is absent from its
+reference exposure).
+\item \textbf{All methods on a bright lamp (SICE)}: a glow around the light source; robust
+SPD-MEF adds an orange-yellow halo there.
+\item \textbf{All methods with only the two extreme exposures (SICE)}: can give flat, grey,
+washed-out images (four of six sampled scenes; not P1\_22 or P1\_309), including the lowest
+scores of the whole exposure study, for every method on P1\_95. For Mertens a plausible, unmeasured reading is that both
+inputs are badly exposed, so neither weight dominates.
+\item \textbf{All methods under raw misalignment}: doubled thin structures (branches and their
+shadows); robust SPD-MEF trades doubling for flattened, single-exposure regions.
+\item \textbf{Mertens at its default depth}: in some scenes, bright regions washed out
+(Section~\ref{sec:ablation}); at too few levels, speckled, blotchy transitions instead.
+\item \textbf{The metric itself}: MEF-SSIM rewards preserved structure, so a flatter, more
+washed-out output can outscore a more pleasing one (Figure~\ref{fig:static-extremes}).
+\end{itemize}
+
+\section{Deviations from the proposal}
+\label{sec:deviations}
+
+All committed quantities were met or exceeded. The list separates changes to what the proposal
+promised from choices the proposal left open.
+
+\textbf{Changes against the proposal.}
+\begin{itemize}
+\item \textbf{CO6, ``checked against MOS''.} Mean opinion scores exist only for the database's
+own nine outputs per scene, not for ours, so this became a validation of the metric against
+MOS (per-scene Spearman correlation, Section~\ref{sec:dynamic}) plus the rank of our outputs
+among the database's methods.
+\item \textbf{SICE.} The distributed archives hold 4{,}800 exposure entries with up to 28
+exposures per scene, not the 4{,}413 images and 3--18 exposures the proposal (quoting the SICE
+paper) states. We used 30 sequences, above the promised 20.
+\item \textbf{DeghostingIQA.} One of the 180 published fused images is truncated upstream and
+unreadable, so database-side figures use 179; all 20 sequences were used for our methods.
+\item \textbf{Clipping statistics.} The proposal lists them as an evaluation measure; they are
+reported as descriptive diagnostics only (Section~\ref{sec:static}), never to rank methods.
+\end{itemize}
+
+\textbf{Choices the proposal left open.}
+\begin{itemize}
+\item \textbf{Resolution.} Instead of one global size cap, each dataset keeps its own
+convention: MEFB at native size (as its stored scores were computed), DeghostingIQA at the
+database's own fused size, SICE capped at 1{,}024~px. This keeps every comparison with
+published numbers like for like.
+\item \textbf{Dynamic registration.} The plan provided for registering dynamic sequences with
+camera motion; no scene met the input-only check's flag rule (a check of limited
+sensitivity, Section~\ref{sec:dynamic}), so none was registered.
+\item \textbf{Protocol order.} One unscored, one-scene implementation check of the misalignment
+harness (from a working tree with uncommitted changes) ran before that study's definition was
+committed; nothing in the definition changed after it, and the reported run follows the
+committed definition.
+\item \textbf{Supplementary PSNR/SSIM} use fixed Python definitions; every fusion-quality
+score uses the official MATLAB code.
+\item \textbf{Exceeded:} 30 SICE sequences (promised 20); both SPD-MEF variants in every static
+and misalignment study; the database's nine methods re-scored through our path.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item MEF-SSIM and MEF-SSIMd are the field's standard metrics but imperfect proxies for human
+judgement (Section~\ref{sec:failures}); no new subjective test was run.
+\item The misalignment study covers small rigid motion only (translations up to 4~px, rotations
+up to 1$^\circ$), on two-exposure pairs.
+\item The baseline SPD-MEF is the authors' robust code with replacement disabled, since only
+the robust function is released; MEFB's own SPD-MEF settings are undocumented.
+\item The SICE scenes (indoor and outdoor) still show up to about 1~px of residual shift
+between exposures at the study size, by the data owner's alignment screen.
+\item The camera-motion check for dynamic scenes has limited sensitivity (Section~\ref{sec:dynamic}).
+\item P-values are descriptive and uncorrected for the many contrasts reported.
+\item Runtimes are those of our implementations, not of optimised ones.
+\end{itemize}
+
+\section{Conclusions}
+Both methods were implemented in Python (Mertens from the paper, SPD-MEF ported from the authors' code) and validated against their authors' code on all
+100 MEFB pairs (SPD-MEF to better than 105~dB). On aligned static scenes no difference between
+the two was detected, and both means are above the stored scores of MEFB's archived outputs
+(context only, not a controlled comparison); with
+real object motion, robust SPD-MEF's consistency test avoids the ghosting that defeats Mertens;
+under small misalignment the same test makes it the most fragile method, and registration, more
+than the choice of fusion method, recovers most of the quality. For Mertens, pyramid depth
+matters far more than the choice of quality measures; on average the full depth also brightens
+highlights, in some scenes visibly washing them out. Every result number in this report that is
+drawn from the runs (2{,}007 values) is generated from recorded runs by one command
+(\texttt{scripts/reproduce\_all.py}); a few figures are typed by hand (dataset counts such as
+the 59 aligned MEFB pairs, the 105 and 145~dB validation bounds, the 13 classical and 8 learned
+MEFB methods) and were checked against their sources. A full regeneration in a fresh local
+clone of commit \texttt{418a595}, sharing only the hash-checked downloads, reproduced every
+fused image bit for bit and every score, validation value and generated number exactly; only
+timings differ (\texttt{Evaluation/project/REGENERATION.md}). The fusion code is unchanged since
+that commit; later commits touch the study runners and the metric bridge.

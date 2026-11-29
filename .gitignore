@@ -1,0 +1,26 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.ipynb_checkpoints/
+*.py[cod]
+~$*
+/Outputs/
+/data/
+/external/
+.DS_Store
+Thumbs.db
+
+/results/
+/temp/
+/tmp/
+/Project Report/papers/*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.egg-info/
