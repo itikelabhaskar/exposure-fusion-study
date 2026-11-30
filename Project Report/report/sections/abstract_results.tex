@@ -1,0 +1,8 @@
+On aligned static scenes (100 MEFB pairs) the mean difference between the two is small and
+not detectable (baseline SPD-MEF \R{static.means.spd_baseline.mean} vs Mertens
+\R{static.means.mertens.mean} MEF-SSIM); as context only (not a controlled comparison), both
+means are above the stored scores of MEFB's 21 archived method outputs. Under small injected misalignment every method degrades, robust
+SPD-MEF most; registration recovers most of the loss. On 20 dynamic scenes robust SPD-MEF
+avoids the ghosting of the other two (\R{dynamic.means.spd_robust.mean} vs
+\R{dynamic.means.mertens.mean} MEF-SSIMd). More exposures help with sharply diminishing returns,
+and for Mertens the pyramid depth matters far more than the choice of quality measures.
