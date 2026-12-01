@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f5ee" />
+    <title>Exposure Atlas · Scene comparison</title>
+    <link rel="stylesheet" href="atlas.css" />
+    <script defer src="scenes.js"></script>
+    <script defer src="atlas.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><i aria-hidden="true"></i> Exposure Atlas</div>
+      <nav aria-label="Main">
+        <a id="compareNav" href="#deghostingiqa/Campus">Comparison</a
+        ><a id="libraryNav" href="#library">Scene library</a>
+      </nav>
+      <small class="institution"
+        >IIIT Hyderabad <span>/</span> Digital Image Processing</small
+      >
+    </header>
+    <main id="compare">
+      <div class="heading">
+        <div>
+          <div class="overline" id="collection"></div>
+          <h1 id="name"></h1>
+        </div>
+        <div class="scene-meta" id="metadata"></div>
+      </div>
+      <div class="layout">
+        <section class="bench" aria-label="Image comparison" id="bench">
+          <div id="views" aria-label="Available comparisons"></div>
+          <div class="tools">
+            <div class="seg">
+              <button id="pair">Side by side</button
+              ><button id="wipe">Wipe</button>
+            </div>
+            <div class="zoom">
+              <button id="minus" aria-label="Zoom out">−</button
+              ><output id="scale" aria-label="Image scale"></output
+              ><button id="plus" aria-label="Zoom in">+</button>
+              <button id="fit" title="Return to the whole image">
+                Fit image</button
+              ><button id="pixels" title="One image pixel per CSS pixel">
+                1:1
+              </button>
+              <button
+                id="expand"
+                aria-label="Enter full screen"
+                title="Full screen"
+              >
+                Full screen
+              </button>
+            </div>
+          </div>
+          <div
+            id="stage"
+            tabindex="0"
+            aria-label="Comparison images. Click to zoom in or return to the whole image. Drag or use the arrow keys to pan."
+          >
+            <div class="pane" id="paneA">
+              <img id="imgA" alt="" draggable="false" />
+            </div>
+            <div class="pane" id="paneB">
+              <img id="imgB" alt="" draggable="false" />
+            </div>
+            <div id="divider" hidden></div>
+          </div>
+          <div class="wipe-control" id="wipeRow" hidden>
+            <label for="mix">Wipe position</label
+            ><input id="mix" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="channels">
+            <div>
+              <b>A</b
+              ><label
+                ><span class="sr">Image A</span
+                ><select id="a"></select
+                ><small id="scoreA"></small></label
+              ><a
+                id="openA"
+                target="_blank"
+                rel="noopener"
+                title="Open original image A"
+                aria-label="Open original image A"
+                >↗</a
+              >
+            </div>
+            <div>
+              <b>B</b
+              ><label
+                ><span class="sr">Image B</span
+                ><select id="b"></select
+                ><small id="scoreB"></small></label
+              ><a
+                id="openB"
+                target="_blank"
+                rel="noopener"
+                title="Open original image B"
+                aria-label="Open original image B"
+                >↗</a
+              >
+            </div>
+          </div>
+          <div class="focus">
+            <span>Inspect</span>
+            <div id="regions"></div>
+          </div>
+          <div class="bench-footer">
+            <div class="bench-note" id="provenance"></div>
+            <button
+              id="resetScene"
+              title="Restore this scene’s opening comparison"
+            >
+              Reset scene
+            </button>
+          </div>
+        </section>
+        <aside>
+          <h2>Presentation scenes</h2>
+          <div id="picks"></div>
+          <a class="browse" href="#library"
+            >Browse all <span id="total"></span> scenes <strong>→</strong></a
+          >
+        </aside>
+      </div>
+      <section class="details">
+        <div>
+          <h2 id="detailTitle"></h2>
+          <p id="observation"></p>
+        </div>
+        <div id="inputPanel">
+          <div class="bracket-head">
+            <h2 class="bracket-title">Input exposures</h2>
+            <label
+              >Show in
+              <select id="inputTarget">
+                <option value="0">Image A</option>
+                <option value="1">Image B</option>
+              </select></label
+            >
+          </div>
+          <div id="bracket"></div>
+        </div>
+      </section>
+    </main>
+    <main id="library" hidden>
+      <div class="heading">
+        <div>
+          <div class="overline">Multi-exposure image fusion</div>
+          <h1>Scene library</h1>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="search"
+          ><span class="sr">Search scene names</span
+          ><input type="search" id="search" placeholder="Search by scene name"
+        /></label>
+        <label
+          ><span class="sr">Dataset</span
+          ><select id="dataset">
+            <option value="">All datasets</option>
+            <option value="deghostingiqa">DeghostingIQA</option>
+            <option value="mefb">MEFB</option>
+            <option value="sice">SICE</option>
+          </select></label
+        >
+        <button id="clearFilters" hidden>Clear filters</button
+        ><span id="count" role="status"></span>
+      </div>
+      <div id="cards"></div>
+    </main>
+    <noscript>Enable JavaScript to compare the scenes.</noscript>
+    <footer>
+      <span>Exposure Atlas</span
+      ><span>Itikela Bhaskar · Rachit Mehta · Sarthak Mishra</span>
+    </footer>
+  </body>
+</html>
