@@ -6,7 +6,12 @@
     <meta name="theme-color" content="#f6f5ee" />
     <title>Exposure Atlas · Scene comparison</title>
     <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="katex/katex.min.css" />
     <script defer src="scenes.js"></script>
+    <script defer src="ablation.js"></script>
+    <script defer src="katex/katex.min.js"></script>
+    <script defer src="math.js"></script>
+    <script defer src="method-steps.js"></script>
     <script defer src="atlas.js"></script>
   </head>
   <body>
@@ -14,7 +19,8 @@
       <div class="brand"><i aria-hidden="true"></i> Exposure Atlas</div>
       <nav aria-label="Main">
         <a id="compareNav" href="#deghostingiqa/Campus">Comparison</a
-        ><a id="libraryNav" href="#library">Scene library</a>
+        ><a id="libraryNav" href="#library">Scene library</a
+        ><a id="ablationNav" href="#ablation">Ablations</a>
       </nav>
       <small class="institution"
         >IIIT Hyderabad <span>/</span> Digital Image Processing</small
@@ -109,6 +115,7 @@
           </div>
           <div class="bench-footer">
             <div class="bench-note" id="provenance"></div>
+            <button id="explainScene">How each result was made ↓</button>
             <button
               id="resetScene"
               title="Restore this scene’s opening comparison"
@@ -144,6 +151,19 @@
           <div id="bracket"></div>
         </div>
       </section>
+      <details id="walkthrough" class="walkthrough">
+        <summary>How each result was made</summary>
+        <p class="walkthrough-intro">
+          These intermediate maps come from the authors' MATLAB code run on this scene.
+          Maps are displayed at reduced size. SPD-MEF maps show values at patch positions.
+        </p>
+        <div id="methodChoices" class="method-choices" role="group" aria-label="Fusion method">
+          <button type="button" data-method="mertens">Mertens</button>
+          <button type="button" data-method="spd_robust">SPD-MEF robust</button>
+          <button type="button" data-method="spd_baseline">SPD-MEF baseline</button>
+        </div>
+        <div id="methodSteps"></div>
+      </details>
     </main>
     <main id="library" hidden>
       <div class="heading">
@@ -170,6 +190,52 @@
         ><span id="count" role="status"></span>
       </div>
       <div id="cards"></div>
+    </main>
+    <main id="ablation" hidden>
+      <div class="heading">
+        <div>
+          <div class="overline">Mertens exposure fusion</div>
+          <h1 id="ablationTitle" tabindex="-1">Ablation study</h1>
+        </div>
+        <p class="scene-meta" id="ablationCount"></p>
+      </div>
+      <p class="study-intro">
+        Change the quality cues, their exponents, or the pyramid depth.
+        Each output is scored against its input exposures. On each scene, we compare its
+        MEF-SSIM score with the default, which uses all three cues with exponents of 1 and
+        the full pyramid.
+      </p>
+      <section class="ablation-section">
+        <h2>What changes with pyramid depth?</h2>
+        <p>One level blends exposures directly per pixel. More levels let the method blend fine detail and broad brightness changes at different scales.</p>
+        <figure>
+          <img src="ablation/depth.png" alt="MEF-SSIM change versus full pyramid depth for MEFB and SICE. Mean losses generally shrink as depth increases." loading="lazy">
+          <figcaption>Mean MEF-SSIM change from full depth, with standard deviation across scenes. Deeper levels are available on fewer MEFB scenes.</figcaption>
+        </figure>
+      </section>
+      <section class="ablation-section">
+        <h2>Compare settings on a scene</h2>
+        <p>Open a scene to inspect the original outputs side by side or with the wipe tool. Exponent settings are listed in contrast, saturation, and well-exposedness order.</p>
+        <div id="ablationScenes"></div>
+      </section>
+      <section class="ablation-section">
+        <h2>Highlights at different depths</h2>
+        <p>Near-white means a pixel’s mean RGB is at least 0.98 within the study’s fixed highlight crop.</p>
+        <figure>
+          <img src="ablation/highlights_by_depth.jpg" alt="Highlight crops at depths 2, 4, 6, and full depth for two scenes from each dataset." loading="lazy">
+          <figcaption>Two scenes from each dataset with the largest increase in near-white pixels from depth 2 to full depth.</figcaption>
+        </figure>
+        <div id="ablationHighlights"></div>
+      </section>
+      <section class="ablation-section">
+        <h2>Paired results</h2>
+        <p>Positive changes favour the tested setting. Each comparison uses scenes with outputs at both settings. The tables show the 95% paired bootstrap interval and descriptive Wilcoxon p-value.</p>
+        <div id="ablationResults"></div>
+        <div class="ablation-links">
+          <a href="ablation/case-scores.csv" download>Download per-case scores</a>
+          <a href="ablation/REPORT.md" download>Download the study report</a>
+        </div>
+      </section>
     </main>
     <noscript>Enable JavaScript to compare the scenes.</noscript>
     <footer>

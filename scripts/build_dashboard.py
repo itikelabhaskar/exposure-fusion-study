@@ -890,7 +890,9 @@ def scenes_page(count: int) -> None:
 
 def explorer_page() -> None:
     body = '<div id="explorer"></div>'
-    page("explorer", "Scene explorer", body, wide=True, scripts=("data/explorer.js", "assets/charts.js", "assets/explorer.js"))
+    page("explorer", "Scene explorer", body, wide=True, scripts=(
+        "data/explorer.js", "assets/charts.js", "assets/method-steps.js", "assets/explorer.js",
+    ))
 
 
 def results_page() -> None:

@@ -238,7 +238,7 @@ function setWipe(on) {
   draw();
 }
 function initialLayers(v) {
-  if (v.name === "Registration") return [0, 1];
+  if (v.name === "Registration" || v.name === "Mertens ablations") return [0, 1];
   if (scene.id === "Readingman" && v.name === "Camera shake") return [1, 2];
   if (scene.id === "Memorial" && v.layers[1]?.label === "SPD-MEF baseline")
     return [1, 2];
@@ -321,6 +321,91 @@ function showView(index, fresh = false) {
   $("mix").value = saved?.mix ?? 50;
   setWipe(saved?.wiping ?? false);
 }
+function ablationTable(labels, rows, caption) {
+  const table = el("table");
+  table.append(el("caption", caption, "sr"));
+  const head = table.createTHead().insertRow();
+  labels.forEach((label) => {
+    const cell = el("th", label);
+    cell.scope = "col";
+    head.append(cell);
+  });
+  const body = table.createTBody();
+  rows.forEach(([label, ...values]) => {
+    const row = body.insertRow();
+    const cell = el("th", label);
+    cell.scope = "row";
+    row.append(cell, ...values.map((value) => el("td", String(value))));
+  });
+  const scroll = el("div", undefined, "ablation-table");
+  scroll.tabIndex = 0;
+  scroll.setAttribute("role", "region");
+  scroll.setAttribute("aria-label", caption);
+  scroll.append(table);
+  return scroll;
+}
+
+function showAblationStudy() {
+  if ($("ablationScenes").childElementCount) return;
+  const study = window.ABLATION;
+  const count = Object.values(study.scenes).reduce((sum, ids) => sum + ids.length, 0);
+  $("ablationCount").textContent =
+    count + " scenes · " + study.summary.jobs_valid.toLocaleString("en") + " scored runs";
+  const signed = (x, places = 4) => (x > 0 ? "+" : "") + x.toFixed(places);
+  const interval = (row, places) =>
+    "[" + signed(row.ci_low, places) + ", " + signed(row.ci_high, places) + "]";
+  for (const [dataset, ids] of Object.entries(study.scenes)) {
+    const name = datasets[dataset];
+    const links = el("div", undefined, "ablation-scene-links");
+    ids.forEach((id) => {
+      const link = el("a", id);
+      link.href = "#" + encodeURI(dataset + "/" + id + "/ablation");
+      links.append(link);
+    });
+    $("ablationScenes").append(el("h3", name + " · " + ids.length + " scenes"), links);
+    const highlight = study.highlight_default_minus_depth2[dataset];
+    const shallower = study.shallower_beats_default[dataset];
+    const note = el(
+      "p",
+      name + " · Full depth increased the mean near-white share by " +
+        highlight.mean_diff.toFixed(2) + " percentage points versus depth 2. " +
+        "95% interval " + interval(highlight, 2) + ". A shallower setting scored higher " +
+        "than full depth in " + shallower.scenes + " of " + shallower.of + " scenes.",
+    );
+    const depthRows = Object.entries(study.highlight_by_depth)
+      .filter(([key]) => key.startsWith(dataset + "_"))
+      .map(([key, share]) => [key.split("_")[1], share.toFixed(2)]);
+    depthRows.push(["Full depth", study.highlight_default[dataset].toFixed(2)]);
+    const depth = el("details");
+    depth.append(
+      el("summary", name + " · Near-white share by depth"),
+      ablationTable(["Pyramid levels", "Mean near-white %"], depthRows, name + " highlight diagnostic"),
+    );
+    $("ablationHighlights").append(note, depth);
+    const rows = Object.values(study.contrasts[dataset]).map((row) => [
+      row.label,
+      row.n + " / " + row.expected,
+      row.mean_a.toFixed(4),
+      row.mean_b.toFixed(4),
+      signed(row.mean_diff),
+      row.sd_diff.toFixed(4),
+      interval(row),
+      row.wilcoxon_p < 0.001 ? "< 0.001" : row.wilcoxon_p.toFixed(3),
+      [row.wins, row.ties, row.losses].join(" / "),
+    ]);
+    const paired = el("details");
+    paired.append(
+      el("summary", name + " · " + rows.length + " paired comparisons"),
+      ablationTable(
+        ["Setting", "Scenes", "Mean setting", "Mean default", "Mean change", "SD of change", "95% interval", "p-value", "Wins / ties / losses"],
+        rows,
+        name + " paired comparisons",
+      ),
+    );
+    $("ablationResults").append(paired);
+  }
+}
+
 function route() {
   let key;
   try {
@@ -329,10 +414,20 @@ function route() {
     key = "";
   }
   const inLibrary = key === "library";
+  const inAblation = key === "ablation";
   $("library").hidden = !inLibrary;
-  $("compare").hidden = inLibrary;
+  $("ablation").hidden = !inAblation;
+  $("compare").hidden = inLibrary || inAblation;
   $("libraryNav").setAttribute("aria-current", inLibrary ? "page" : "false");
-  $("compareNav").setAttribute("aria-current", inLibrary ? "false" : "page");
+  $("ablationNav").setAttribute("aria-current", inAblation ? "page" : "false");
+  $("compareNav").setAttribute("aria-current", inLibrary || inAblation ? "false" : "page");
+  if (inAblation) {
+    showAblationStudy();
+    document.title = "Ablation study · Exposure Atlas";
+    $("ablationTitle").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   if (inLibrary) {
     document.title = "Scene library · Exposure Atlas";
     library();
@@ -346,9 +441,15 @@ function route() {
     libraryReturn = null;
     return;
   } else {
-    const next = byKey.get(key) || byKey.get("deghostingiqa/Campus");
+    const ablationLink = key.endsWith("/ablation");
+    const sceneKey = ablationLink ? key.slice(0, -"/ablation".length) : key;
+    const next = byKey.get(sceneKey) || byKey.get("deghostingiqa/Campus");
+    const ablationIndex = ablationLink
+      ? next.views.findIndex((v) => v.name === "Mertens ablations")
+      : -1;
     if (view && scene === next) {
       document.title = scene.id + " · Exposure Atlas";
+      if (ablationIndex >= 0) showView(ablationIndex);
       draw();
       window.scrollTo(0, 0);
       return;
@@ -398,10 +499,46 @@ function route() {
         return button;
       }),
     );
-    showView(0, true);
+    showView(ablationIndex >= 0 ? ablationIndex : 0, true);
+    if (walkthrough.open) showMethod();
   }
   window.scrollTo(0, 0);
 }
+const walkthrough = $("walkthrough");
+const methodButtons = [...$("methodChoices").querySelectorAll("button")];
+let walkthroughMethod = "mertens";
+let displayedWalkthrough;
+
+function showMethod() {
+  if (
+    displayedWalkthrough?.scene === scene &&
+    displayedWalkthrough.method === walkthroughMethod
+  ) return;
+  methodButtons.forEach((button) =>
+    pressed(button, button.dataset.method === walkthroughMethod),
+  );
+  $("methodSteps").replaceChildren(
+    window.renderMethodSteps(scene, walkthroughMethod, scene.metric),
+  );
+  displayedWalkthrough = { scene, method: walkthroughMethod };
+}
+
+walkthrough.addEventListener("toggle", () => {
+  if (walkthrough.open) showMethod();
+});
+methodButtons.forEach((button) => {
+  button.onclick = () => {
+    walkthroughMethod = button.dataset.method;
+    showMethod();
+  };
+});
+$("explainScene").onclick = () => {
+  walkthrough.open = true;
+  showMethod();
+  walkthrough.querySelector("summary").focus();
+  walkthrough.scrollIntoView({ block: "start" });
+};
+
 $("pair").onclick = () => setWipe(false);
 $("wipe").onclick = () => {
   if (!wiping) $("mix").value = 50;

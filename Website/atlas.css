@@ -402,6 +402,7 @@ button[aria-pressed="true"],
 }
 .bench-footer {
   padding: 3px 12px 9px;
+  flex-wrap: wrap;
 }
 .bench-footer .bench-note {
   padding: 0;
@@ -521,6 +522,225 @@ aside h2 {
   max-width: 70ch;
   color: var(--muted);
   font-size: 15px;
+}
+#explainScene {
+  padding: 5px 9px;
+  color: var(--accent);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+#explainScene:hover {
+  text-decoration: underline;
+}
+.bench:fullscreen #explainScene,
+.bench.expanded #explainScene {
+  display: none;
+}
+.walkthrough {
+  margin: 0 0 2rem;
+  border-block: 1px solid var(--line);
+}
+.walkthrough summary {
+  padding: 1rem 0;
+  cursor: pointer;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 600;
+}
+.walkthrough-intro,
+.walkthrough .where,
+.walkthrough .rowlab,
+.walkthrough figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.method-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1rem 0 0;
+}
+.method-choices button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 12px;
+}
+.method-choices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.walkthrough .step {
+  padding-block: 1.25rem;
+}
+.walkthrough .step + .step {
+  border-top: 1px solid var(--line);
+}
+.walkthrough h3 {
+  margin: 0 0 0.5rem;
+}
+.walkthrough .why {
+  max-width: 95ch;
+  margin-bottom: 0.75rem;
+}
+.walkthrough .math-block {
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow-x: auto;
+  background: #fffefa;
+}
+.walkthrough .katex-display {
+  margin: 0.25rem 0 0.5rem;
+  text-align: left;
+}
+.walkthrough .katex-display > .katex {
+  text-align: left;
+}
+.walkthrough .grid-scroll {
+  overflow-x: auto;
+}
+.walkthrough .maps {
+  width: 100%;
+  border-spacing: 0.5rem;
+  text-align: left;
+}
+.walkthrough .maps img {
+  display: block;
+  width: 100%;
+  min-width: 112px;
+  max-width: 320px;
+  height: auto;
+  border-radius: 4px;
+}
+.walkthrough .rowlab {
+  min-width: 85px;
+  font-weight: 500;
+}
+.walkthrough .strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.walkthrough figure {
+  margin: 0;
+  max-width: 100%;
+}
+.walkthrough figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  height: auto;
+}
+.walkthrough .bars {
+  max-width: 640px;
+  margin-block: 0.75rem;
+}
+.walkthrough .bar {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.walkthrough .track,
+.walkthrough .fill {
+  display: block;
+  height: 0.5rem;
+  border-radius: 4px;
+}
+.walkthrough .track {
+  background: var(--line);
+}
+.walkthrough .fill {
+  background: var(--accent);
+}
+.study-intro,
+.ablation-section > p {
+  max-width: 82ch;
+  color: var(--muted);
+}
+.ablation-section {
+  border-top: 1px solid var(--line);
+  margin: 1.75rem 0;
+  padding-top: 1.25rem;
+}
+.ablation-section h2 {
+  margin-bottom: 0.45rem;
+}
+.ablation-section h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+.ablation-section figure {
+  margin: 1rem 0;
+}
+.ablation-section figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.ablation-section figcaption {
+  max-width: 88ch;
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.ablation-scene-links,
+.ablation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ablation-scene-links a,
+.ablation-links a {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.ablation-scene-links a:hover,
+.ablation-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ablation-section details {
+  margin: 0.7rem 0;
+}
+.ablation-section summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+#ablationHighlights > p {
+  margin-top: 1rem;
+}
+.ablation-links {
+  margin-top: 1rem;
+}
+.ablation-table {
+  overflow-x: auto;
+  margin-block: 0.5rem 1rem;
+}
+.ablation-table table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.ablation-table th,
+.ablation-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.ablation-table th:first-child {
+  text-align: left;
+}
+.ablation-table tbody th {
+  font-weight: 500;
 }
 #views {
   padding: 0 10px;
@@ -689,5 +909,15 @@ footer {
   }
   .zoom button {
     padding: 4px 6px;
+  }
+}
+@media (max-width: 400px) {
+  header {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  nav {
+    min-height: 34px;
   }
 }

@@ -1,7 +1,9 @@
 """Build an offline, self-contained presentation viewer from completed scene runs."""
 
+import csv
 import json
 import shutil
+from collections import defaultdict
 from pathlib import Path
 
 from check_provenance import cited_run
@@ -13,7 +15,7 @@ RESULTS = ROOT / "results"
 OUT = RESULTS / "atlas"
 TALK = ROOT / "Project Report/presentation/assets"
 LABELS = dict(zip(METHODS, ("Mertens", "SPD-MEF baseline", "SPD-MEF robust"), strict=True))
-
+WALKTHROUGH_ASSETS = ROOT / "scripts/dashboard"
 
 
 def read(path):
@@ -114,9 +116,79 @@ def talk_views(dataset, scene, dest, shake):
     return views
 
 
+def ablation_label(setting):
+    if setting == "cues-cse":
+        return "Default · all cues, full depth"
+    kind, *values = setting.split("-")
+    if kind == "depth":
+        return "1 level · no pyramid" if values == ["1"] else f"{values[0]} levels"
+    if kind == "exp":
+        return "Exponents " + " / ".join(values)
+    cues = {"c": "Contrast", "s": "Saturation", "e": "Well-exposedness"}
+    return " + ".join(cues[cue] for cue in values[0])
+
+
+def ablation_study():
+    evaluation = ROOT / "Evaluation/ablation"
+    selected = read(ROOT / "Evaluation/manifests/ablation_scenes.json")
+    stats = read(ROOT / "Evaluation/analysis/numbers.json")["ablation"]
+    run = cited_run(ROOT, "ablation")
+    scores = defaultdict(dict)
+    with (evaluation / "case-scores.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            scene, setting = row["case"].rsplit("--", 1)
+            if row["metric"] != "mef_ssim" or row["target"] != "own" or row["error"]:
+                raise ValueError(f"Unexpected ablation score: {row['id']}")
+            if setting in scores[scene]:
+                raise ValueError(f"Duplicate ablation score: {row['case']}")
+            scores[scene][setting] = float(row["score"])
+    cohort = {dataset: selected[dataset] for dataset in ("mefb", "sice")}
+    if (
+        scores.keys() != {name for names in cohort.values() for name in names}
+        or sum(len(settings) for settings in scores.values()) != stats["summary"]["jobs_valid"]
+    ):
+        raise ValueError("Ablation scores do not match the published study")
+    for name in ("depth.png", "highlights_by_depth.jpg"):
+        asset(evaluation / "figures" / name, Path("ablation") / name)
+    for filename in ("case-scores.csv", "REPORT.md"):
+        asset(evaluation / filename, Path("ablation") / filename)
+    report = OUT / "ablation/REPORT.md"
+    report.write_text(
+        report.read_text(encoding="utf-8").replace("](figures/", "]("), encoding="utf-8"
+    )
+    stats["scenes"] = cohort
+    for contrasts in stats["contrasts"].values():
+        for contrast in contrasts.values():
+            contrast["label"] = ablation_label(contrast["label"])
+    (OUT / "ablation.js").write_text(
+        "window.ABLATION = " + json.dumps(stats, allow_nan=False) + ";", encoding="utf-8"
+    )
+    scene_scores = {
+        (dataset, name): scores[name] for dataset, names in cohort.items() for name in names
+    }
+    return run, scene_scores
+
+
+def ablation_view(run, name, scores, dest):
+    depths = sorted(
+        (key for key in scores if key.startswith("depth-")), key=lambda key: int(key[6:])
+    )
+    settings = ["cues-cse", *depths, *sorted(scores.keys() - {"cues-cse", *depths})]
+    view = series(
+        "Mertens ablations",
+        "Python Mertens · scored with MATLAB MEF-SSIM",
+        [(ablation_label(key), run / "fused" / f"{name}--{key}.png") for key in settings],
+        dest / "ablation",
+    )
+    for key, layer in zip(settings, view["layers"], strict=True):
+        layer["score"] = scores[key]
+    return view
+
+
 def build():
     scenes = []
     shake = cited_run(ROOT, "shake") / "fused"
+    ablation, ablation_scores = ablation_study()
     crops = read(ROOT / "Evaluation/manifests/study_crops.json")
     for dataset, (man, metrics, subset) in DATASETS.items():
         for sc in manifest(man)["scenes"]:
@@ -124,6 +196,7 @@ def build():
             folder = RESULTS / "explore/explorer" / dataset / name
             dest = Path("images") / dataset / name
             layers = []
+            walkthrough = {}
             size = (sc["width"], sc["height"])
             for method in METHODS:
                 record = read(folder / method / "result.json")
@@ -143,7 +216,21 @@ def build():
                         "src": asset(source, dest / f"{method}.png"),
                     }
                 )
+                maps = dest / "maps" / method
+                source_maps = folder / method / "maps"
+                if source_maps.is_dir():
+                    shutil.copytree(source_maps, OUT / maps, dirs_exist_ok=True)
+                walkthrough[method] = {
+                    "large": layers[-1]["src"],
+                    "score": layers[-1]["score"],
+                    "diag": record.get("diagnostics"),
+                    "steps": record.get("steps"),
+                    "maps": maps.as_posix() + "/" if source_maps.is_dir() else None,
+                }
             inputs = scene_inputs(sc, subset)
+            luma = read(folder / "inputs/result.json")["mean_luma"]
+            if len(luma) != len(inputs):
+                raise ValueError(f"Input brightness count mismatch: {folder}")
             for i, path in enumerate(inputs, start=1):
                 source = ROOT / path
                 with Image.open(source) as im:
@@ -161,6 +248,9 @@ def build():
                 "size": size,
                 "layers": layers,
             }
+            views = [main, *talk_views(dataset, name, dest, shake)]
+            if (dataset, name) in ablation_scores:
+                views.append(ablation_view(ablation, name, ablation_scores[dataset, name], dest))
             scenes.append(
                 {
                     "id": name,
@@ -169,12 +259,24 @@ def build():
                     "thumb": thumb.as_posix(),
                     "crops": crops[dataset][name],
                     "metric": "MEF-SSIMd" if metrics[0] == "mef_ssimd" else "MEF-SSIM",
-                    "views": [main, *talk_views(dataset, name, dest, shake)],
+                    "inputs": [
+                        {"src": layer["src"], "luma": brightness}
+                        for layer, brightness in zip(layers[len(METHODS) :], luma, strict=True)
+                    ],
+                    "out": walkthrough,
+                    "views": views,
                 }
             )
     for name in ("index.html", "atlas.js", "atlas.css"):
         shutil.copyfile(ROOT / "Website" / name, OUT / name)
-    font = ROOT / "scripts/dashboard/vendor/inter"
+    for name in ("math.js", "method-steps.js"):
+        shutil.copyfile(WALKTHROUGH_ASSETS / name, OUT / name)
+    katex = WALKTHROUGH_ASSETS / "vendor/katex"
+    (OUT / "katex").mkdir(exist_ok=True)
+    for name in ("katex.min.css", "katex.min.js", "LICENSE"):
+        shutil.copyfile(katex / name, OUT / "katex" / name)
+    shutil.copytree(katex / "fonts", OUT / "katex/fonts", dirs_exist_ok=True)
+    font = WALKTHROUGH_ASSETS / "vendor/inter"
     for name in ("inter-latin-wght-normal.woff2", "LICENSE"):
         shutil.copyfile(font / name, OUT / name)
     (OUT / "scenes.js").write_text(
