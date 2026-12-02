@@ -10,7 +10,7 @@ independent registrations (ECC and SIFT) agreed within 1~px and both measured mo
 1.5~px; no scene met that rule. This is limited evidence, not proof of zero camera motion:
 the two estimators disagree by more than 1~px on 10 of the 64 exposure pairs (moving objects
 pull ECC), and smaller global motion would not be flagged. We treat the scenes as aligned,
-as their authors describe them. Robust SPD-MEF chooses its reference exposure by the authors' rule. The database's
+as their authors describe them. Robust SPD-MEF chooses its reference exposure by the authors' rule (with our indexing fix, which changes only NoiseCam; Section~2.2). The database's
 own nine published outputs per scene were scored through exactly the same path, so our
 methods can be placed among them; one of those 180 images is unreadable upstream, leaving 179.
 
@@ -86,7 +86,9 @@ behave alike here. With only two exposures robust SPD-MEF has the highest mean
 (\R{exposure.common.spd_robust.two} against \R{exposure.common.mertens.two} for Mertens), but
 the evidence for that ordering is weak: robust minus Mertens is $+0.018$, 95\% CI
 [$+0.004$, $+0.033$], Wilcoxon $p=0.12$, better on 18 of 30 scenes (paired, computed from the
-same run as the table).
+same run as the table). Scored instead against each run's own two inputs, robust SPD-MEF is
+the lowest of the three (0.923 against 0.985 for Mertens), as on MEFB: the ordering depends on
+which question is asked.
 Which three exposures matter more than how closely they are spaced: a wide triple and a
 closely spaced triple do not differ significantly (Mertens
 \R{exposure.contrasts.mertens_wide_three_close.mean_diff}, CI
@@ -157,11 +159,26 @@ warm-up, inputs in memory. At 1{,}024~px with five exposures our Mertens takes
 \R{runtime.table.sice_1024_mertens.seconds}~s, baseline SPD-MEF
 \R{runtime.table.sice_1024_spd_baseline.seconds}~s and robust SPD-MEF
 \R{runtime.table.sice_1024_spd_robust.seconds}~s; OpenCV's C++ \texttt{MergeMertens} takes
-\R{runtime.table.sice_1024_merge_mertens.seconds}~s. All scale roughly linearly with pixel
+\R{runtime.table.sice_1024_merge_mertens.seconds}~s~\cite{bradski2000}. All scale roughly linearly with pixel
 count (\texttt{Evaluation/runtime/REPORT.md}). The timing set is three SICE scenes at long sides of
 512, 1{,}024 and 2{,}048~px; one of them (P1\_126) is only 1{,}280~px wide natively and images
 are never upscaled, so its largest cell is timed at 1{,}280~px, which is why the runtime table
 has a 1{,}280~px row with one scene and a 2{,}048~px row with two. These are costs of our Python implementations, not
-of the algorithms: our Mertens favours readable, double-precision code over speed, which is
-why the compiled library is several times faster. At this size the robust variant takes more
-than twice as long as the baseline; the extra is its consistency test and histogram matching.
+of the algorithms: our Mertens favours readable, double-precision code over speed, while our
+SPD-MEF port uses fast box filters, which is why our Mertens is slower than our baseline. Two
+fairer comparisons agree that Mertens is the cheaper method. The authors' own MATLAB code, run
+the same way on all 150 study scenes, takes a median of
+\R{rts.C_authors_matlab.explorer.defaults_only.mefb.mertens.median_s}~s (Mertens) against
+\R{rts.C_authors_matlab.explorer.defaults_only.mefb.spd_baseline.median_s}~s (SPD-MEF) per MEFB pair and
+\R{rts.C_authors_matlab.explorer.defaults_only.sice.mertens.median_s}~s against
+\R{rts.C_authors_matlab.explorer.defaults_only.sice.spd_baseline.median_s}~s per SICE scene, over 20 times
+faster (\texttt{Evaluation/runtime\_summary}). Comparing the fastest version we have of each,
+OpenCV's Mertens needs
+\R{rts.A_controlled_benchmark.a61c6c93.all_sizes.ALL.merge_mertens.mean_of_dataset_norm}~s per
+megapixel per exposure, against
+\R{rts.A_controlled_benchmark.a61c6c93.all_sizes.ALL.spd_baseline.mean_of_dataset_norm}~s for our
+baseline and \R{rts.A_controlled_benchmark.a61c6c93.all_sizes.ALL.spd_robust.mean_of_dataset_norm}~s for
+our robust port: about 5$\times$ and 11$\times$ cheaper. Mertens needs three per-pixel cues and a
+small blur per pyramid level; SPD-MEF processes every pixel in about 121 overlapping
+$21\times21\times3$ patches, and the robust variant adds histogram matching and the consistency
+tests, which is why it takes more than twice as long as the baseline.

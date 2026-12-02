@@ -5,9 +5,9 @@
 are already aligned according to two independent registrations (ECC and SIFT agree within
 0.5~px and see at most 0.5~px of intrinsic shift), so every misalignment in the study is one
 we inject. The darker exposure is translated by 0.25--4~px or rotated by 0.1--1$^\circ$
-about the image centre (three seeds), while the brighter exposure is the fixed reference.
+about the image centre (three seeds, which give the same three directions for every pair), while the brighter exposure is the fixed reference.
 Four arms are kept separate: \emph{raw} (fuse the misaligned pair), \emph{ECC} and
-\emph{SIFT} (register, then fuse) and a \emph{common-motion control} in which both exposures
+\emph{SIFT} (register, then fuse; ECC~\cite{evangelidis2008}, SIFT~\cite{lowe2004} with RANSAC~\cite{fischler1981}) and a \emph{common-motion control} in which both exposures
 receive the same transform and the result is warped back, which measures resampling and
 common motion rather than misalignment. Every output is scored with MEF-SSIM against the
 clean pair, after removing the same 24~px border. All

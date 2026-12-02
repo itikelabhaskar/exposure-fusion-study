@@ -6,7 +6,7 @@ Open **How each result was made** from the comparison controls to see that scene
 
 Open **Ablations** for the Mertens study across 30 benchmark scenes. The study page includes paired results and links to full-resolution comparisons. Tested scenes also have a **Mertens ablations** view with scores for every tested setting.
 
-For slide 29 of the talk, run this command from the repository root. The slide opens the viewer at `http://127.0.0.1:8020/`.
+For slide 37 of the talk (the live demo), run this command from the repository root. The slide opens the viewer at `http://127.0.0.1:8020/`.
 
 ```sh
 uv run python -m http.server 8020 --bind 127.0.0.1 --directory results/atlas

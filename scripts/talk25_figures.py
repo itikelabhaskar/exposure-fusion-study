@@ -41,7 +41,7 @@ EQ = {
     "p_fuse": r"L^{l}\{R\} = \sum_k G^{l}\{\hat W_k\}\; L^{l}\{I_k\}",
     "p_collapse": r"R = L^{0} + {\uparrow_2}\Bigl(L^{1} + {\uparrow_2}\bigl(L^{2} + \cdots\bigr)\Bigr)",
     # SPD-MEF
-    "s_decomp": r"\mathbf{x}_k \;=\; \underbrace{\|\mathbf{x}_k-\mu_k\|}_{c_k\ \text{strength}} \cdot \underbrace{\frac{\mathbf{x}_k-\mu_k}{\|\mathbf{x}_k-\mu_k\|}}_{\mathbf{s}_k\ \text{structure}} \;+\; \underbrace{\mu_k}_{l_k\ \text{mean}}",
+    "s_decomp": r"\underbrace{\mathbf{x}_k}_{\text{patch of exposure } k} \;=\; \underbrace{\|\mathbf{x}_k-\mu_k\|}_{\text{strength}} \cdot \underbrace{\frac{\mathbf{x}_k-\mu_k}{\|\mathbf{x}_k-\mu_k\|}}_{\text{structure}} \;+\; \underbrace{\mu_k}_{\text{mean}}",
     "s_c": r"\hat c = \max_k\, c_k",
     "s_s": r"\bar{\mathbf{s}} = \frac{\sum_k c_k^{\,p}\, \mathbf{s}_k}{\sum_k c_k^{\,p}}, \qquad \hat{\mathbf{s}} = \frac{\bar{\mathbf{s}}}{\|\bar{\mathbf{s}}\|}, \qquad p = 4",
     "s_l": r"\hat l = \frac{\sum_k L_k\, l_k}{\sum_k L_k}",
@@ -54,6 +54,10 @@ EQ = {
     "r_int": r"\bigl|\, h_{k\to r}(l_k) - l_r \,\bigr| \;\le\; 0.1",
     "r_latent": r"\tilde I_k = h_{r\to k}(I_r)",
     "r_replace": r"\mathbf{x}_k \;\leftarrow\; \tilde{\mathbf{x}}_k \quad \text{for every rejected patch}",
+    # choosing a method
+    "d_rho": r"\rho = \frac{\sigma_{\tilde a b} + C}{\sigma_{\tilde a}\, \sigma_{b} + C}",
+    "d_score": r"D = \frac{\#\{\text{compared pixels with } \rho < 0.5\}}{\#\{\text{compared pixels}\}}",
+    "d_rule": r"D > 0.054 \;\Rightarrow\; \text{moving: robust SPD-MEF}, \qquad \text{else Mertens}",
     # metrics
     "q_desired": r"\hat{\mathbf{y}} = \hat c\; \hat{\mathbf{s}}",
     "q_ssim": r"S(\hat{\mathbf{y}}, \mathbf{y}) = \frac{2\sigma_{\hat y y} + C}{\sigma_{\hat y}^2 + \sigma_{y}^2 + C}",
@@ -257,6 +261,50 @@ def imf_curve(ref: int = 1, k: int = 3) -> list:
     cb = np.cumsum(np.bincount(b.ravel(), minlength=256)) / b.size
     mapping = np.searchsorted(cb, ca).clip(0, 255)
     return [[int(v), int(mapping[v])] for v in range(0, 256, 8)] + [[255, int(mapping[255])]]
+
+
+def mertens_fig3() -> dict:
+    """Mertens et al. Figure 3 for the house bracket: each input's Laplacian pyramid, its
+    weight map's Gaussian pyramid, the fused pyramid, packed as mosaics (level 0 left,
+    smaller levels to the right). Detail levels shown as 0.5 + 3 x value (grey = 0)."""
+    from mef.fusion import mertens, pyramid
+
+    stack = np.stack([read(ROOT / f"external/exposure-fusion/house/{k}.jpg") for k in "ABCD"])
+    w = mertens.normalized_weights(stack)
+    laps = [pyramid.laplacian_pyramid(im) for im in stack]
+    gws = [pyramid.gaussian_pyramid(wk) for wk in w]
+    fused = [sum(gws[k][lv][..., None] * laps[k][lv] for k in range(len(stack))) for lv in range(len(laps[0]))]
+
+    def show(level, last, colour):
+        if colour:
+            v = level if last else 0.5 + 3.0 * level
+        else:
+            v = np.repeat(level[..., None], 3, axis=-1)
+        return np.clip(v, 0, 1)
+
+    def mosaic(levels, colour=True):
+        h, wd = levels[0].shape[:2]
+        canvas = np.ones((h, wd + wd // 2 + 2, 3), np.float32)
+        x, y = wd + 2, 0
+        canvas[:h, :wd] = show(levels[0], False, colour)
+        for i, lv in enumerate(levels[1:], start=1):
+            img = show(lv, i == len(levels) - 1, colour)
+            lh, lw = img.shape[:2]
+            if x + lw > canvas.shape[1] or y + lh > h:
+                break
+            canvas[y:y + lh, x:x + lw] = img
+            if i % 2:
+                y += lh + 2
+            else:
+                x += lw + 2
+        return canvas
+
+    for k in range(len(stack)):
+        save(mosaic(laps[k]), f"fig3_lap_{k + 1}.png")
+        save(mosaic(gws[k], colour=False), f"fig3_weight_{k + 1}.png")
+    save(mosaic(fused), "fig3_fused.png")
+    save(np.clip(pyramid.reconstruct(fused), 0, 1), "fig3_final.png")
+    return {"levels": len(laps[0])}
 
 
 def main() -> None:

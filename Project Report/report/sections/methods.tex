@@ -13,7 +13,10 @@ decomposition} (SPD-MEF) of Ma et al.~\cite{ma2017}. Following the proposal, rob
 an explicit experimental variable: performance is measured as capture conditions become
 harder, from aligned static scenes, to controlled residual misalignment, to genuine object
 motion. The project does not propose a new fusion algorithm and does not recover HDR
-radiance; its contribution is a controlled, reproducible comparison.
+radiance. Its contributions are a controlled, reproducible comparison of the two methods; four
+studies beyond the proposal (camera shake with moving objects, hyperparameter sweeps of the
+authors' code, a check of the metrics against human scores, and per-image settings); and a
+simple framework that chooses the method from the inputs (Section~\ref{sec:extensions}).
 
 \section{Methods}
 
@@ -25,7 +28,7 @@ of width $\sigma=0.2$ around mid-grey, multiplied across channels). They combine
 $W_k = C_k^{\alpha} S_k^{\beta} E_k^{\gamma}$ (default exponents 1), normalised so the
 weights sum to one at every pixel. Blending the images directly with these weights leaves
 seams, so the paper blends band by band: the Laplacian pyramid of each image is weighted by
-the Gaussian pyramid of its weight map, and the summed pyramid is collapsed. Our
+the Gaussian pyramid of its weight map~\cite{burt1983}, and the summed pyramid is collapsed. Our
 implementation is written from scratch; where the paper is silent (border handling,
 pyramid depth, greyscale coefficients, the $10^{-12}$ guard in the normalisation) it
 follows the authors' released code, as audited in round~1 (\texttt{Evaluation/m2/NOTES.md}).
@@ -41,12 +44,19 @@ a structural consistency test: patches whose structure disagrees with the refere
 (threshold $T_s=0.8$) or whose intensity disagrees with the reference after an intensity
 mapping ($T_m=0.1$) are replaced by a latent patch made by histogram-matching the
 reference, which suppresses ghosts. The authors release only the robust function; the
-static \emph{baseline} is that same code with replacement disabled. Our port is a
-vectorised Python implementation that follows the authors' code wherever it departs from
-the paper (\texttt{Evaluation/m3/NOTES.md}).
+static \emph{baseline} is that same code with replacement disabled. Our port is a vectorised Python implementation that follows the authors' code wherever it departs from
+the paper (\texttt{Evaluation/m3/NOTES.md}). It computes all patch statistics at once with box
+filters instead of looping over patch positions, so on the authors' test sequence, on the same
+laptop, it takes \R{rts.E_early_checks.m3_one_scene.matlab.baseline_python_seconds}~s (baseline) and
+\R{rts.E_early_checks.m3_one_scene.matlab.robust_python_seconds}~s (robust) against
+\R{rts.E_early_checks.m3_one_scene.matlab.native_seconds.baseline_seconds}~s for the authors' MATLAB
+(about 15$\times$ and 6$\times$ faster) with the same output (Section~\ref{sec:validation}). One
+deliberate difference: the authors' reference selection sorts the stack by brightness but
+returns the sorted position, which their code then uses on the unsorted stack; ours returns the
+intended exposure. This changes the reference in one scene (NoiseCam).
 
 \subsection{What is compared, and how}
-\textbf{Metrics.} MEF-SSIM~\cite{ma2015} scores static fusion against its input bracket;
+\textbf{Metrics.} MEF-SSIM~\cite{ma2015}, built on the structure terms of SSIM~\cite{wang2004}, scores static fusion against its input bracket;
 MEF-SSIMd~\cite{fang2020} scores dynamic scenes, judging static and moving regions
 separately and trying every exposure as reference. Both are the official MATLAB code, run
 unchanged (we reproduce all 2{,}100 of MEFB's stored MEF-SSIM values to $5\times10^{-6}$,
@@ -62,7 +72,7 @@ ran before its definition commit and is disclosed in Section~\ref{sec:deviations
 The pixels a metric scores are exactly the pixels a method fused. Resolution follows each
 dataset's convention: MEFB at native size (at most 1{,}200~px), DeghostingIQA at the
 database's own fused size, SICE capped at a 1{,}024~px long side. For each contrast we
-report per-scene paired differences: mean, a bootstrap 95\% confidence interval (10{,}000
+report per-scene paired differences: mean, a bootstrap~\cite{efron1979} 95\% confidence interval (10{,}000
 resamples, seed 0), a two-sided Wilcoxon signed-rank test, and win/tie/loss counts (a tie is
 $|\Delta| < 10^{-4}$), with valid and expected units. P-values are descriptive and not
 corrected for multiple comparisons; effect sizes and intervals are the main evidence.

@@ -1,0 +1,139 @@
+\section{Beyond the proposal}
+\label{sec:extensions}
+
+Four analyses go beyond the proposal. The camera-shake study's design was committed before
+its results (\texttt{Project Report/analysis/shake.md}); the other three analyse runs of the
+authors' MATLAB code and of the studies above. Numbers in this section are generated from
+\texttt{Evaluation/shake}, \texttt{Evaluation/method\_choice} and
+\texttt{Evaluation/runtime\_summary}, or quoted from the committed analysis notes in
+\texttt{Project Report/analysis} where marked.
+
+\subsection{Camera shake with moving objects}
+\label{sec:shake}
+
+\textbf{Design.} Section~\ref{sec:misalignment} shook the camera on static pairs and
+Section~\ref{sec:dynamic} had moving objects with a still camera; a hand-held bracket has
+both. On all 20 DeghostingIQA sequences every exposure except the SPD-MEF reference was
+moved, each in its own random direction (seed 1701): translations of 1, 2 and 4~px and a
+0.5$^\circ$ rotation. Mertens and robust SPD-MEF fused each case raw, after ECC and after
+SIFT~+~RANSAC registration~\cite{evangelidis2008,lowe2004,fischler1981}; outputs are scored
+with MEF-SSIMd against the unshaken inputs after removing a 24~px border
+(\R{shake.counts.cases_ok} of \R{shake.counts.cases_expected} cases scored).
+
+\textbf{Results.} Without registration Mertens collapses
+(\R{shake.means.mertens.raw.clean.mean} without shake, \R{shake.means.mertens.raw.t4.mean} at
+4~px), while robust SPD-MEF loses much less (\R{shake.means.spd_robust.raw.clean.mean} to
+\R{shake.means.spd_robust.raw.t4.mean}), plausibly because its consistency test drops shifted
+exposures just as it drops moving objects. Registering first helps robust SPD-MEF (ECC
+$+$\R{shake.primary.robust_ecc_raw_at_4_px.mean_diff}, SIFT
+$+$\R{shake.secondary.robust_sift_raw_at_4_px.mean_diff}) but leaves it below the unshaken result
+in all 20 scenes (ECC \R{shake.primary.robust_ecc_4_px_clean.mean_diff}). Moving objects pull
+ECC off: at 4~px, \R{shake.registration.ecc.t4.over_1px} of
+\R{shake.registration.ecc.t4.exposures} registered exposures are more than 1~px wrong and the
+worst is \R{shake.registration.ecc.t4.max}~px off, while ECC reports convergence; SIFT with
+RANSAC treats the moving objects as outliers and stays below
+\R{shake.registration.sift.t4.max}~px. After registration robust SPD-MEF keeps its whole lead
+over Mertens ($+$\R{shake.primary.robust_mertens_ecc_4_px.mean_diff},
+\R{shake.primary.robust_mertens_ecc_4_px.wins} of 20 scenes). For a hand-held bracket with
+motion: register with SIFT, then fuse with robust SPD-MEF. The shake is simulated, with one
+seed, so this is a controlled test rather than real hand-held capture.
+
+\subsection{Hyperparameter sweeps}
+\label{sec:sweeps}
+
+\textbf{Design.} With the authors' MATLAB code, one setting at a time around their
+defaults: every setting of both methods on 30 scenes chosen before any result (12 MEFB,
+8 SICE, 10 DeghostingIQA; 1{,}390 fusions), then the settings that mattered on all 150 scenes
+(1{,}650 fusions). Each value is compared with the default on the same scenes
+(\texttt{Project Report/analysis/sweeps.md}; numbers quoted from there).
+
+\textbf{The authors' defaults are close to optimal.} Almost every single change moves the mean
+score by less than $\pm0.003$. The two large effects are ones where the default is already
+right: a two-level Mertens pyramid loses 0.30--0.46, and a narrow SPD-MEF local spread
+($\sigma_l=0.2$ instead of 0.5) loses up to 0.065. Some best values depend on the data:
+dropping Mertens' well-exposedness cue helps two-exposure MEFB pairs ($+0.0024$) but hurts
+five-exposure SICE scenes ($-0.0060$).
+
+\textbf{One genuine trade-off: robust SPD-MEF's structure threshold.} Loosening it from 0.8 to
+0.5 improves 94 of 100 static MEFB pairs ($+0.0182$, 95\% CI [$+0.0137$, $+0.0239$]) because
+fewer good patches are rejected, and worsens 18 of 20 moving scenes ($-0.0176$, CI
+[$-0.0237$, $-0.0119$]) because some ghosts get through. No single value is best for both,
+which motivates choosing by scene type (Section~\ref{sec:framework}).
+
+\subsection{Can the metrics be trusted?}
+\label{sec:trust}
+
+Ranking the database's nine published results within each DeghostingIQA scene, MEF-SSIMd
+agrees with the human scores (mean Spearman $\rho=0.736$) and MEF-SSIM does not
+($\rho=0.214$). On the 20 moving scenes MEF-SSIM ranks robust SPD-MEF last of our three
+methods in 19 scenes, while MEF-SSIMd ranks it first in all 20 and the images agree with
+MEF-SSIMd: MEF-SSIM rewards blended structure, so ghosts score well. Moving scenes must
+therefore be scored with MEF-SSIMd. Both metrics work on grey levels: a black-and-white copy
+of an output scores exactly the same (5 of 5 cases), so colour artefacts go unscored.
+MEF-SSIMd also shares parts of robust SPD-MEF's design (a reference exposure, histogram
+matching), so the size of robust's lead may be inflated; its direction was confirmed by eye on
+every scene (\texttt{Project Report/analysis/metric\_trust.md}).
+
+\subsection{A proposed framework: choosing the method from the inputs}
+\label{sec:framework}
+
+The studies give a clear rule of thumb: on static scenes Mertens and baseline SPD-MEF score
+the same while Mertens is cheaper (Section~\ref{sec:ablation}), robust SPD-MEF is needed only
+when something moves, and its consistency test hurts static scenes. We turn this into a
+three-step framework that looks only at the inputs (\texttt{scripts/method\_choice.py}).
+
+\textbf{Step 1: is anything moving?} The exposures are sorted by brightness; each neighbouring
+pair is registered with SIFT and RANSAC, the darker one is histogram-matched to the brighter
+one, and at every pixel that is well exposed (local mean in $[0.04, 0.96]$) and textured
+(local standard deviation above 0.02) in both, the structure term of SSIM~\cite{wang2004} is
+computed over a $15\times15$ window. The motion score $D$ is the share of those pixels whose
+structure correlation is below 0.5; a scene takes its most dissimilar pair, and a scene with
+$D$ above a cut (\R{choice.cut}, fitted on the 150 study scenes) is called moving. With the cut
+refitted with each scene left out, the test catches \R{choice.loo_150.moving_detected} of
+\R{choice.loo_150.moving_total} DeghostingIQA scenes and keeps
+\R{choice.loo_150.static_detected} of \R{choice.loo_150.static_total} MEFB and SICE scenes
+static. Applied unchanged to 50 new two-exposure brackets (20 DeghostingIQA scenes cut to their
+darkest and brightest exposure, 30 SICE pairs), it catches
+\R{choice.two_exposure_transfer.moving_detected} of 20 moving brackets and keeps
+\R{choice.two_exposure_transfer.static_detected} of 30 static ones; two exposures far apart
+share few comparable pixels, so motion is harder to see. Several flagged MEFB pairs contain
+real motion found earlier by hand (a fountain, waves, a boat).
+
+\textbf{Step 2: pick the method.} Static scenes go to Mertens, moving scenes to robust
+SPD-MEF. With the leave-one-out decisions, \R{choice.by_dataset.mefb.routed_robust} MEFB pairs,
+\R{choice.by_dataset.sice.routed_robust} SICE scene and
+\R{choice.by_dataset.deghostingiqa.routed_robust} DeghostingIQA scenes go to robust SPD-MEF:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Dataset (metric) & Always Mertens & Always robust & Routed \\
+\midrule
+MEFB, 100 (MEF-SSIM) & \R{choice.quality.mefb.mertens} & \R{choice.quality.mefb.spd_robust} & \R{choice.quality.mefb.routed} \\
+SICE, 30, five exposures (MEF-SSIM) & \R{choice.quality.sice.mertens} & \R{choice.quality.sice.spd_robust} & \R{choice.quality.sice.routed} \\
+DeghostingIQA, 20 (MEF-SSIMd) & \R{choice.quality.deghostingiqa.mertens} & \R{choice.quality.deghostingiqa.spd_robust} & \R{choice.quality.deghostingiqa.routed} \\
+\bottomrule
+\end{tabular}
+\caption{Mean score when every scene uses one method, and when the motion test chooses.}
+\label{tab:routing}
+\end{table}
+
+Moving scenes keep most of robust's gain at a fraction of the cost (119 of the 150 scenes take
+the cheap Mertens path); the price is the MEFB pairs flagged as moving, which then pay robust's
+static penalty.
+
+\textbf{Step 3: tune the chosen method from image statistics.} From statistics measured before
+fusing (number of exposures, darkest and brightest mean brightness, their spread, robust's
+rejected share), a one-line rule ``if feature $<$ cut use A, else B'' was fitted for each
+setting, with each of the 150 scenes left out in turn (\texttt{Project
+Report/analysis/adaptive.md}; numbers quoted from there). For Mertens, ``four or fewer
+exposures: $\sigma=0.4$, else 0.3'' and ``four or fewer: exposure exponent 0, else 0.5'' gain
+$+0.0018$ and $+0.0020$ on held-out scenes: real, but below what a viewer could see. For robust
+SPD-MEF, ``two exposures: structure threshold 0.5, else 0.8'' gains $+0.0120$ (CI [$+0.0088$,
+$+0.0160$], 94 better, 6 worse), but the gain comes from static pairs: on moving scenes cut to
+two exposures it is a coin flip ($-0.003$). Inside the framework robust SPD-MEF only sees moving
+scenes, so it keeps the default 0.8.
+
+\textbf{Limits.} Static and moving labels are the datasets' own; the cut was fitted and tested
+on scenes from the same three datasets, with the 50 new brackets as the only held-out check.

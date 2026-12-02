@@ -1,5 +1,5 @@
 # ruff: noqa: E501  (LaTeX strings and figure coordinates read better on one line)
-"""Pictures for the 25-minute talk (Project Report/presentation/build_talk25.js) -> Project Report/presentation/assets/.
+"""Pictures for the 25-minute talk (the deck in Project Report/presentation/) -> Project Report/presentation/assets/.
 
 Every picture is an original full-resolution output or input. Crops are cut from the
 originals and saved as PNG with no resizing, so zooming in on a slide shows real pixels.

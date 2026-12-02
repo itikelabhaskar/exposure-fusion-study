@@ -1,0 +1,2981 @@
+{
+ "cut": 0.05380700067624266,
+ "rho_threshold": 0.5,
+ "window": 15,
+ "long_side": 768,
+ "loo_150": {
+  "moving_detected": 18,
+  "moving_total": 20,
+  "static_detected": 117,
+  "static_total": 130
+ },
+ "fixed_cut_150": {
+  "moving_detected": 18,
+  "moving_total": 20,
+  "static_detected": 117,
+  "static_total": 130
+ },
+ "two_exposure_transfer": {
+  "moving_detected": 14,
+  "moving_total": 20,
+  "static_detected": 30,
+  "static_total": 30
+ },
+ "by_dataset": {
+  "mefb": {
+   "n": 100,
+   "routed_robust": 12,
+   "score_median": 0.0,
+   "score_max": 0.8333065939355045,
+   "score_min": 0.0
+  },
+  "sice": {
+   "n": 30,
+   "routed_robust": 1,
+   "score_median": 0.0,
+   "score_max": 0.3172035462130937,
+   "score_min": 0.0
+  },
+  "deghostingiqa": {
+   "n": 20,
+   "routed_robust": 18,
+   "score_median": 0.11106761785266073,
+   "score_max": 0.42901137136884343,
+   "score_min": 0.0032268384365983153
+  },
+  "deghostingiqa_two": {
+   "n": 20,
+   "routed_robust": 14,
+   "score_median": 0.10423619279883975,
+   "score_max": 0.43409367678163213,
+   "score_min": 0.002002406770011128
+  },
+  "sice_two": {
+   "n": 30,
+   "routed_robust": 0,
+   "score_median": 0.0,
+   "score_max": 0.0029041241214693013,
+   "score_min": 0.0
+  }
+ },
+ "quality": {
+  "mefb": {
+   "n": 100,
+   "routed": 0.9617556399999999,
+   "mertens": 0.9757083900000001,
+   "spd_baseline": 0.9770363799999999,
+   "spd_robust": 0.93997553
+  },
+  "sice": {
+   "n": 30,
+   "routed": 0.98510953019,
+   "mertens": 0.9860762395766667,
+   "spd_baseline": 0.98488236216,
+   "spd_robust": 0.98018938857
+  },
+  "deghostingiqa": {
+   "n": 20,
+   "routed": 0.949259926445,
+   "mertens": 0.82862027975,
+   "spd_baseline": 0.84778035931,
+   "spd_robust": 0.96317582224
+  }
+ },
+ "scenes": [
+  {
+   "dataset": "mefb",
+   "scene": "building",
+   "moving": false,
+   "k": 2,
+   "score": 0.004283394234673163,
+   "pairs": [
+    0.0043
+   ],
+   "valid": [
+    0.445
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "buildingRoad",
+   "moving": false,
+   "k": 2,
+   "score": 0.011452867047152105,
+   "pairs": [
+    0.0115
+   ],
+   "valid": [
+    0.354
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "disney1",
+   "moving": false,
+   "k": 2,
+   "score": 9.987565480976185e-06,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.453
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "disney2",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.203
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "door2",
+   "moving": false,
+   "k": 2,
+   "score": 0.026580299307572035,
+   "pairs": [
+    0.0266
+   ],
+   "valid": [
+    0.121
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "flower",
+   "moving": false,
+   "k": 2,
+   "score": 0.0015288182235132244,
+   "pairs": [
+    0.0015
+   ],
+   "valid": [
+    0.104
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "flowerGate",
+   "moving": false,
+   "k": 2,
+   "score": 0.26895251991002495,
+   "pairs": [
+    0.269
+   ],
+   "valid": [
+    0.037
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "flowerGate2",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.157
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "hyderPark",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.455
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "road",
+   "moving": false,
+   "k": 2,
+   "score": 0.18539980668271328,
+   "pairs": [
+    0.1854
+   ],
+   "valid": [
+    0.477
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "town",
+   "moving": false,
+   "k": 2,
+   "score": 0.23927818565094133,
+   "pairs": [
+    0.2393
+   ],
+   "valid": [
+    0.249
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "town2",
+   "moving": false,
+   "k": 2,
+   "score": 0.03448111861504804,
+   "pairs": [
+    0.0345
+   ],
+   "valid": [
+    0.048
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "hongkong_01",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.394
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "hongkong_02",
+   "moving": false,
+   "k": 2,
+   "score": 3.8345868780437036e-05,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.413
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "uk_01",
+   "moving": false,
+   "k": 2,
+   "score": 4.3325679130020364e-05,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.522
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "horse",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.327
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "dessert",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.447
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "crete",
+   "moving": false,
+   "k": 2,
+   "score": 0.0014871508274052533,
+   "pairs": [
+    0.0015
+   ],
+   "valid": [
+    0.477
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "sculpture",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.122
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "tianchi",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.196
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_01",
+   "moving": false,
+   "k": 2,
+   "score": 0.042251503867086794,
+   "pairs": [
+    0.0423
+   ],
+   "valid": [
+    0.23
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_02",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.419
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_03",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.233
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_04",
+   "moving": false,
+   "k": 2,
+   "score": 0.004382307252064427,
+   "pairs": [
+    0.0044
+   ],
+   "valid": [
+    0.467
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_05",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.39
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_06",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.193
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_07",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.323
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_08",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.204
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_09",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.289
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_10",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.184
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_11",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.149
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_12",
+   "moving": false,
+   "k": 2,
+   "score": 0.008291403869321807,
+   "pairs": [
+    0.0083
+   ],
+   "valid": [
+    0.072
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_13",
+   "moving": false,
+   "k": 2,
+   "score": 0.004575031392969731,
+   "pairs": [
+    0.0046
+   ],
+   "valid": [
+    0.286
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_14",
+   "moving": false,
+   "k": 2,
+   "score": 0.00028411350902912734,
+   "pairs": [
+    0.0003
+   ],
+   "valid": [
+    0.223
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ICCV_15",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.304
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Candle",
+   "moving": false,
+   "k": 2,
+   "score": 0.0015798800145178163,
+   "pairs": [
+    0.0016
+   ],
+   "valid": [
+    0.251
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "TableLamp",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.338
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Memorial",
+   "moving": false,
+   "k": 2,
+   "score": 0.11191591881924573,
+   "pairs": [
+    0.1119
+   ],
+   "valid": [
+    0.735
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Arno",
+   "moving": false,
+   "k": 2,
+   "score": 0.022675002981311438,
+   "pairs": [
+    0.0227
+   ],
+   "valid": [
+    0.338
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Balloons",
+   "moving": false,
+   "k": 2,
+   "score": 0.042974408498309996,
+   "pairs": [
+    0.043
+   ],
+   "valid": [
+    0.012
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "BelgiumHouse",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.117
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Cave",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.024
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ChineseGarden",
+   "moving": false,
+   "k": 2,
+   "score": 0.0004364652137224663,
+   "pairs": [
+    0.0004
+   ],
+   "valid": [
+    0.395
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Church",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.485
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Farmhouse",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.238
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "House",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.072
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Kluki",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.43
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Lamp",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.003
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Landscape",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.479
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Laurenziana",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.447
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Lighthouse",
+   "moving": false,
+   "k": 2,
+   "score": 0.018234198784386747,
+   "pairs": [
+    0.0182
+   ],
+   "valid": [
+    0.164
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "MadisonCapitol",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.219
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Mask",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.322
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Office",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.166
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Ostrow",
+   "moving": false,
+   "k": 2,
+   "score": 0.0804443359375,
+   "pairs": [
+    0.0804
+   ],
+   "valid": [
+    0.235
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Room",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.56
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Set",
+   "moving": false,
+   "k": 2,
+   "score": 0.014986414986414986,
+   "pairs": [
+    0.015
+   ],
+   "valid": [
+    0.401
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Studio",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.115
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Tower",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.139
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Venice",
+   "moving": false,
+   "k": 2,
+   "score": 0.19465007273315016,
+   "pairs": [
+    0.1947
+   ],
+   "valid": [
+    0.354
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Window",
+   "moving": false,
+   "k": 2,
+   "score": 0.0001840264998159735,
+   "pairs": [
+    0.0002
+   ],
+   "valid": [
+    0.387
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "YellowHall",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.606
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "507",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.404
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "AirBellowsGap",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.036
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "AmikeusBeaverDam",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.632
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ArtistPalette",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.096
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "BalancedRock",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.383
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "BarHarborSunrise",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.13
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Bathtub",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.209
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "BloomingGorse",
+   "moving": false,
+   "k": 2,
+   "score": 0.015826157387671583,
+   "pairs": [
+    0.0158
+   ],
+   "valid": [
+    0.492
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Exploratorium",
+   "moving": false,
+   "k": 2,
+   "score": 0.25694711489809546,
+   "pairs": [
+    0.2569
+   ],
+   "valid": [
+    0.518
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "WaffleHouse",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.216
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "WallDrug",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.355
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Zentrum",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.153
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Knossos6",
+   "moving": false,
+   "k": 2,
+   "score": 0.00022786612864941847,
+   "pairs": [
+    0.0002
+   ],
+   "valid": [
+    0.422
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Knossos7",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.415
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Knossos8",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.265
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Lake1",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.064
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Museum1",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.202
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Stream",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.098
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "TestChart1",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.057
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Chair",
+   "moving": false,
+   "k": 2,
+   "score": 0.012943632567849687,
+   "pairs": [
+    0.0129
+   ],
+   "valid": [
+    0.091
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ColorChecker",
+   "moving": false,
+   "k": 2,
+   "score": 0.4745514950166113,
+   "pairs": [
+    0.4746
+   ],
+   "valid": [
+    0.098
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Door",
+   "moving": false,
+   "k": 2,
+   "score": 0.001448975367418754,
+   "pairs": [
+    0.0014
+   ],
+   "valid": [
+    0.062
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Garage",
+   "moving": false,
+   "k": 2,
+   "score": 0.0042268041237113405,
+   "pairs": [
+    0.0042
+   ],
+   "valid": [
+    0.126
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Igloo",
+   "moving": false,
+   "k": 2,
+   "score": 0.35035600294623126,
+   "pairs": [
+    0.3504
+   ],
+   "valid": [
+    0.051
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Land",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.542
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "LivingRoom",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.36
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Night",
+   "moving": false,
+   "k": 2,
+   "score": 0.8333065939355045,
+   "pairs": [
+    0.8333
+   ],
+   "valid": [
+    0.014
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "PantrySmallISO",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.016
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Preschool",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.162
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "SevenElevenNight",
+   "moving": false,
+   "k": 2,
+   "score": 0.00969846587903368,
+   "pairs": [
+    0.0097
+   ],
+   "valid": [
+    0.13
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Sky",
+   "moving": false,
+   "k": 2,
+   "score": 0.3683291520321124,
+   "pairs": [
+    0.3683
+   ],
+   "valid": [
+    0.507
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Tree",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.265
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "TreyRatcliff",
+   "moving": false,
+   "k": 2,
+   "score": 0.016859331145045432,
+   "pairs": [
+    0.0169
+   ],
+   "valid": [
+    0.288
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Villa",
+   "moving": false,
+   "k": 2,
+   "score": 0.0023358772188725387,
+   "pairs": [
+    0.0023
+   ],
+   "valid": [
+    0.302
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "Window2",
+   "moving": false,
+   "k": 2,
+   "score": 0.08292331693267731,
+   "pairs": [
+    0.0829
+   ],
+   "valid": [
+    0.108
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "WindowTrim",
+   "moving": false,
+   "k": 2,
+   "score": 0.01166674657588979,
+   "pairs": [
+    0.0117
+   ],
+   "valid": [
+    0.181
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "WillyDesk",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.352
+   ]
+  },
+  {
+   "dataset": "mefb",
+   "scene": "ArchSequence",
+   "moving": false,
+   "k": 2,
+   "score": 0.0022287759742452553,
+   "pairs": [
+    0.0022
+   ],
+   "valid": [
+    0.346
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_8",
+   "moving": false,
+   "k": 5,
+   "score": 5.4000783011353663e-05,
+   "pairs": [
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.188,
+    0.635,
+    0.643,
+    0.505
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_22",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.059,
+    0.212,
+    0.255,
+    0.191
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_28",
+   "moving": false,
+   "k": 5,
+   "score": 4.602435839167879e-05,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.442,
+    0.601,
+    0.545,
+    0.373
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_39",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.051,
+    0.112,
+    0.839,
+    0.52
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_42",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.338,
+    0.679,
+    0.753,
+    0.526
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_78",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.122,
+    0.18,
+    0.355,
+    0.553
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_95",
+   "moving": false,
+   "k": 5,
+   "score": 0.004307265333040228,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0043,
+    0.0003
+   ],
+   "valid": [
+    0.05,
+    0.688,
+    0.74,
+    0.098
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_99",
+   "moving": false,
+   "k": 5,
+   "score": 8.030902914414667e-06,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.633,
+    0.715,
+    0.68,
+    0.468
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_115",
+   "moving": false,
+   "k": 5,
+   "score": 2.7071135208718454e-05,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.013,
+    0.634,
+    0.658,
+    0.064
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_117",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.562,
+    0.869,
+    0.884,
+    0.577
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_126",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.475,
+    0.6,
+    0.569,
+    0.302
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_129",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.522,
+    0.768,
+    0.744,
+    0.589
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_149",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.65,
+    0.801,
+    0.797,
+    0.682
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_155",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.663,
+    0.756,
+    0.705,
+    0.499
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_168",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.858,
+    0.884,
+    0.884,
+    0.788
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_173",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.287,
+    0.472,
+    0.532,
+    0.376
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_274",
+   "moving": false,
+   "k": 5,
+   "score": 0.004944418313850107,
+   "pairs": [
+    0.0049,
+    0.0026,
+    0.0001,
+    0.0001
+   ],
+   "valid": [
+    0.223,
+    0.763,
+    0.778,
+    0.453
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_275",
+   "moving": false,
+   "k": 5,
+   "score": 2.7260305247268007e-05,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.282,
+    0.769,
+    0.749,
+    0.317
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_293",
+   "moving": false,
+   "k": 5,
+   "score": 0.002507392981213693,
+   "pairs": [
+    0.0025,
+    0.0001,
+    0.0004,
+    0.0
+   ],
+   "valid": [
+    0.267,
+    0.675,
+    0.509,
+    0.303
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_294",
+   "moving": false,
+   "k": 5,
+   "score": 0.3172035462130937,
+   "pairs": [
+    0.3172,
+    0.2624,
+    0.1214,
+    0.0
+   ],
+   "valid": [
+    0.255,
+    0.382,
+    0.341,
+    0.241
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_309",
+   "moving": false,
+   "k": 5,
+   "score": 0.02088167053364269,
+   "pairs": [
+    0.0209,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.03,
+    0.063,
+    0.127,
+    0.145
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_332",
+   "moving": false,
+   "k": 5,
+   "score": 0.0015925853403824816,
+   "pairs": [
+    0.0013,
+    0.0016,
+    0.0001,
+    0.0
+   ],
+   "valid": [
+    0.09,
+    0.587,
+    0.481,
+    0.059
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_337",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.345,
+    0.779,
+    0.74,
+    0.14
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_339",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.167,
+    0.685,
+    0.73,
+    0.263
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P1_344",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.041,
+    0.604,
+    0.781,
+    0.296
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P2_27",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.24,
+    0.316,
+    0.379,
+    0.41
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P2_54",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.162,
+    0.294,
+    0.338,
+    0.341
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P2_57",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.147,
+    0.341,
+    0.572,
+    0.635
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P2_120",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.695,
+    0.846,
+    0.842,
+    0.487
+   ]
+  },
+  {
+   "dataset": "sice",
+   "scene": "P2_121",
+   "moving": false,
+   "k": 5,
+   "score": 0.0,
+   "pairs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "valid": [
+    0.561,
+    0.738,
+    0.727,
+    0.41
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Arch",
+   "moving": true,
+   "k": 5,
+   "score": 0.14953166659687034,
+   "pairs": [
+    0.0395,
+    0.0157,
+    0.1495,
+    0.1367
+   ],
+   "valid": [
+    0.38,
+    0.484,
+    0.557,
+    0.535
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Brunswick",
+   "moving": true,
+   "k": 3,
+   "score": 0.10951867765818976,
+   "pairs": [
+    0.0919,
+    0.1095
+   ],
+   "valid": [
+    0.557,
+    0.545
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Campus",
+   "moving": true,
+   "k": 6,
+   "score": 0.09472257920321842,
+   "pairs": [
+    0.0947,
+    0.0873,
+    0.0393,
+    0.0153,
+    0.0174
+   ],
+   "valid": [
+    0.379,
+    0.56,
+    0.529,
+    0.452,
+    0.352
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Cliff",
+   "moving": true,
+   "k": 3,
+   "score": 0.07511921734428002,
+   "pairs": [
+    0.0458,
+    0.0751
+   ],
+   "valid": [
+    0.588,
+    0.362
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Forest",
+   "moving": true,
+   "k": 4,
+   "score": 0.39441401192322467,
+   "pairs": [
+    0.0928,
+    0.0389,
+    0.3944
+   ],
+   "valid": [
+    0.871,
+    0.89,
+    0.894
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Horse",
+   "moving": true,
+   "k": 3,
+   "score": 0.19644012442484562,
+   "pairs": [
+    0.0929,
+    0.1964
+   ],
+   "valid": [
+    0.418,
+    0.486
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Lady",
+   "moving": true,
+   "k": 3,
+   "score": 0.1059063384353224,
+   "pairs": [
+    0.062,
+    0.1059
+   ],
+   "valid": [
+    0.47,
+    0.416
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Llandudno",
+   "moving": true,
+   "k": 3,
+   "score": 0.0032268384365983153,
+   "pairs": [
+    0.0004,
+    0.0032
+   ],
+   "valid": [
+    0.782,
+    0.827
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Men",
+   "moving": true,
+   "k": 3,
+   "score": 0.12044393719912792,
+   "pairs": [
+    0.0295,
+    0.1204
+   ],
+   "valid": [
+    0.318,
+    0.309
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "NoiseCam",
+   "moving": true,
+   "k": 10,
+   "score": 0.42901137136884343,
+   "pairs": [
+    0.429,
+    0.3581,
+    0.3303,
+    0.3817,
+    0.4132,
+    0.4216,
+    0.3383,
+    0.4123,
+    0.3552
+   ],
+   "valid": [
+    0.464,
+    0.39,
+    0.374,
+    0.402,
+    0.437,
+    0.435,
+    0.406,
+    0.435,
+    0.387
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Office",
+   "moving": true,
+   "k": 3,
+   "score": 0.0885697581541654,
+   "pairs": [
+    0.0886,
+    0.0337
+   ],
+   "valid": [
+    0.275,
+    0.548
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "ProfJeonEigth",
+   "moving": true,
+   "k": 7,
+   "score": 0.11236359079690761,
+   "pairs": [
+    0.0369,
+    0.0225,
+    0.0881,
+    0.1124,
+    0.0078,
+    0.0792
+   ],
+   "valid": [
+    0.371,
+    0.468,
+    0.485,
+    0.468,
+    0.384,
+    0.236
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Puppets",
+   "moving": true,
+   "k": 5,
+   "score": 0.1921986354945246,
+   "pairs": [
+    0.0,
+    0.0683,
+    0.1922,
+    0.0
+   ],
+   "valid": [
+    0.338,
+    0.402,
+    0.394,
+    0.428
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Readingman",
+   "moving": true,
+   "k": 3,
+   "score": 0.4018734292894677,
+   "pairs": [
+    0.3756,
+    0.4019
+   ],
+   "valid": [
+    0.391,
+    0.178
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Russ1",
+   "moving": true,
+   "k": 3,
+   "score": 0.011798090169435647,
+   "pairs": [
+    0.0093,
+    0.0118
+   ],
+   "valid": [
+    0.748,
+    0.648
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "SculptureGarden",
+   "moving": true,
+   "k": 5,
+   "score": 0.08584875985880215,
+   "pairs": [
+    0.0858,
+    0.0574,
+    0.0315,
+    0.0804
+   ],
+   "valid": [
+    0.395,
+    0.478,
+    0.592,
+    0.649
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Square",
+   "moving": true,
+   "k": 3,
+   "score": 0.10977164490841383,
+   "pairs": [
+    0.1098,
+    0.1087
+   ],
+   "valid": [
+    0.656,
+    0.689
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Tate3",
+   "moving": true,
+   "k": 3,
+   "score": 0.13735183841315918,
+   "pairs": [
+    0.0675,
+    0.1374
+   ],
+   "valid": [
+    0.543,
+    0.505
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "Wroclav",
+   "moving": true,
+   "k": 3,
+   "score": 0.14467262360986802,
+   "pairs": [
+    0.1085,
+    0.1447
+   ],
+   "valid": [
+    0.479,
+    0.514
+   ]
+  },
+  {
+   "dataset": "deghostingiqa",
+   "scene": "YWFusionopolis",
+   "moving": true,
+   "k": 6,
+   "score": 0.06463959285417532,
+   "pairs": [
+    0.0068,
+    0.0157,
+    0.0344,
+    0.0544,
+    0.0646
+   ],
+   "valid": [
+    0.55,
+    0.624,
+    0.589,
+    0.54,
+    0.491
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Arch",
+   "moving": true,
+   "k": 2,
+   "score": 0.002012072434607646,
+   "pairs": [
+    0.002
+   ],
+   "valid": [
+    0.331
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Brunswick",
+   "moving": true,
+   "k": 2,
+   "score": 0.10017922837468163,
+   "pairs": [
+    0.1002
+   ],
+   "valid": [
+    0.458
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Campus",
+   "moving": true,
+   "k": 2,
+   "score": 0.047590587753150504,
+   "pairs": [
+    0.0476
+   ],
+   "valid": [
+    0.155
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Cliff",
+   "moving": true,
+   "k": 2,
+   "score": 0.04447104318202744,
+   "pairs": [
+    0.0445
+   ],
+   "valid": [
+    0.359
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Forest",
+   "moving": true,
+   "k": 2,
+   "score": 0.3919412102771157,
+   "pairs": [
+    0.3919
+   ],
+   "valid": [
+    0.872
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Horse",
+   "moving": true,
+   "k": 2,
+   "score": 0.20876081224848514,
+   "pairs": [
+    0.2088
+   ],
+   "valid": [
+    0.272
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Lady",
+   "moving": true,
+   "k": 2,
+   "score": 0.10477866287586572,
+   "pairs": [
+    0.1048
+   ],
+   "valid": [
+    0.292
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Llandudno",
+   "moving": true,
+   "k": 2,
+   "score": 0.002002406770011128,
+   "pairs": [
+    0.002
+   ],
+   "valid": [
+    0.786
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Men",
+   "moving": true,
+   "k": 2,
+   "score": 0.054514187446259674,
+   "pairs": [
+    0.0545
+   ],
+   "valid": [
+    0.118
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "NoiseCam",
+   "moving": true,
+   "k": 2,
+   "score": 0.43409367678163213,
+   "pairs": [
+    0.4341
+   ],
+   "valid": [
+    0.457
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Office",
+   "moving": true,
+   "k": 2,
+   "score": 0.10615041871382253,
+   "pairs": [
+    0.1062
+   ],
+   "valid": [
+    0.227
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "ProfJeonEigth",
+   "moving": true,
+   "k": 2,
+   "score": 0.12407555466719968,
+   "pairs": [
+    0.1241
+   ],
+   "valid": [
+    0.102
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Puppets",
+   "moving": true,
+   "k": 2,
+   "score": 0.2319445719005231,
+   "pairs": [
+    0.2319
+   ],
+   "valid": [
+    0.233
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Readingman",
+   "moving": true,
+   "k": 2,
+   "score": 0.20210920537181062,
+   "pairs": [
+    0.2021
+   ],
+   "valid": [
+    0.197
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Russ1",
+   "moving": true,
+   "k": 2,
+   "score": 0.013397724868585936,
+   "pairs": [
+    0.0134
+   ],
+   "valid": [
+    0.625
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "SculptureGarden",
+   "moving": true,
+   "k": 2,
+   "score": 0.12469281663516069,
+   "pairs": [
+    0.1247
+   ],
+   "valid": [
+    0.292
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Square",
+   "moving": true,
+   "k": 2,
+   "score": 0.09312570845157608,
+   "pairs": [
+    0.0931
+   ],
+   "valid": [
+    0.633
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Tate3",
+   "moving": true,
+   "k": 2,
+   "score": 0.10369372272181376,
+   "pairs": [
+    0.1037
+   ],
+   "valid": [
+    0.434
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "Wroclav",
+   "moving": true,
+   "k": 2,
+   "score": 0.11541279428647248,
+   "pairs": [
+    0.1154
+   ],
+   "valid": [
+    0.441
+   ]
+  },
+  {
+   "dataset": "deghostingiqa_two",
+   "scene": "YWFusionopolis",
+   "moving": true,
+   "k": 2,
+   "score": 0.053166635095030626,
+   "pairs": [
+    0.0532
+   ],
+   "valid": [
+    0.404
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_8",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.025
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_22",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.07
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_28",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.059
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_39",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.005
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_42",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.257
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_78",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.042
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_95",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.0
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_99",
+   "moving": false,
+   "k": 2,
+   "score": 0.0010747210261492187,
+   "pairs": [
+    0.0011
+   ],
+   "valid": [
+    0.364
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_115",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.0
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_117",
+   "moving": false,
+   "k": 2,
+   "score": 5.540728975242176e-05,
+   "pairs": [
+    0.0001
+   ],
+   "valid": [
+    0.275
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_126",
+   "moving": false,
+   "k": 2,
+   "score": 0.0029041241214693013,
+   "pairs": [
+    0.0029
+   ],
+   "valid": [
+    0.17
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_129",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.32
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_149",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.649
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_155",
+   "moving": false,
+   "k": 2,
+   "score": 0.0005361961545410569,
+   "pairs": [
+    0.0005
+   ],
+   "valid": [
+    0.44
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_168",
+   "moving": false,
+   "k": 2,
+   "score": 0.0006738791754654604,
+   "pairs": [
+    0.0007
+   ],
+   "valid": [
+    0.768
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_173",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.08
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_274",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.007
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_275",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.0
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_293",
+   "moving": false,
+   "k": 2,
+   "score": 0.00017006802721088434,
+   "pairs": [
+    0.0002
+   ],
+   "valid": [
+    0.015
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_294",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.015
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_309",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.0
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_332",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.0
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_337",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.002
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_339",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.001
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P1_344",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.004
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P2_27",
+   "moving": false,
+   "k": 2,
+   "score": 5.465725347301298e-05,
+   "pairs": [
+    0.0001
+   ],
+   "valid": [
+    0.279
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P2_54",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.215
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P2_57",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.458
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P2_120",
+   "moving": false,
+   "k": 2,
+   "score": 0.00021745827519344726,
+   "pairs": [
+    0.0002
+   ],
+   "valid": [
+    0.333
+   ]
+  },
+  {
+   "dataset": "sice_two",
+   "scene": "P2_121",
+   "moving": false,
+   "k": 2,
+   "score": 0.0,
+   "pairs": [
+    0.0
+   ],
+   "valid": [
+    0.177
+   ]
+  }
+ ],
+ "examples": {
+  "Campus": 0.09472257920321842,
+  "TreyRatcliff": 0.016859331145045432,
+  "Venice": 0.19465007273315016
+ },
+ "matlab_seconds_median": {
+  "deghostingiqa/mertens": 0.21481,
+  "deghostingiqa/spd_baseline": 6.124471,
+  "deghostingiqa/spd_robust": 6.2584335,
+  "mefb/mertens": 0.067716,
+  "mefb/spd_baseline": 2.0729375,
+  "mefb/spd_robust": 2.117259,
+  "sice/mertens": 0.296667,
+  "sice/spd_baseline": 6.9114035000000005,
+  "sice/spd_robust": 7.0282955000000005
+ },
+ "matlab_scenes": {
+  "deghostingiqa/mertens": 20,
+  "deghostingiqa/spd_baseline": 20,
+  "deghostingiqa/spd_robust": 20,
+  "mefb/mertens": 100,
+  "mefb/spd_baseline": 100,
+  "mefb/spd_robust": 100,
+  "sice/mertens": 30,
+  "sice/spd_baseline": 30,
+  "sice/spd_robust": 30
+ }
+}

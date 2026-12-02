@@ -24,3 +24,6 @@ Thumbs.db
 *.vrb
 *.synctex.gz
 *.egg-info/
+/data
+/external
+/results

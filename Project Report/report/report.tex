@@ -27,14 +27,30 @@ the patch-based SPD-MEF of Ma et al., both implemented in Python (SPD-MEF as a p
 their authors' code on all 100 MEFB pairs, as capture conditions become harder: aligned
 static scenes, controlled residual misalignment, and real object motion. All quality scores
 come from the official MEF-SSIM and MEF-SSIMd code. \input{sections/abstract_results.tex}
+Beyond the proposal, we test camera shake and moving objects together, sweep both methods'
+settings with the authors' code, check the metrics against human scores, and propose a
+framework that picks the method from the inputs: a structural-dissimilarity motion test sends
+static brackets to Mertens and moving ones to robust SPD-MEF.
 \end{abstract}
 
 \input{sections/methods.tex}
 \input{sections/validation_static.tex}
 \input{sections/studies.tex}
+\input{sections/extensions.tex}
 \input{sections/closing.tex}
 
-\begin{thebibliography}{9}\small
+\section*{Individual contributions}
+\begin{itemize}
+\item \textbf{Itikela Bhaskar}: Mertens exposure fusion (implementation and checks), running the
+authors' MATLAB code for all studies, literature review, finding and preparing the datasets.
+\item \textbf{Rachit Mehta}: SPD-MEF baseline and robust variants (implementation, checks against
+the authors' code, speed-up), and the proposed method-choice framework.
+\item \textbf{Sarthak Mishra}: benchmark design, metrics and statistics, ablations and
+hyperparameter sweeps, the misalignment, registration and camera-shake studies, the
+exposure-count study and the results dashboard.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
 \bibitem{mertens2007} T.~Mertens, J.~Kautz and F.~Van Reeth. Exposure fusion. \emph{Pacific
 Graphics}, 2007.
 \bibitem{mertens2009} T.~Mertens, J.~Kautz and F.~Van Reeth. Exposure fusion: a simple and
@@ -53,5 +69,22 @@ algorithms. \emph{Information Fusion}, 74:111--131, 2021 (arXiv preprint 2007.15
 \bibitem{cai2018} J.~Cai, S.~Gu and L.~Zhang. Learning a deep single image contrast
 enhancer from multi-exposure images. \emph{IEEE Trans.\ Image Processing},
 27(4):2049--2062, 2018.
+\bibitem{burt1983} P.~J.~Burt and E.~H.~Adelson. The Laplacian pyramid as a compact image
+code. \emph{IEEE Trans.\ Communications}, 31(4):532--540, 1983.
+\bibitem{wang2004} Z.~Wang, A.~C.~Bovik, H.~R.~Sheikh and E.~P.~Simoncelli. Image quality
+assessment: from error visibility to structural similarity. \emph{IEEE Trans.\ Image
+Processing}, 13(4):600--612, 2004.
+\bibitem{evangelidis2008} G.~D.~Evangelidis and E.~Z.~Psarakis. Parametric image alignment
+using enhanced correlation coefficient maximization. \emph{IEEE Trans.\ Pattern Analysis and
+Machine Intelligence}, 30(10):1858--1865, 2008.
+\bibitem{lowe2004} D.~G.~Lowe. Distinctive image features from scale-invariant keypoints.
+\emph{Int.\ J.\ Computer Vision}, 60(2):91--110, 2004.
+\bibitem{fischler1981} M.~A.~Fischler and R.~C.~Bolles. Random sample consensus: a paradigm
+for model fitting with applications to image analysis and automated cartography.
+\emph{Communications of the ACM}, 24(6):381--395, 1981.
+\bibitem{efron1979} B.~Efron. Bootstrap methods: another look at the jackknife. \emph{Annals
+of Statistics}, 7(1):1--26, 1979.
+\bibitem{bradski2000} G.~Bradski. The OpenCV library. \emph{Dr.\ Dobb's Journal of Software
+Tools}, 2000.
 \end{thebibliography}
 \end{document}

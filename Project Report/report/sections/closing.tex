@@ -84,6 +84,10 @@ unreadable, so database-side figures use 179; all 20 sequences were used for our
 reported as descriptive diagnostics only (Section~\ref{sec:static}), never to rank methods.
 \end{itemize}
 
+\textbf{Beyond the proposal.} Camera shake combined with moving objects, the hyperparameter
+sweeps, the check of the metrics against human scores, per-image settings and the
+method-choice framework were not promised; they are reported in Section~\ref{sec:extensions}.
+
 \textbf{Choices the proposal left open.}
 \begin{itemize}
 \item \textbf{Resolution.} Instead of one global size cap, each dataset keeps its own
@@ -115,7 +119,12 @@ the robust function is released; MEFB's own SPD-MEF settings are undocumented.
 between exposures at the study size, by the data owner's alignment screen.
 \item The camera-motion check for dynamic scenes has limited sensitivity (Section~\ref{sec:dynamic}).
 \item P-values are descriptive and uncorrected for the many contrasts reported.
-\item Runtimes are those of our implementations, not of optimised ones.
+\item Our Python runtimes reflect our implementations; the cost comparison of the methods uses the
+authors' code and the fastest version of each method we have (Section~\ref{sec:ablation}).
+\item Camera shake was simulated by shifting and rotating real exposures; real hand-held motion
+is more complex.
+\item The motion test's cut was fitted and tested on the same three datasets, with 50 new
+two-exposure brackets as the only held-out check.
 \end{itemize}
 
 \section{Conclusions}
@@ -125,11 +134,17 @@ the two was detected, and both means are above the stored scores of MEFB's archi
 (context only, not a controlled comparison); with
 real object motion, robust SPD-MEF's consistency test avoids the ghosting that defeats Mertens;
 under small misalignment the same test makes it the most fragile method, and registration, more
-than the choice of fusion method, recovers most of the quality. For Mertens, pyramid depth
+than the choice of fusion method, recovers most of the quality; when objects also move,
+SIFT with RANSAC is the safer registration. The authors' default settings are close to optimal,
+with one genuine trade-off (robust SPD-MEF's structure threshold helps static scenes and hurts
+moving ones), and Mertens is the cheaper method by a wide margin. Together these give a simple
+recipe that our framework automates: test the inputs for motion, use Mertens when nothing
+moves and robust SPD-MEF when something does. For Mertens, pyramid depth
 matters far more than the choice of quality measures; on average the full depth also brightens
-highlights, in some scenes visibly washing them out. Every result number in this report that is
-drawn from the runs (2{,}007 values) is generated from recorded runs by one command
-(\texttt{scripts/reproduce\_all.py}); a few figures are typed by hand (dataset counts such as
+highlights, in some scenes visibly washing them out. Every result number of the proposal's studies is generated from recorded runs by one command
+(\texttt{scripts/reproduce\_all.py}); the extension numbers (Section~\ref{sec:extensions} and the
+cost comparison) are generated from the extension studies' files, except the sweep and per-image
+figures, which are quoted from the committed analysis notes; a few figures are typed by hand (dataset counts such as
 the 59 aligned MEFB pairs, the 105 and 145~dB validation bounds, the 13 classical and 8 learned
 MEFB methods) and were checked against their sources. A full regeneration in a fresh local
 clone of commit \texttt{418a595}, sharing only the hash-checked downloads, reproduced every
