@@ -19,6 +19,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from check_provenance import cited_run
 from PIL import Image
 
 from mef.align import perturb
@@ -137,7 +138,7 @@ def shake() -> dict:
     x0, y0, x1, y1 = box
     save(overlay(clean[ref], clean[k])[y0:y1, x0:x1], "shake_overlay_clean.png")
     save(overlay(clean[ref], shaken[k])[y0:y1, x0:x1], "shake_overlay_shaken.png")
-    fused = ROOT / "results/shake/shake-cf510a62-86038c27/fused"
+    fused = cited_run(ROOT, "shake") / "fused"
     for tag, case in (("clean", "raw-none-0-sx"), ("shaken", "raw-translation-4-s1701")):
         Image.open(fused / f"Campus--{case}--mertens.png").crop(box).save(
             OUT / f"shake_mertens_{tag}.png"

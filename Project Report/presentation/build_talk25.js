@@ -39,7 +39,13 @@ const sgn = (v, d = 3) => (v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs
 
 // ---------------------------------------------------------------- picture paths
 const EXP = "results/explore/explorer";
-const MIS = "results/misalignment/misalignment-d4087a91-927b48e2";
+function studyRun(study) {
+  const report = fs.readFileSync(path.join(ROOT, "Evaluation", study, "REPORT.md"), "utf8");
+  const match = /Run `(results\/[^`]+)`/.exec(report);
+  if (!match) throw new Error("Missing run directory in the " + study + " report");
+  return match[1];
+}
+const MIS = studyRun("misalignment");
 const P = {
   house: ["A", "B", "C", "D"].map((k) => `external/exposure-fusion/house/${k}.jpg`),
   houseMap: (kind, i) => `results/deck/house/${kind}_${i}.png`,
@@ -59,8 +65,8 @@ const P = {
   wt: (tag, m) => `Project Report/presentation/assets/windowtrim_${tag}_${m}_crop.png`,
   wtIn: [0, 1].map((i) => `${MIS}/inputs/WindowTrim/${i}.png`),
   sice: ["0", "2", "3", "4", "6"].map((i) => `data/study/sice/P1_115/${i}.png`),
-  cave1: "results/ablation/ablation-804015e0-28a0cc7d/fused/Cave--depth-1.png",
-  caveFull: "results/static/static-ff0b6573-976e0283/fused/Cave--mertens.png",
+  cave1: studyRun("ablation") + "/fused/Cave--depth-1.png",
+  caveFull: studyRun("static") + "/fused/Cave--mertens.png",
 };
 
 // image size from the file header (PNG or JPEG), so pictures keep their own aspect

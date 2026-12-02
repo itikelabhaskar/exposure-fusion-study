@@ -1,10 +1,10 @@
 """Build an offline, self-contained presentation viewer from completed scene runs."""
 
 import json
-import re
 import shutil
 from pathlib import Path
 
+from check_provenance import cited_run
 from explore import DATASETS, METHODS, manifest, scene_inputs
 from PIL import Image
 
@@ -116,8 +116,7 @@ def talk_views(dataset, scene, dest, shake):
 
 def build():
     scenes = []
-    report = (ROOT / "Evaluation/shake/REPORT.md").read_text(encoding="utf-8")
-    shake = ROOT / re.search(r"Run `(results/shake/[^`]+)`", report)[1] / "fused"
+    shake = cited_run(ROOT, "shake") / "fused"
     crops = read(ROOT / "Evaluation/manifests/study_crops.json")
     for dataset, (man, metrics, subset) in DATASETS.items():
         for sc in manifest(man)["scenes"]:
@@ -173,8 +172,8 @@ def build():
                     "views": [main, *talk_views(dataset, name, dest, shake)],
                 }
             )
-    for source in (ROOT / "scripts/atlas").iterdir():
-        shutil.copyfile(source, OUT / source.name)
+    for name in ("index.html", "atlas.js", "atlas.css"):
+        shutil.copyfile(ROOT / "Website" / name, OUT / name)
     font = ROOT / "scripts/dashboard/vendor/inter"
     for name in ("inter-latin-wght-normal.woff2", "LICENSE"):
         shutil.copyfile(font / name, OUT / name)

@@ -27,12 +27,13 @@ Run:  python3 scripts/talk25_assets.py
 
 from pathlib import Path
 
+from check_provenance import cited_run
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Project Report/presentation/assets"
 EXP = ROOT / "results" / "explore" / "explorer"
-MIS = ROOT / "results" / "misalignment" / "misalignment-d4087a91-927b48e2" / "fused"
+MIS = cited_run(ROOT, "misalignment") / "fused"
 
 
 def crop(src: Path, box, name: str, frac: bool = False) -> None:

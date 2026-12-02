@@ -16,6 +16,7 @@ How well do two classical fusion methods preserve detail when exposures line up,
 - [25-minute presentation (PowerPoint)](Project%20Report/presentation/MEIF_talk_25min.pptx). Slide 29 opens the scene viewer on the presentation machine.
 - [Submitted proposal (PDF)](Project%20Report/Proposal/Multi_Exposure_Image_fusion_revised_proposal.pdf) and [proposal source](Project%20Report/Proposal/dip_proposal.tex)
 - [Evaluation reports, scores and timing measurements](Evaluation/README.md)
+- [Exposure Atlas](Website/README.md), the offline presentation website for all 150 scenes
 - [Reproduction guide](Project%20Report/REPRODUCE.md) and [study protocol](PROTOCOL.md)
 
 ## Run a real exposure pair
