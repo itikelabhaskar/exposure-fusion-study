@@ -2,6 +2,8 @@
 
 How well do two classical fusion methods preserve detail when exposures line up, the camera shifts, or an object moves between shots? We compare Mertens exposure fusion and SPD-MEF on MEFB, SICE and DeghostingIQA. The output is a display-ready image.
 
+Repository: [github.com/itikelabhaskar/exposure-fusion-study](https://github.com/itikelabhaskar/exposure-fusion-study)
+
 ## Team
 
 | Workstream | Lead |
