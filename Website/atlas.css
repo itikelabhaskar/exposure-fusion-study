@@ -523,6 +523,108 @@ aside h2 {
   color: var(--muted);
   font-size: 15px;
 }
+.exposures {
+  border-top: 1px solid var(--line);
+  margin: 0 0 35px;
+  padding-top: 20px;
+}
+.exposures-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.exposures h2 {
+  font-size: 30px;
+  margin: 5px 0;
+}
+.exposures-head p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+#exposureGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: 16px 14px;
+  margin-top: 16px;
+}
+#exposureGrid figure {
+  margin: 0;
+}
+#exposureGrid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--stage);
+  cursor: zoom-in;
+}
+#exposureGrid button:hover {
+  border-color: var(--accent);
+}
+#exposureGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+}
+#exposureGrid figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#exposureGrid figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+#lightbox {
+  width: min(96vw, 1700px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--stage);
+  color: white;
+}
+#lightbox::backdrop {
+  background: rgb(10 12 10 / 0.88);
+}
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lightbox-actions {
+  display: flex;
+  gap: 6px;
+}
+.lightbox-actions button {
+  padding: 5px 11px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.lightbox-actions button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+#lightboxImage {
+  display: block;
+  width: 100%;
+  height: calc(94vh - 60px);
+  object-fit: contain;
+}
 #explainScene {
   padding: 5px 9px;
   color: var(--accent);
@@ -879,6 +981,12 @@ footer {
   .details {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+  #exposureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exposures h2 {
+    font-size: 24px;
   }
   .filters {
     flex-wrap: wrap;

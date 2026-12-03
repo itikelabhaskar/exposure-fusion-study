@@ -185,10 +185,74 @@ def ablation_view(run, name, scores, dest):
     return view
 
 
+COUNTS = ("two", "three", "five")
+
+
+def exposure_study():
+    """SICE fusions of 2, 3 or 5 exposures, each scored against all five (CO4)."""
+    run = cited_run(ROOT, "exposure")
+    scores = defaultdict(dict)
+    with (ROOT / "Evaluation/exposure/case-scores.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["target"] != "common":
+                continue
+            if row["metric"] != "mef_ssim" or row["error"]:
+                raise ValueError(f"Unexpected exposure score: {row['id']}")
+            scene, selection, method = row["case"].split("--")
+            scores[scene][selection, method] = float(row["score"])
+    expected = {sc["id"] for sc in manifest("sice_study")["scenes"]}
+    if scores.keys() != expected or any(
+        (selection, method) not in cases
+        for cases in scores.values()
+        for selection in COUNTS
+        for method in METHODS
+    ):
+        raise ValueError("Exposure scores do not match the published study")
+    means = {
+        selection: sum(cases[selection, "mertens"] for cases in scores.values()) / len(scores)
+        for selection in COUNTS
+    }
+    return run, scores, means
+
+
+def exposure_view(run, sc, scores, means, dest):
+    sets = sc["extras"]["exposure_sets"]
+    items, keys = [], []
+    for method in METHODS:
+        for selection in COUNTS:
+            shown = [sets["five"].index(i) + 1 for i in sets[selection]]
+            which = "" if selection == "five" else " (" + ", ".join(map(str, shown)) + ")"
+            items.append(
+                (
+                    f"{LABELS[method]} · {len(shown)} exposures{which}",
+                    run / "fused" / f"{sc['id']}--{selection}--{method}.png",
+                )
+            )
+            keys.append((selection, method))
+    view = series(
+        "Exposure count",
+        "Our Python implementations · MEF-SSIM against all five exposures",
+        items,
+        dest / "exposures",
+    )
+    for key, layer in zip(keys, view["layers"], strict=True):
+        layer["score"] = scores[key]
+    view["title"] = "How many exposures do you need?"
+    view["note"] = (
+        "Each result fuses 2, 3 or all 5 of this scene’s exposures, and every one is "
+        "scored against all five. Detail that only a skipped exposure holds therefore "
+        "costs points. Across the 30 SICE scenes, Mertens averages "
+        f"{means['two']:.3f} with 2 exposures, {means['three']:.3f} with 3 and "
+        f"{means['five']:.3f} with 5."
+    )
+    return view
+
+
 def build():
     scenes = []
     shake = cited_run(ROOT, "shake") / "fused"
     ablation, ablation_scores = ablation_study()
+    exposure, exposure_scores, exposure_means = exposure_study()
     crops = read(ROOT / "Evaluation/manifests/study_crops.json")
     for dataset, (man, metrics, subset) in DATASETS.items():
         for sc in manifest(man)["scenes"]:
@@ -249,6 +313,11 @@ def build():
                 "layers": layers,
             }
             views = [main, *talk_views(dataset, name, dest, shake)]
+            if dataset == "sice":
+                counts = exposure_view(exposure, sc, exposure_scores[name], exposure_means, dest)
+                if counts["size"] != size:
+                    raise ValueError(f"Exposure-count geometry mismatch: {name}")
+                views.append(counts)
             if (dataset, name) in ablation_scores:
                 views.append(ablation_view(ablation, name, ablation_scores[dataset, name], dest))
             scenes.append(

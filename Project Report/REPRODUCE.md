@@ -165,6 +165,9 @@ uv run python scripts/analyze_shake.py
 ```
 
 The prepared talk crops and quality maps are in `Project Report/presentation/assets/`.
+The builder also reads the runs cited by the exposure-count and ablation reports
+(`configs/exposure.toml` for the SICE **Exposure count** view, `configs/ablation.toml`
+for **Mertens ablations**).
 
 Run `uv run python scripts/build_atlas.py`, then open `results/atlas/index.html`
 directly. On another presentation machine, copy the entire generated atlas folder.

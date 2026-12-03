@@ -139,7 +139,7 @@
         </div>
         <div id="inputPanel">
           <div class="bracket-head">
-            <h2 class="bracket-title">Input exposures</h2>
+            <h2 class="bracket-title">Compare an exposure</h2>
             <label
               >Show in
               <select id="inputTarget">
@@ -150,6 +150,16 @@
           </div>
           <div id="bracket"></div>
         </div>
+      </section>
+      <section class="exposures" aria-labelledby="exposuresTitle">
+        <div class="exposures-head">
+          <h2 id="exposuresTitle">Input exposures</h2>
+          <p>
+            Darkest first, as both methods receive them. Select one to
+            enlarge it, then use ← → to step through the bracket.
+          </p>
+        </div>
+        <div id="exposureGrid"></div>
       </section>
       <details id="walkthrough" class="walkthrough">
         <summary>How each result was made</summary>
@@ -237,6 +247,17 @@
         </div>
       </section>
     </main>
+    <dialog id="lightbox" aria-labelledby="lightboxCaption">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <span class="lightbox-actions">
+          <button type="button" id="lightboxPrev">‹ Previous</button
+          ><button type="button" id="lightboxNext">Next ›</button
+          ><button type="button" id="lightboxClose">Close</button>
+        </span>
+      </div>
+      <img id="lightboxImage" alt="" />
+    </dialog>
     <noscript>Enable JavaScript to compare the scenes.</noscript>
     <footer>
       <span>Exposure Atlas</span

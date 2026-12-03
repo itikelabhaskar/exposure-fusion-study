@@ -48,9 +48,9 @@ const featured = new Map([
   [
     "sice/P1_115",
     [
-      "Five exposures",
+      "Exposure count",
       "Explore a wider bracket",
-      "Select each exposure to compare the detail available in the shadows and highlights with the fused result.",
+      "Open Exposure count to see this scene fused from 2, 3 or all 5 exposures. Select each exposure to compare the detail available in the shadows and highlights with the fused result.",
     ],
   ],
 ]);
@@ -65,6 +65,8 @@ let wiping = false,
 const savedViews = new Map();
 let previousFusion = [0, 2];
 let libraryReturn = null;
+let sceneText = ["", ""];
+const viewLinks = { ablation: "Mertens ablations", exposures: "Exposure count" };
 const panes = [$("paneA"), $("paneB")],
   images = [$("imgA"), $("imgB")];
 const selectors = [$("a"), $("b")];
@@ -239,6 +241,7 @@ function setWipe(on) {
 }
 function initialLayers(v) {
   if (v.name === "Registration" || v.name === "Mertens ablations") return [0, 1];
+  if (v.name === "Exposure count") return [0, 2];
   if (scene.id === "Readingman" && v.name === "Camera shake") return [1, 2];
   if (scene.id === "Memorial" && v.layers[1]?.label === "SPD-MEF baseline")
     return [1, 2];
@@ -271,6 +274,8 @@ function showView(index, fresh = false) {
     );
     select.selectedIndex = layers[i];
   });
+  $("detailTitle").textContent = view.title ?? sceneText[0];
+  $("observation").textContent = view.note ?? sceneText[1];
   $("provenance").textContent =
     view.caption +
     (index === 0 ? " · " + scene.metric : "") +
@@ -441,15 +446,14 @@ function route() {
     libraryReturn = null;
     return;
   } else {
-    const ablationLink = key.endsWith("/ablation");
-    const sceneKey = ablationLink ? key.slice(0, -"/ablation".length) : key;
-    const next = byKey.get(sceneKey) || byKey.get("deghostingiqa/Campus");
-    const ablationIndex = ablationLink
-      ? next.views.findIndex((v) => v.name === "Mertens ablations")
+    const link = key.match(/^(.+)\/(ablation|exposures)$/);
+    const next = byKey.get(link ? link[1] : key) || byKey.get("deghostingiqa/Campus");
+    const linkedView = link
+      ? next.views.findIndex((v) => v.name === viewLinks[link[2]])
       : -1;
     if (view && scene === next) {
       document.title = scene.id + " · Exposure Atlas";
-      if (ablationIndex >= 0) showView(ablationIndex);
+      if (linkedView >= 0) showView(linkedView);
       draw();
       window.scrollTo(0, 0);
       return;
@@ -469,12 +473,12 @@ function route() {
       }[scene.dataset];
     $("metadata").textContent =
       scene.k + " exposures  ·  " + scene.views[0].size.join(" × ") + " px";
-    $("detailTitle").textContent = note
-      ? note[1]
-      : "Compare the exposure bracket";
-    $("observation").textContent = note
-      ? note[2]
-      : "Select an input exposure in either image menu to compare it with a fusion result. The inspection buttons use the study’s fixed crop locations.";
+    sceneText = note
+      ? [note[1], note[2]]
+      : [
+          "Compare the exposure bracket",
+          "Select an input exposure in either image menu to compare it with a fusion result. The inspection buttons use the study’s fixed crop locations.",
+        ];
     Array.from($("picks").children).forEach((a) =>
       a.classList.toggle("active", a.hash === $("compareNav").hash),
     );
@@ -499,11 +503,68 @@ function route() {
         return button;
       }),
     );
-    showView(ablationIndex >= 0 ? ablationIndex : 0, true);
+    renderExposures();
+    showView(linkedView >= 0 ? linkedView : 0, true);
     if (walkthrough.open) showMethod();
   }
   window.scrollTo(0, 0);
 }
+// Large view of the whole bracket, darkest first, with an enlarged view.
+const lightbox = $("lightbox");
+let shownExposure = 0;
+function exposureCaption(i) {
+  return (
+    "Exposure " + (i + 1) + " of " + scene.inputs.length +
+    " · mean " + scene.inputs[i].luma.toFixed(2)
+  );
+}
+function renderExposures() {
+  const [w, h] = scene.views[0].size;
+  const k = scene.inputs.length;
+  const columns = h > w ? Math.min(k, 5) : k <= 4 ? k : Math.ceil(k / 2);
+  $("exposureGrid").style.setProperty("--columns", columns);
+  $("exposureGrid").replaceChildren(
+    ...scene.inputs.map((input, i) => {
+      const figure = el("figure"),
+        button = el("button"),
+        img = el("img"),
+        caption = el("figcaption");
+      img.src = input.src;
+      img.alt = scene.id + ", exposure " + (i + 1);
+      img.loading = "lazy";
+      button.type = "button";
+      button.title = "Enlarge exposure " + (i + 1);
+      button.append(img);
+      button.onclick = () => showExposure(i);
+      caption.append(
+        el("b", "Exposure " + (i + 1)),
+        " · mean " + input.luma.toFixed(2),
+      );
+      figure.append(button, caption);
+      return figure;
+    }),
+  );
+}
+function showExposure(i) {
+  const k = scene.inputs.length;
+  shownExposure = (i + k) % k;
+  $("lightboxImage").src = scene.inputs[shownExposure].src;
+  $("lightboxImage").alt = scene.id + ", exposure " + (shownExposure + 1);
+  $("lightboxCaption").textContent = exposureCaption(shownExposure);
+  if (!lightbox.open) lightbox.showModal();
+}
+$("lightboxPrev").onclick = () => showExposure(shownExposure - 1);
+$("lightboxNext").onclick = () => showExposure(shownExposure + 1);
+$("lightboxClose").onclick = () => lightbox.close();
+lightbox.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  showExposure(shownExposure + (e.key === "ArrowLeft" ? -1 : 1));
+});
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) lightbox.close();
+});
+
 const walkthrough = $("walkthrough");
 const methodButtons = [...$("methodChoices").querySelectorAll("button")];
 let walkthroughMethod = "mertens";
